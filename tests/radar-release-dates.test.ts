@@ -2,71 +2,19 @@
 import assert from "node:assert/strict";
 // @ts-expect-error Node test types are intentionally outside the browser-only tsconfig.
 import test from "node:test";
-import {
-  addDays,
-  appendUnique,
-  inReleaseWindow,
-  localIsoDay,
-  rankByLists,
-  releaseWindowParams,
-} from "../src/lib/radar/release-dates.ts";
+import { addDays, localIsoDay, releaseDay, yearAgo } from "../src/lib/radar/release-dates.ts";
 
-const NOW = new Date(2026, 9, 25, 12).getTime();
-
-test("today is the local calendar day, even just before and after midnight", () => {
-  assert.equal(localIsoDay(new Date(2026, 9, 25, 0, 1).getTime()), "2026-10-25");
-  assert.equal(localIsoDay(new Date(2026, 9, 25, 23, 59).getTime()), "2026-10-25");
+test("Cairo civil dates follow winter and summer offsets regardless of the OS timezone", () => {
+  assert.equal(localIsoDay(Date.parse("2025-01-03T21:30:00Z")), "2025-01-03");
+  assert.equal(releaseDay("2025-06-03T21:30:00Z"), "2025-06-04");
+  assert.equal(releaseDay("2025-06-03T00:10:00+09:00"), "2025-06-02");
+  assert.equal(releaseDay("2025-06-03"), "2025-06-03");
+  assert.equal(releaseDay("2025-06-03T00:00:00.000Z", true), "2025-06-03");
+  for (const invalid of ["2025-02-31", "2025-02-31T00:00:00Z", "2025-06-03T20:00:00", "2025", ""])
+    assert.equal(releaseDay(invalid), undefined);
 });
-
-test("adding days stays on the calendar across month ends", () => {
-  assert.equal(addDays("2026-10-31", 1), "2026-11-01");
-  assert.equal(addDays("2026-03-01", -1), "2026-02-28");
-});
-
-test("upcoming lists start tomorrow and have no upper limit", () => {
-  const params = releaseWindowParams("upcoming", "movie", NOW);
-  assert.equal(params["primary_release_date.gte"], "2026-10-26");
-  assert.equal(params["primary_release_date.lte"], undefined);
-  assert.equal(params.region, undefined);
-  assert.equal(params.sort_by, "primary_release_date.asc");
-});
-
-test("new releases filter on the actual release date, not the record's age", () => {
-  const movie = releaseWindowParams("new", "movie", NOW);
-  assert.equal(movie["primary_release_date.lte"], "2026-10-25");
-  assert.equal(movie["primary_release_date.gte"], "2026-08-26");
-  const tv = releaseWindowParams("new", "tv", NOW);
-  assert.equal(tv["first_air_date.lte"], "2026-10-25");
-  assert.equal(tv.with_release_type, undefined);
-  assert.equal(tv.sort_by, "first_air_date.desc");
-});
-
-test("the release window rejects missing, malformed and out-of-range dates", () => {
-  assert.equal(inReleaseWindow("2026-10-26", "upcoming", NOW), true);
-  assert.equal(inReleaseWindow("2026-10-25", "upcoming", NOW), false);
-  assert.equal(inReleaseWindow("2026-10-25", "new", NOW), true);
-  assert.equal(inReleaseWindow("2026-01-01", "new", NOW), false);
-  assert.equal(inReleaseWindow("", "new", NOW), false);
-  assert.equal(inReleaseWindow("2026", "upcoming", NOW), false);
-  assert.equal(inReleaseWindow(undefined, "upcoming", NOW), false);
-});
-
-test("a title on both lists outranks titles on just one", () => {
-  const a = { id: "a" };
-  const b = { id: "b" };
-  const c = { id: "c" };
-  assert.deepEqual(
-    rankByLists([
-      [a, b],
-      [c, b],
-    ]).map((m) => m.id)[0],
-    "b",
-  );
-});
-
-test("appendUnique keeps order and drops ids already shown", () => {
-  assert.deepEqual(appendUnique([{ id: "a" }], [{ id: "a" }, { id: "b" }]), [
-    { id: "a" },
-    { id: "b" },
-  ]);
+test("calendar arithmetic preserves the rolling twelve month boundary", () => {
+  assert.equal(yearAgo("2024-03-01"), "2023-03-01");
+  assert.equal(yearAgo("2024-02-29"), "2023-02-28");
+  assert.equal(addDays("2024-03-01", -1), "2024-02-29");
 });

@@ -28,7 +28,7 @@ test("a director followed for everything matches crew as well as cast", () => {
   };
   assert.deepEqual(
     creditsForFollow(detail, "any").map((c) => c.id),
-    [1, 2],
+    [1, 2, 3],
   );
   assert.deepEqual(
     creditsForFollow(detail, "acting").map((c) => c.id),
@@ -40,7 +40,7 @@ test("a director followed for everything matches crew as well as cast", () => {
   );
 });
 
-test("uncredited, archive and one-off guest appearances are not attributed", () => {
+test("acting includes self, uncredited and one-episode appearances", () => {
   const detail = {
     cast: [
       credit(1, { character: "Self" }),
@@ -49,7 +49,7 @@ test("uncredited, archive and one-off guest appearances are not attributed", () 
     ],
     crew: [],
   };
-  assert.deepEqual(creditsForFollow(detail, "any"), []);
+  assert.deepEqual(creditsForFollow(detail, "any"), detail.cast);
 });
 
 test("titles merge by TMDB id and list each person once", () => {
@@ -63,6 +63,7 @@ test("titles merge by TMDB id and list each person once", () => {
     { person: b, detail: { cast: [credit(1)], crew: [] } },
   ]);
   assert.equal(merged.length, 1);
+  assert.equal(merged[0].people[0].role, "Cast · Director");
   assert.deepEqual(
     merged[0].people.map((p) => p.id),
     [10, 20],

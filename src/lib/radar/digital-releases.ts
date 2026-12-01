@@ -1,144 +1,130 @@
-import { effectiveTmdbLanguage, get } from "@/lib/providers/tmdb/tmdb-client";
+import { get } from "@/lib/providers/tmdb/tmdb-client";
 import { movieMeta, type RawMovie } from "@/lib/providers/tmdb/tmdb-meta-mappers";
-import { createCatalogCache } from "@/lib/providers/tmdb/tmdb-catalog-cache";
-import type { RadarItem } from "./radar";
-import { loadFollowCredits, type FollowAttribution } from "@/lib/follow-credits";
-import type { FollowedPerson } from "@/lib/follows";
+import { releaseDay } from "./release-dates";
+import {
+  confidence,
+  each,
+  inWindow,
+  visitWindow,
+  type Collector,
+  type Evidence,
+  type Page,
+  type RadarEvent,
+  type Window,
+} from "./radar";
 
-const calendars = createCatalogCache();
-export type DigitalRelease = RadarItem & { people: FollowAttribution[] };
-
-type ReleaseDates = {
-  results: { iso_3166_1: string; release_dates: { type: number; release_date: string }[] }[];
+type Movie = RawMovie & { popularity?: number };
+type Dates = {
+  results: {
+    iso_3166_1: string;
+    release_dates: { type: number; release_date: string; note?: string }[];
+  }[];
+};
+const labels: Record<number, string> = {
+  1: "Premiere",
+  2: "Limited theatrical",
+  3: "Theatrical",
+  4: "Digital release",
 };
 
-export function validDigitalDay(value: unknown): string | null {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(value)) return null;
-  if (value.includes("T") && !Number.isFinite(Date.parse(value))) return null;
-  const day = value.slice(0, 10);
-  const time = Date.parse(`${day}T00:00:00Z`);
-  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === day ? day : null;
-}
-
-export function digitalReleaseDay(
-  data: ReleaseDates,
-  region: string,
-  from: string,
-  to: string,
-): string | null {
-  if (!Array.isArray(data?.results)) throw new Error("invalid-release-dates");
-  const dates: string[] = [];
-  for (const country of data.results) {
-    if (country?.iso_3166_1 !== region) continue;
-    if (!Array.isArray(country.release_dates)) throw new Error("invalid-release-dates");
-    for (const release of country.release_dates) {
-      if (release?.type !== 4) continue;
-      const day = validDigitalDay(release.release_date);
-      if (day && day >= from && day <= to) dates.push(day);
+export function movieEvents(
+  movie: Movie,
+  data: Dates,
+  digital: boolean,
+  range: Window,
+  incomplete?: () => void,
+): RadarEvent[] {
+  const url = "https://www.themoviedb.org/movie/" + movie.id + "/releases";
+  const records: Array<Evidence & { type: number }> = [];
+  for (const group of data.results) {
+    if (!Array.isArray(group?.release_dates)) {
+      incomplete?.();
+      continue;
     }
-  }
-  return dates.sort()[0] ?? null;
-}
-
-/** Discover only followed people's movies, then verify role and regional type-4 records. */
-export async function fetchDigitalReleases(
-  key: string,
-  region: string,
-  from: string,
-  to: string,
-  people: FollowedPerson[],
-  signal?: AbortSignal,
-): Promise<DigitalRelease[]> {
-  if (!key) throw new Error("missing-tmdb-key");
-  if (
-    !/^[A-Z]{2}$/.test(region) ||
-    validDigitalDay(from) !== from ||
-    validDigitalDay(to) !== to ||
-    from > to
-  ) {
-    throw new Error("invalid-release-window");
-  }
-  const followed = [...new Map(people.map((p) => [p.id, p])).values()];
-  if (!followed.length) return [];
-  if (followed.some((p) => !Number.isSafeInteger(p.id) || p.id <= 0))
-    throw new Error("invalid-person");
-  const cacheKey = JSON.stringify([key, region, from, to, effectiveTmdbLanguage(), followed]);
-  const cached = calendars.get<DigitalRelease[]>(cacheKey);
-  if (cached) return cached;
-  const movies = new Map<number, RawMovie>();
-  const discover = async () => {
-    // Keep URLs bounded for large Following lists; a pipe means any of these people.
-    for (let start = 0; start < followed.length; start += 40) {
-      let totalPages = 1;
-      for (let page = 1; page <= totalPages; page += 1) {
-        if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
-        const data = await get<{ results: RawMovie[]; total_pages: number }>(
-          key,
-          "discover/movie",
-          {
-            with_people: followed
-              .slice(start, start + 40)
-              .map((p) => p.id)
-              .join("|"),
-            region,
-            with_release_type: "4",
-            "release_date.gte": from,
-            "release_date.lte": to,
-            sort_by: "primary_release_date.asc",
-            include_adult: "false",
-            page: String(page),
-          },
-        );
-        if (
-          !data ||
-          !Array.isArray(data.results) ||
-          !Number.isInteger(data.total_pages) ||
-          data.total_pages < 0
-        ) {
-          throw new Error("digital-releases-unavailable");
-        }
-        // TMDB cannot serve pages above 500; never present a truncated calendar as complete.
-        if (data.total_pages > 500) throw new Error("release-window-too-large");
-        totalPages = data.total_pages;
-        for (const movie of data.results) {
-          if (
-            !movie ||
-            !Number.isInteger(movie.id) ||
-            movie.id <= 0 ||
-            typeof movie.title !== "string"
-          ) {
-            throw new Error("invalid-movie");
-          }
-          movies.set(movie.id, movie);
-        }
+    for (const row of group.release_dates) {
+      if (digital ? row.type !== 4 : ![1, 2, 3].includes(row.type)) continue;
+      const day = releaseDay(row.release_date, true);
+      if (!day) {
+        incomplete?.();
+        continue;
       }
+      records.push({
+        source: "TMDB",
+        url,
+        day,
+        country: group.iso_3166_1,
+        note: row.note,
+        type: row.type,
+      });
     }
-  };
-  // Discovery and the cached filmographies are independent; avoid a request waterfall.
-  const [follows] = await Promise.all([loadFollowCredits(key, followed), discover()]);
-  if (follows.failed) throw new Error("following-unavailable");
-  const credits = new Map(
-    follows.credits.filter((c) => c.mediaType === "movie").map((c) => [c.tmdbId, c]),
-  );
-  const items: DigitalRelease[] = [];
-  const candidates = [...movies.values()].filter((movie) => credits.has(movie.id));
-  // Bound pending work as well as the shared TMDB scheduler's HTTP concurrency.
-  for (let i = 0; i < candidates.length; i += 6) {
-    if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
-    const batch = await Promise.all(
-      candidates.slice(i, i + 6).map(async (movie) => {
-        const data = await get<ReleaseDates>(key, `movie/${movie.id}/release_dates`);
-        if (!data) throw new Error("digital-releases-unavailable");
-        const day = digitalReleaseDay(data, region, from, to);
-        return day
-          ? { ...movieMeta(movie), radarDate: day, people: credits.get(movie.id)!.people }
-          : null;
-      }),
-    );
-    for (const item of batch) if (item) items.push(item);
   }
-  if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
-  items.sort((a, b) => a.radarDate!.localeCompare(b.radarDate!) || a.name.localeCompare(b.name));
-  calendars.set(cacheKey, items);
-  return items;
+  records.sort((a, b) => a.day!.localeCompare(b.day!));
+  const meta = movieMeta(movie);
+  const events = new Map<string, RadarEvent>();
+  for (const record of records) {
+    const day = record.day!;
+    if (digital && day !== records[0].day) break;
+    if (!inWindow(day, range)) continue;
+    const kind =
+      record.type === 1 && /festival/i.test(record.note ?? "")
+        ? "Festival premiere"
+        : labels[record.type];
+    const key = digital ? meta.id : [meta.id, kind, day].join("/");
+    const existing = events.get(key);
+    if (existing) {
+      if (!existing.evidence.some((e) => e.country === record.country && e.note === record.note))
+        existing.evidence.push(record);
+    } else
+      events.set(key, {
+        key,
+        meta,
+        kind,
+        day,
+        evidence: [record],
+        popularity: movie.popularity,
+        confidence: confidence(day),
+      });
+  }
+  return [...events.values()];
+}
+
+export async function movieReleases(key: string, digital: boolean, range: Window, sink: Collector) {
+  const seen = new Set<number>();
+  await visitWindow<Movie>(
+    range,
+    (r, n) =>
+      get<Page<Movie>>(
+        key,
+        "discover/movie",
+        {
+          "release_date.gte": r.from,
+          "release_date.lte": r.to,
+          with_release_type: digital ? "4" : "1|2|3",
+          include_adult: "true",
+          include_video: "true",
+          sort_by: "primary_release_date.asc",
+          page: String(n),
+        },
+        sink.refresh,
+      ),
+    sink,
+    async (rows) => {
+      const fresh = rows.filter((row) => {
+        if (seen.has(row.id)) return false;
+        seen.add(row.id);
+        return true;
+      });
+      await each(fresh, sink, async (movie) => {
+        if (!Number.isSafeInteger(movie.id) || !movie.title) throw Error("Invalid movie");
+        const data = await get<Dates>(
+          key,
+          "movie/" + movie.id + "/release_dates",
+          {},
+          sink.refresh,
+        );
+        if (!data || !Array.isArray(data.results)) throw Error("Missing release records");
+        sink.add(movieEvents(movie, data, digital, range, sink.failed));
+      });
+    },
+  );
 }

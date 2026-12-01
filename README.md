@@ -27,7 +27,7 @@ Open **My Library → Local** and add a folder of films or episodes. Watchlist k
 <details>
 <summary><strong>Explore discovery and following</strong></summary>
 
-Connect TMDB in Settings to browse Radar, look up cast and directors, and follow their upcoming work. Digital Releases uses verified digital dates for Egypt. Movies and TV series, including anime, can also use optional metadata, tracker and video add-on integrations.
+Connect TMDB in Settings to browse worldwide digital and theatrical releases, followed filmographies, and daily or weekly trending titles in Radar. The television calendar combines TMDB season records with the public [TVmaze web schedule](https://www.tvmaze.com/api). TVmaze schedule data is available under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Dates use the Cairo calendar. Coverage depends on published provider records. Personalized For You recommendations live in Discover. Movies and TV series, including anime, can also use optional metadata, tracker and video add-on integrations.
 
 | Radar                                                                                             | Following                                                                                                   |
 | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |

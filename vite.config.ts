@@ -102,6 +102,7 @@ export default defineConfig(() => {
           "api.myanimelist.net",
           "caching.graphql.imdb.com",
           "www.googleapis.com",
+          "api.tvmaze.com",
           "www.wikidata.org",
           "api.deepseek.com",
           "raw.githubusercontent.com",

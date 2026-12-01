@@ -8,14 +8,7 @@ import {
   type PersonDetail,
 } from "@/lib/providers/tmdb";
 import { addDays, isDateOnly } from "@/lib/radar/release-dates";
-import {
-  CINEMATOGRAPHY_JOBS,
-  DIRECTOR_JOBS,
-  EDITING_JOBS,
-  isCameoOrGuest,
-  PRODUCER_JOBS,
-  WRITER_JOBS,
-} from "@/views/person/person-utils";
+import { DIRECTOR_JOBS } from "@/views/person/person-utils";
 
 // The one place follows turn into titles. Radar and Following both read it, so a
 // person's credits and attribution are the same on either page.
@@ -39,29 +32,13 @@ export type FollowCredit = {
   people: FollowAttribution[];
 };
 
-const CREATIVE_JOBS = new Set([
-  ...DIRECTOR_JOBS,
-  ...WRITER_JOBS,
-  ...PRODUCER_JOBS,
-  ...CINEMATOGRAPHY_JOBS,
-  ...EDITING_JOBS,
-  "Creator",
-  "Original Music Composer",
-]);
-
-function isOneOffAppearance(c: PersonCredit): boolean {
-  return c.mediaType === "tv" && c.episodeCount === 1 && c.voteCount > 100;
-}
-
-/** The credits a follow covers: acting, directing, or both plus key creative crew. */
 export function creditsForFollow(
   detail: Pick<PersonDetail, "cast" | "crew">,
   role: FollowRole,
 ): PersonCredit[] {
-  const cast = detail.cast.filter((c) => !isCameoOrGuest(c) && !isOneOffAppearance(c));
-  if (role === "acting") return cast;
+  if (role === "acting") return detail.cast;
   if (role === "directing") return detail.crew.filter((c) => c.job && DIRECTOR_JOBS.has(c.job));
-  return [...cast, ...detail.crew.filter((c) => c.job && CREATIVE_JOBS.has(c.job))];
+  return [...detail.cast, ...detail.crew];
 }
 
 /** One entry per title, listing each followed person on it once. */
@@ -88,12 +65,16 @@ export function mergeFollowCredits(
         };
         byTitle.set(id, entry);
       }
-      if (!entry.people.some((p) => p.id === person.id)) {
+      const role = credit.job || (credit.department ? credit.department : "Cast");
+      const existing = entry.people.find((p) => p.id === person.id);
+      if (existing) {
+        if (!existing.role.split(" · ").includes(role)) existing.role += " · " + role;
+      } else {
         entry.people.push({
           id: person.id,
           name: person.name,
           profile: person.profile ?? null,
-          role: credit.job ?? "Cast",
+          role,
         });
       }
     }
@@ -153,6 +134,7 @@ export async function loadFollowCredits(
           failed += 1;
           return;
         }
+        if (detail.incompleteCredits) failed += 1;
         details.set(person.id, detail);
         entries.push({ person, detail });
       }),

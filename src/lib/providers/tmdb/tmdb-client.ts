@@ -112,6 +112,7 @@ export async function get<T>(
   key: string,
   path: string,
   params: Record<string, string> = {},
+  refresh = false,
 ): Promise<T | null> {
   if (!key) return null;
   const url = new URL(`${TMDB}/${path}`);
@@ -124,7 +125,7 @@ export async function get<T>(
   // The full URL scopes raw pages by API key, language, region, filters and page.
   // User-specific ranking and watched filtering still run afresh after retrieval.
   const cacheable = isCatalogPath(path);
-  const cached = cacheable ? catalogCache.get<T>(target) : undefined;
+  const cached = cacheable && !refresh ? catalogCache.get<T>(target) : undefined;
   if (cached !== undefined) return cached;
   const shared = tmdbInflight.get(target);
   if (shared) {

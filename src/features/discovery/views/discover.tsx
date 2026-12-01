@@ -43,6 +43,7 @@ import { CuratedListRow } from "@/components/curated-list-row";
 import { CuratedListTiles } from "@/components/curated-list-tiles";
 import { REGISTRY_LATEST_LIST_ID } from "@/lib/film-registry/inductions";
 import { LetterboxdRowMenu } from "@/components/letterboxd/letterboxd-row-menu";
+import { ForYouSection } from "./discover/for-you";
 import { Rail } from "./discover/discover-rail";
 import { useDedupedRows } from "./discover/use-deduped-rows";
 import { ANCHOR_AWARDS, ANCHOR_TOP_RATED } from "@/lib/feed/daily-rows-anchors";
@@ -418,7 +419,7 @@ export function Discover({ active = true }: { active?: boolean }) {
       if (it.key.startsWith("keyword:")) peopleAfter = i;
     });
     if (peopleAfter < 0) peopleAfter = base.length - 1;
-    const out: RowItem[] = [];
+    const out: RowItem[] = [{ key: "special:for-you", title: "For You" }];
     base.forEach((it, i) => {
       out.push(it);
       for (const s of SPECIAL_ROWS) {
@@ -482,6 +483,10 @@ export function Discover({ active = true }: { active?: boolean }) {
   const renderRow = (item: RowItem) => {
     const renamed = item.key in pageRows.custom.renamed ? item.title : undefined;
     switch (item.key) {
+      case "special:for-you":
+        return active && settings.tmdbKey ? (
+          <ForYouSection tmdbKey={settings.tmdbKey} title={renamed} />
+        ) : null;
       case "special:genres":
         return <GenreTiles title={renamed} />;
       case "special:queue":

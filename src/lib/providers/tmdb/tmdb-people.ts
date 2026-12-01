@@ -97,6 +97,7 @@ export type PersonCredit = {
   releaseDate?: string;
   imdbRating?: string;
   description?: string;
+  originalLanguage?: string;
   character?: string;
   job?: string;
   department?: string;
@@ -109,6 +110,7 @@ export type PersonCredit = {
 };
 
 export type PersonDetail = {
+  incompleteCredits?: boolean;
   id: number;
   name: string;
   biography: string;
@@ -149,10 +151,14 @@ export function tmdbPersonCached(personId: number): PersonDetail | undefined {
   return personCache.get(personId);
 }
 
-export async function tmdbPerson(key: string, personId: number): Promise<PersonDetail | null> {
+export async function tmdbPerson(
+  key: string,
+  personId: number,
+  refresh = false,
+): Promise<PersonDetail | null> {
   if (!key) return null;
   const cached = personCache.get(personId);
-  if (cached) return cached;
+  if (cached && !refresh) return cached;
   if (personInflight.has(personId)) return personInflight.get(personId)!;
   const p = fetchPerson(key, personId).finally(() => personInflight.delete(personId));
   personInflight.set(personId, p);
@@ -167,6 +173,8 @@ async function fetchPerson(key: string, personId: number): Promise<PersonDetail 
     language: lang || "en",
   });
   if (!raw) return null;
+  const hasCast = Array.isArray(raw.combined_credits?.cast);
+  const hasCrew = Array.isArray(raw.combined_credits?.crew);
 
   // TMDB falls back to the original-language name (e.g. Japanese for anime staff) when
   // the requested language has no translation, so prefer the English name in that case.
@@ -188,6 +196,7 @@ async function fetchPerson(key: string, personId: number): Promise<PersonDetail 
     releaseDate: c.release_date ?? c.first_air_date,
     imdbRating: c.vote_average > 0 ? Number(c.vote_average).toFixed(1) : undefined,
     description: c.overview ?? "",
+    originalLanguage: c.original_language,
     character: c.character ?? undefined,
     job: c.job ?? undefined,
     department: c.department ?? undefined,
@@ -210,10 +219,11 @@ async function fetchPerson(key: string, personId: number): Promise<PersonDetail 
     profilePath: raw.profile_path ?? null,
     imdbId: raw.external_ids?.imdb_id ?? null,
     homepage: raw.homepage ?? null,
-    cast: (raw.combined_credits?.cast ?? []).map(toCredit),
-    crew: (raw.combined_credits?.crew ?? []).map(toCredit),
+    incompleteCredits: !hasCast || !hasCrew,
+    cast: hasCast ? raw.combined_credits.cast.map(toCredit) : [],
+    crew: hasCrew ? raw.combined_credits.crew.map(toCredit) : [],
   };
-  lruSet(personCache, personId, detail, PERSON_CACHE_MAX);
+  if (!detail.incompleteCredits) lruSet(personCache, personId, detail, PERSON_CACHE_MAX);
   return detail;
 }
 
@@ -225,6 +235,7 @@ export function creditToMeta(c: PersonCredit): Meta {
     poster: c.poster,
     background: c.background,
     description: c.description,
+    originalLanguage: c.originalLanguage,
     releaseInfo: c.releaseInfo,
     releaseDate: c.releaseDate,
     imdbRating: c.imdbRating,

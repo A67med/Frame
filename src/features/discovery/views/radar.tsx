@@ -1,578 +1,489 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BackToTop } from "@/components/back-to-top";
-import { FollowedPeopleChip } from "@/components/followed-people-chip";
-
-import { PickCard } from "@/components/pick-card";
-import { ScrollRootContext } from "@/components/row";
-import { Spinner } from "@/components/spinner";
-import { useAuth } from "@/lib/auth";
-import type { Meta } from "@/lib/cinemeta";
-import { getVoteEntries } from "@/lib/feed/preferences";
-import type { FollowAttribution } from "@/lib/follow-credits";
-import { useFollowCredits } from "@/lib/follow-credits";
-import { useFollows } from "@/lib/follows";
-import { useT } from "@/lib/i18n";
-import { fetchForYou, type ForYouResult, type TasteInput } from "@/lib/radar/for-you";
-
-import {
-  fetchReleases,
-  fetchTrendingPopular,
-  type RadarItem,
-  type RadarPage,
-} from "@/lib/radar/radar";
-import { appendUnique, localIsoDay, type ReleaseKind } from "@/lib/radar/release-dates";
-import { movieWatchedIds } from "@/lib/movie-watched";
-import { watchedFlagIds } from "@/lib/watched-flag";
-import { useMyRatings } from "@/lib/ratings/store";
-import { useSettings } from "@/lib/settings";
-import { library } from "@/lib/stremio";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowUpRight, RefreshCw, SlidersHorizontal } from "lucide-react";
 import { useScrollMemory } from "@/app/navigation/use-scroll-memory";
 import { useView } from "@/app/navigation/view";
-import { readLocalEntries, subscribeWatchlist } from "@/features/watchlist/watchlist";
-import { fetchDigitalReleases, type DigitalRelease } from "@/lib/radar/digital-releases";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { fmtDate } from "../../../views/person/person-utils";
+import { BackToTop } from "@/components/back-to-top";
+import { useFollows } from "@/lib/follows";
+import { activeProfileId } from "@/lib/active-profile-id";
+import { useT, useUiLanguage } from "@/lib/i18n";
+import { useSettings } from "@/lib/settings";
+import {
+  defaults,
+  readPreferences,
+  releaseRange,
+  savePreferences,
+  selectEvents,
+  type Preferences,
+} from "@/lib/radar/preferences";
+import { addDays, localIsoDay } from "@/lib/radar/release-dates";
+import type { Feed, RadarEvent } from "@/lib/radar/radar";
+import { mergeSchedules } from "@/lib/radar/television";
+import { EventRow, Results } from "./radar-results";
+import { useRadarFeed, type Query } from "./use-radar-feed";
+import "./radar.css";
 
-const PILL =
-  "flex items-center gap-2 rounded-full px-3 py-1 text-[12.5px] font-medium ring-1 transition-colors disabled:opacity-60";
+const feeds: Feed[] = [
+  "Following",
+  "Digital Releases",
+  "Theatrical Releases",
+  "TV Releases",
+  "Trending",
+];
+type Tab = "Overview" | Feed;
+type Common = Pick<Query, "key" | "people" | "translate">;
 
-/** A poster card with an optional followed-people chip under it. */
-const RadarCard = Object.assign(
-  function RadarCard({
-    meta,
-    reason,
-    people = [],
-  }: {
-    meta: Meta;
-    reason?: string;
-    people?: FollowAttribution[];
-  }) {
-    return (
-      <div className="flex min-w-0 flex-col gap-1.5">
-        <PickCard meta={meta} reason={reason} />
-        <FollowedPeopleChip people={people} />
-      </div>
-    );
-  },
-  { isPosterCard: true as const },
-);
-
-function RowMessage({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex min-h-40 items-center gap-3 text-[13px] text-ink-subtle">{children}</div>
-  );
-}
-
-function RetryMessage({ onRetry }: { onRetry: () => void }) {
+function SyncStatus({ sync }: { sync: ReturnType<typeof useRadarFeed> }) {
   const t = useT();
+  const locale = useUiLanguage();
+  const data = sync.data;
+  const message = !sync.online
+    ? data
+      ? t("Offline. Showing saved records.")
+      : t("Offline. No saved records for this scope.")
+    : sync.loading
+      ? data?.updated
+        ? t("Refreshing cached results…")
+        : t("Synchronizing…")
+      : data?.failures
+        ? data.stale
+          ? t("Refresh incomplete. Previously retrieved records are included.")
+          : data.items.length
+            ? t("Partial results. Some source requests failed.")
+            : t("Release data unavailable.")
+        : "";
   return (
-    <RowMessage>
-      {t("TMDB didn't answer.")}
-      <button type="button" onClick={onRetry} className="text-accent hover:underline">
-        {t("Try again")}
+    <div className="radar-sync">
+      <span role="status">
+        {message}
+        {data?.updated
+          ? " " +
+            t("Last successful update: {time}", {
+              time: new Date(data.updated).toLocaleString(locale, {
+                timeZone: "Africa/Cairo",
+                dateStyle: "short",
+                timeStyle: "short",
+              }),
+            })
+          : ""}
+      </span>
+      <button
+        title={t("Refresh")}
+        aria-label={t("Refresh")}
+        disabled={sync.loading || !sync.online}
+        onClick={sync.refresh}
+      >
+        <RefreshCw size={15} />
       </button>
-    </RowMessage>
-  );
-}
-
-type PagedState = {
-  items: RadarItem[];
-  page: number;
-  totalPages: number;
-  loading: boolean;
-  error: boolean;
-};
-
-const EMPTY_PAGED: PagedState = { items: [], page: 0, totalPages: 1, loading: true, error: false };
-
-function usePagedSection(loadPage: (page: number) => Promise<RadarPage>) {
-  const [state, setState] = useState<PagedState>(EMPTY_PAGED);
-  const busy = useRef(false);
-  const generation = useRef(0);
-
-  const load = useCallback(
-    async (page: number, reset: boolean) => {
-      if (busy.current && !reset) return;
-      const run = ++generation.current;
-      busy.current = true;
-      setState((s) => ({ ...(reset ? EMPTY_PAGED : s), loading: true, error: false }));
-      try {
-        const res = await loadPage(page);
-        if (run !== generation.current) return;
-        setState((s) => ({
-          items: appendUnique(reset ? [] : s.items, res.items),
-          page,
-          totalPages: res.totalPages,
-          loading: false,
-          error: false,
-        }));
-      } catch {
-        if (run === generation.current) setState((s) => ({ ...s, loading: false, error: true }));
-      } finally {
-        if (run === generation.current) busy.current = false;
-      }
-    },
-    [loadPage],
-  );
-
-  useEffect(() => {
-    void load(1, true);
-  }, [load]);
-
-  return {
-    ...state,
-    hasMore: state.page > 0 && state.page < state.totalPages,
-    more: () => void load(state.page + 1, false),
-    retry: () =>
-      void load(Math.max(1, state.page + (state.items.length ? 1 : 0)), !state.items.length),
-  };
-}
-
-function ShowMore({ loading, onClick }: { loading: boolean; onClick: () => void }) {
-  const t = useT();
-  return (
-    <button
-      type="button"
-      disabled={loading}
-      onClick={onClick}
-      className={`${PILL} text-ink-subtle ring-edge-soft hover:text-ink`}
-    >
-      {loading && <Spinner size={12} />}
-      {t("Show more")}
-    </button>
-  );
-}
-
-function useTasteInput(authKey: string | null): TasteInput {
-  const ratings = useMyRatings();
-  // readLocalEntries builds a new array on each call, so it can't be a store snapshot.
-  const [watchlist, setWatchlist] = useState(readLocalEntries);
-  useEffect(() => subscribeWatchlist(() => setWatchlist(readLocalEntries())), []);
-  const [watched, setWatched] = useState<TasteInput["watched"]>([]);
-  useEffect(() => {
-    if (!authKey) {
-      setWatched([]);
-      return;
-    }
-    let cancelled = false;
-    setWatched([]);
-    library(authKey)
-      .then((items) => {
-        if (cancelled) return;
-        setWatched(
-          items
-            .filter((i) => !i.removed && !i.temp && (i.state?.timeWatched ?? 0) > 0)
-            .sort((a, b) => (b.state?.lastWatched ?? "").localeCompare(a.state?.lastWatched ?? ""))
-            .map((i) => ({ id: i._id, type: i.type, name: i.name })),
-        );
-      })
-      // Viewing history is one signal among several, so For You still works without it.
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [authKey]);
-  return useMemo(() => {
-    const localMovies = Array.from(movieWatchedIds(), (id) => ({ id, type: "movie" }));
-    const flags = Array.from(watchedFlagIds(), (id) => ({
-      id,
-      type: id.startsWith("tmdb:tv:") ? "series" : id.startsWith("tmdb:movie:") ? "movie" : "",
-    }));
-    return {
-      ratings,
-      watchlist,
-      watched: [...watched, ...localMovies, ...flags],
-      votes: getVoteEntries(),
-    };
-  }, [ratings, watchlist, watched]);
-}
-
-function ForYouSection({ tmdbKey }: { tmdbKey: string }) {
-  const t = useT();
-  const { settings } = useSettings();
-  const { authKey } = useAuth();
-  const { people } = useFollows();
-  const { credits, loading: creditsLoading } = useFollowCredits(tmdbKey, people);
-  const { openMeta, setView } = useView();
-  const taste = useTasteInput(authKey);
-  const genres = settings.customCalendar.genres;
-  const [result, setResult] = useState<ForYouResult | null>(null);
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    if (creditsLoading) return;
-    let cancelled = false;
-    setResult(null);
-    fetchForYou(tmdbKey, { taste, follows: credits, genres, today: localIsoDay(Date.now()) })
-      .then((next) => {
-        if (!cancelled) setResult(next);
-      })
-      .catch(() => {
-        if (!cancelled) setResult({ items: [], hasSignals: true, failed: true });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [tmdbKey, taste, credits, genres, creditsLoading, attempt]);
-
-  let body: React.ReactNode;
-  if (!result) {
-    body = (
-      <RowMessage>
-        <Spinner />
-      </RowMessage>
-    );
-  } else if (result.failed) {
-    body = <RetryMessage onRetry={() => setAttempt((n) => n + 1)} />;
-  } else if (result.items.length === 0) {
-    body = (
-      <RowMessage>
-        <div className="grid gap-3">
-          <p>
-            {result.hasSignals
-              ? t("Nothing new to recommend right now.")
-              : t("Follow people, rate titles or add to your watchlist to get recommendations.")}
-          </p>
-          <button
-            type="button"
-            className="justify-self-start rounded-full bg-accent px-4 py-2 text-canvas"
-            onClick={() => setView("following")}
-          >
-            {t("Manage Following")}
-          </button>
-        </div>
-      </RowMessage>
-    );
-  } else {
-    const [lead, ...rest] = result.items;
-    body = (
-      <>
-        <button
-          type="button"
-          onClick={() => openMeta(lead.meta)}
-          className="relative isolate flex min-h-64 w-full flex-col justify-end overflow-hidden rounded-xl bg-surface p-7 text-start text-white"
-        >
-          {(lead.meta.background || lead.meta.poster) && (
-            <img
-              alt=""
-              src={lead.meta.background || lead.meta.poster}
-              className="absolute inset-0 -z-20 h-full w-full object-cover"
-            />
-          )}
-          <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/50 to-transparent" />
-          <strong className="max-w-xl font-display text-4xl">{lead.meta.name}</strong>
-          <span>
-            {lead.becauseOf
-              ? t("Because of {title}", { title: lead.becauseOf })
-              : lead.matchesGenres
-                ? t("Matches your genres")
-                : lead.people.map((p) => p.name).join(", ")}
-          </span>
-          <span className="mt-2 line-clamp-2 max-w-xl">{lead.meta.description}</span>
-        </button>
-        <div className="radar-grid">
-          {rest.map((item) => (
-            <RadarCard
-              key={item.meta.id}
-              meta={item.meta}
-              people={item.people}
-              reason={
-                item.becauseOf
-                  ? t("Because of {title}", { title: item.becauseOf })
-                  : item.matchesGenres
-                    ? t("Matches your genres")
-                    : undefined
-              }
-            />
-          ))}
-        </div>
-      </>
-    );
-  }
-  return (
-    <section className="grid gap-5">
-      <h2 className="text-2xl font-semibold">{t("For You")}</h2>
-      {body}
-    </section>
-  );
-}
-
-type MediaFilter = "all" | "movie" | "series";
-
-function MediaSelect({
-  value,
-  change,
-}: {
-  value: MediaFilter;
-  change: (next: MediaFilter) => void;
-}) {
-  const t = useT();
-  return (
-    <select
-      className="rounded-lg bg-elevated px-3 py-2"
-      aria-label={t("Media type")}
-      value={value}
-      onChange={(event) => change(event.target.value as MediaFilter)}
-    >
-      <option value="all">{t("All titles")}</option>
-      <option value="movie">{t("Movies")}</option>
-      <option value="series">{t("TV shows")}</option>
-    </select>
-  );
-}
-
-function Timeline({
-  items,
-  digital = false,
-  descending = false,
-  attribution,
-}: {
-  items: RadarItem[];
-  digital?: boolean;
-  descending?: boolean;
-  attribution?: Map<string, FollowAttribution[]>;
-}) {
-  const t = useT();
-  const { openMeta } = useView();
-  const groups = new Map<string, RadarItem[]>();
-  for (const item of items) {
-    if (!item.radarDate) continue;
-    const day = groups.get(item.radarDate) ?? [];
-    day.push(item);
-    groups.set(item.radarDate, day);
-  }
-  return (
-    <div className="flex flex-col">
-      {Array.from(groups.keys())
-        .sort((a, b) => (descending ? b.localeCompare(a) : a.localeCompare(b)))
-        .map((date) => (
-          <section
-            key={date}
-            className="grid gap-3 border-t border-edge-soft py-4 sm:grid-cols-[9rem_1fr]"
-          >
-            <time dateTime={date} className="font-display text-lg text-accent">
-              {fmtDate(date)}
-            </time>
-            <div className="grid gap-3">
-              {groups.get(date)!.map((item) => (
-                <div key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => openMeta(item)}
-                    className="flex w-full items-center gap-4 text-start hover:text-accent"
-                  >
-                    {item.poster && (
-                      <img
-                        alt=""
-                        loading="lazy"
-                        src={item.poster}
-                        className="h-16 w-11 rounded object-cover"
-                      />
-                    )}
-                    <span>
-                      <strong className="block">{item.name}</strong>
-                      <small>
-                        {digital
-                          ? t("Digital Releases") + " · " + t("Egypt")
-                          : item.type === "series"
-                            ? t("TV premiere")
-                            : t("Movie release")}
-                      </small>
-                    </span>
-                  </button>
-                  <FollowedPeopleChip people={attribution?.get(item.id) ?? []} />
-                </div>
-              ))}
-            </div>
-          </section>
-        ))}
     </div>
   );
 }
 
-function TrendingSection({ tmdbKey }: { tmdbKey: string }) {
+function Choice({
+  label,
+  value,
+  options,
+  onChange,
+  all = false,
+}: {
+  label: string;
+  value: string;
+  options: Array<string | [string, string]>;
+  onChange: (s: string) => void;
+  all?: boolean;
+}) {
   const t = useT();
-  const loadPage = useCallback((page: number) => fetchTrendingPopular(tmdbKey, page), [tmdbKey]);
-  const s = usePagedSection(loadPage);
-  const [filter, setFilter] = useState<MediaFilter>("all");
-  const shown = s.items.filter((item) => filter === "all" || item.type === filter);
   return (
-    <section className="grid gap-5">
-      <header className="flex items-center justify-between">
-        <h2 className="text-2xl font-semibold">{t("Trending / Popular")}</h2>
-        <MediaSelect value={filter} change={setFilter} />
-      </header>
-      {shown.length > 0 && (
-        <div className="radar-grid">
-          {shown.map((m) => (
-            <RadarCard key={m.id} meta={m} />
-          ))}
-        </div>
-      )}
-      {s.error ? (
-        <RetryMessage onRetry={s.retry} />
-      ) : s.loading ? (
-        <Spinner />
-      ) : (
-        !shown.length && <RowMessage>{t("TMDB lists nothing here yet.")}</RowMessage>
-      )}
-      {s.hasMore && !s.error && <ShowMore loading={s.loading} onClick={s.more} />}
-    </section>
-  );
-}
-
-function DigitalReleasesSection({ tmdbKey }: { tmdbKey: string }) {
-  const t = useT();
-  const { people } = useFollows();
-  const { setView } = useView();
-  const peopleKey = JSON.stringify(people);
-  const [month, setMonth] = useState(() => localIsoDay(Date.now()).slice(0, 7));
-  const [items, setItems] = useState<DigitalRelease[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-  const region = "EG";
-  const moveMonth = (delta: number) => {
-    const [year, number] = month.split("-").map(Number);
-    setMonth(localIsoDay(new Date(year, number - 1 + delta, 1).getTime()).slice(0, 7));
-  };
-  useEffect(() => {
-    let cancelled = false;
-    const controller = new AbortController();
-    setLoading(true);
-    setError(false);
-    setItems([]);
-    const [year, number] = month.split("-").map(Number);
-    const end = localIsoDay(new Date(year, number, 0).getTime());
-    fetchDigitalReleases(
-      tmdbKey,
-      region,
-      `${month}-01`,
-      end,
-      JSON.parse(peopleKey),
-      controller.signal,
-    )
-      .then((result) => {
-        if (!cancelled) setItems(result);
-      })
-      .catch(() => {
-        if (!cancelled) setError(true);
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-      controller.abort();
-    };
-  }, [tmdbKey, region, month, peopleKey, attempt]);
-  return (
-    <section className="grid gap-4">
-      <h2 className="text-2xl font-semibold">
-        {t("Digital Releases")} · {t("Egypt")}
-      </h2>
-      <p>
-        {t("Movies from your Following. Verified TMDB digital dates for {region} only.", {
-          region: t("Egypt"),
+    <label>
+      {t(label)}
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
+        {all && <option value="">{t("All")}</option>}
+        {options.map((option) => {
+          const [id, name] = typeof option === "string" ? [option, option] : option;
+          return (
+            <option key={id} value={id}>
+              {t(name)}
+            </option>
+          );
         })}
-      </p>
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          aria-label={t("Previous month")}
-          onClick={() => moveMonth(-1)}
-          className="rounded-lg p-2 hover:bg-elevated"
-        >
-          <ChevronLeft size={18} className="dir-icon" />
-        </button>
-        <input
-          type="month"
-          aria-label={t("Release month")}
-          value={month}
-          onChange={(event) => {
-            if (/^\d{4}-\d{2}$/.test(event.target.value)) setMonth(event.target.value);
-          }}
-          className="rounded-lg bg-surface px-3 py-2 text-[13px] text-ink ring-1 ring-edge-soft"
+      </select>
+    </label>
+  );
+}
+
+function Filters({
+  feed,
+  p,
+  change,
+  items,
+  people,
+}: {
+  feed: Feed;
+  p: Preferences;
+  change: (k: keyof Preferences, v: string) => void;
+  items: RadarEvent[];
+  people: Query["people"];
+}) {
+  const t = useT();
+  const option = (k: keyof Preferences, label: string, values: (string | undefined)[]) => {
+    const options = [...new Set([...values, p[k]].filter((x): x is string => !!x))].sort();
+    return (
+      <Choice label={label} value={p[k]} options={options} all onChange={(v) => change(k, v)} />
+    );
+  };
+  return (
+    <div className="radar-fields">
+      {(feed === "Following" || feed === "Trending") && (
+        <Choice
+          label="Media type"
+          value={p.media}
+          options={[
+            ["all", "All titles"],
+            ["movie", "Movies"],
+            ["series", "TV shows"],
+          ]}
+          onChange={(v) => change("media", v)}
         />
-        <button
-          type="button"
-          aria-label={t("Next month")}
-          onClick={() => moveMonth(1)}
-          className="rounded-lg p-2 hover:bg-elevated"
-        >
-          <ChevronRight size={18} className="dir-icon" />
-        </button>
-      </div>
-      {loading ? (
-        Array.from({ length: 6 }, (_, i) => (
-          <div
-            key={i}
-            aria-label={i === 0 ? t("Loading") : undefined}
-            className="h-12 rounded-lg bg-elevated motion-safe:animate-pulse"
-          />
-        ))
-      ) : error ? (
-        <RetryMessage onRetry={() => setAttempt((n) => n + 1)} />
-      ) : items.length ? (
-        <Timeline
-          digital
-          items={items}
-          attribution={new Map(items.map((item) => [item.id, item.people]))}
+      )}
+      {feed === "Following" && (
+        <Choice
+          label="Followed person"
+          value={p.person}
+          options={people.map((p) => [String(p.id), p.name])}
+          all
+          onChange={(v) => change("person", v)}
         />
-      ) : (
-        <div className="flex min-h-40 max-w-full flex-col justify-center gap-3 text-[13px] leading-relaxed text-ink-subtle">
+      )}
+      {option(
+        "genre",
+        "Genre",
+        items.flatMap((e) => e.meta.genres ?? []),
+      )}
+      {option(
+        "language",
+        "Language",
+        items.map((e) => e.meta.originalLanguage),
+      )}
+      <Choice
+        label="Minimum rating"
+        value={p.rating}
+        options={Array.from({ length: 10 }, (_, i) => String(i + 1))}
+        all
+        onChange={(v) => change("rating", v)}
+      />
+      {feed !== "Trending" && (
+        <>
+          {option(
+            "kind",
+            "Release type",
+            items.map((e) => e.kind),
+          )}
+          {option(
+            "confidence",
+            "Date certainty",
+            items.map((e) => e.confidence),
+          )}
+          {(feed === "Following" || feed === "TV Releases") &&
+            option(
+              "production",
+              "Production status",
+              items.map((e) => e.production ?? "Unknown"),
+            )}
+        </>
+      )}
+      <Choice
+        label="Sort by"
+        value={p.sort}
+        options={[
+          "Default",
+          ...(feed === "Trending" ? [] : ["Oldest first", "Newest first"]),
+          "Rating",
+          ...(feed === "TV Releases" ? [] : ["Popularity"]),
+        ]}
+        onChange={(v) => change("sort", v)}
+      />
+      {feed === "Following" && (
+        <>
+          <label>
+            {t("From")}
+            <input
+              type="date"
+              value={p.from}
+              max={p.to || undefined}
+              onChange={(e) => change("from", e.target.value)}
+            />
+          </label>
+          <label>
+            {t("Through")}
+            <input
+              type="date"
+              value={p.to}
+              min={p.from || undefined}
+              onChange={(e) => change("to", e.target.value)}
+            />
+          </label>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Section({ feed, common, today }: { feed: Feed; common: Common; today: string }) {
+  const t = useT();
+  const { setView } = useView();
+  const profile = activeProfileId();
+  const [p, setPrefs] = useState(() => readPreferences(profile, feed));
+  const [filters, setFilters] = useState(false);
+  const [page, setPage] = useState(1);
+  const update = (next: Preferences) => {
+    setPage(1);
+    savePreferences(profile, feed, next);
+    setPrefs(next);
+  };
+  const change = (k: keyof Preferences, v: string) => update({ ...p, [k]: v });
+  const range = releaseRange(p, today);
+  const calendar = feed !== "Following" && feed !== "Trending";
+  const rankedPage =
+    feed === "Trending" && !p.genre && !p.language && !p.rating && p.sort === "Default"
+      ? page
+      : undefined;
+  const sync = useRadarFeed({
+    ...common,
+    ...range,
+    feed,
+    media: p.media,
+    period: p.period,
+    page: rankedPage,
+  });
+  const items = useMemo(
+    () =>
+      feed === "TV Releases" ? mergeSchedules(sync.data?.items ?? []) : (sync.data?.items ?? []),
+    [feed, sync.data?.items],
+  );
+  const selected = useMemo(() => selectEvents(items, p), [items, p]);
+  const initial = defaults(feed);
+  const count = (Object.keys(p) as Array<keyof Preferences>).filter(
+    (k) => k !== "mode" && k !== "period" && initial[k] !== p[k],
+  ).length;
+  const move = (step: number) => {
+    const days = Math.max(1, 1 + (Date.parse(range.to) - Date.parse(range.from)) / 86400000) * step;
+    update({ ...p, from: addDays(range.from, days), to: addDays(range.to, days) });
+  };
+  return (
+    <section className="radar-section">
+      <header className="radar-head">
+        <div>
+          <h2>{t(feed)}</h2>
           <p>
-            {people.length
-              ? t(
-                  "No matching digital releases from your Following in Egypt this month. Try another month or follow more people; regional records may be incomplete.",
-                )
-              : t("Follow actors and directors to find their verified digital releases.")}
+            {feed === "Digital Releases"
+              ? t("Earliest recorded digital release worldwide.")
+              : feed === "Theatrical Releases"
+                ? t("Premieres, limited runs and theatrical openings worldwide.")
+                : feed === "TV Releases"
+                  ? t("Series, seasons and episodes from TMDB and TVmaze.")
+                  : feed === "Following"
+                    ? t("The past twelve months and upcoming work from people you follow.")
+                    : t("Movies and television in TMDB ranking order.")}
           </p>
-          <button
-            type="button"
-            onClick={() => setView("following")}
-            className="self-start text-accent hover:underline"
-          >
-            {t("Manage Following")}
-          </button>
         </div>
+        {feed === "Following" && (
+          <button className="radar-link" onClick={() => setView("following")}>
+            {t("Manage Following")} ↗
+          </button>
+        )}
+      </header>
+      <div className="radar-tools">
+        {calendar && (
+          <div className="radar-range">
+            <button aria-label={t("Previous period")} onClick={() => move(-1)}>
+              ‹
+            </button>
+            <label>
+              {t("From")}
+              <input
+                type="date"
+                value={range.from}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  if (v) update({ ...p, from: v, to: v > range.to ? addDays(v, 6) : range.to });
+                }}
+              />
+            </label>
+            <label>
+              {t("Through")}
+              <input
+                type="date"
+                value={range.to}
+                min={range.from}
+                onChange={(e) => {
+                  if (e.target.value >= range.from) change("to", e.target.value);
+                }}
+              />
+            </label>
+            <button aria-label={t("Next period")} onClick={() => move(1)}>
+              ›
+            </button>
+          </div>
+        )}
+        {feed === "Trending" ? (
+          <div className="radar-switch">
+            {(["day", "week"] as const).map((period) => (
+              <button
+                key={period}
+                aria-pressed={p.period === period}
+                onClick={() => change("period", period)}
+              >
+                {period === "day" ? t("Trending Today") : t("Trending This Week")}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="radar-switch" aria-label={t("Display mode")}>
+            {["Timeline", "Poster grid", "Calendar"].map((mode) => (
+              <button
+                key={mode}
+                aria-pressed={p.mode === mode}
+                onClick={() => change("mode", mode)}
+              >
+                {t(mode)}
+              </button>
+            ))}
+          </div>
+        )}
+        <button
+          className="radar-action"
+          aria-expanded={filters}
+          onClick={() => setFilters(!filters)}
+        >
+          <SlidersHorizontal size={15} />
+          {t("Filters")}
+          {count > 0 && " (" + count + ")"}
+        </button>
+        {count > 0 && (
+          <button
+            className="radar-link"
+            onClick={() => update({ ...initial, mode: p.mode, period: p.period })}
+          >
+            {t("Clear filters")}
+          </button>
+        )}
+      </div>
+      {filters && (
+        <Filters feed={feed} p={p} change={change} items={items} people={common.people} />
+      )}
+      <div className="radar-meta">
+        <span>{t("{n} results", { n: selected.length })}</span>
+        {rankedPage && (sync.data?.pages ?? 0) > 1 && (
+          <div className="radar-switch">
+            <button
+              aria-label={t("Previous page")}
+              disabled={page <= 1}
+              onClick={() => setPage(page - 1)}
+            >
+              ‹
+            </button>
+            <span>
+              {page} / {sync.data?.pages}
+            </span>
+            <button
+              aria-label={t("Next page")}
+              disabled={page >= (sync.data?.pages ?? 1)}
+              onClick={() => setPage(page + 1)}
+            >
+              ›
+            </button>
+          </div>
+        )}
+        <SyncStatus sync={sync} />
+      </div>
+      {selected.length > 0 ? (
+        <Results key={JSON.stringify(p)} feed={feed} items={selected} prefs={p} />
+      ) : (
+        sync.online &&
+        !sync.loading &&
+        !sync.data?.failures && (
+          <p className="radar-empty">
+            {feed === "Following" && !common.people.length
+              ? t("Follow people to see their projects here.")
+              : t("No matching records in this scope.")}
+          </p>
+        )
       )}
     </section>
   );
 }
 
-function ReleasesSection({ tmdbKey }: { tmdbKey: string }) {
+function Digest({
+  feed,
+  period = "day",
+  common,
+  today,
+  open,
+}: {
+  feed: Feed;
+  period?: "day" | "week";
+  common: Common;
+  today: string;
+  open: (f: Feed, period?: "day" | "week") => void;
+}) {
   const t = useT();
-  const [kind, setKind] = useState<ReleaseKind>("upcoming");
-  const loadPage = useCallback(
-    (page: number) => fetchReleases(tmdbKey, kind, page),
-    [tmdbKey, kind],
+  const sync = useRadarFeed({
+    ...common,
+    feed,
+    from: addDays(today, -3),
+    to: addDays(today, 3),
+    page: 1,
+    media: "all",
+    period,
+  });
+  const rows = useMemo(
+    () =>
+      feed === "TV Releases" ? mergeSchedules(sync.data?.items ?? []) : (sync.data?.items ?? []),
+    [sync.data?.items, feed],
   );
-  const s = usePagedSection(loadPage);
-  const [filter, setFilter] = useState<MediaFilter>("all");
-  const { people } = useFollows();
-  const { credits } = useFollowCredits(tmdbKey, people);
-  const attribution = useMemo(() => new Map(credits.map((c) => [c.id, c.people])), [credits]);
-  const shown = s.items.filter((item) => filter === "all" || item.type === filter);
+  const past = rows
+    .filter((e) => e.day && e.day <= today)
+    .sort((a, b) => b.day!.localeCompare(a.day!));
+  const future = rows
+    .filter((e) => !e.day || e.day > today)
+    .sort((a, b) => (a.day ?? "9999").localeCompare(b.day ?? "9999"));
+  const lead = feed === "Digital Releases" ? (past[0] ?? future[0]) : undefined;
+  const groups: [string, RadarEvent[]][] =
+    feed === "Following" || feed === "Digital Releases"
+      ? [
+          ["Recently released", past],
+          ["Upcoming", future],
+        ]
+      : [["", feed === "Trending" ? rows : [...past, ...future]]];
   return (
-    <section className="grid gap-4">
-      <header className="flex flex-wrap items-center gap-3">
-        {(["upcoming", "new"] as const).map((id) => (
-          <button key={id} aria-pressed={kind === id} className={PILL} onClick={() => setKind(id)}>
-            {id === "new" ? t("Recently released") : t("Upcoming")}
-          </button>
-        ))}
-        <MediaSelect value={filter} change={setFilter} />
-      </header>
-      <Timeline items={shown} descending={kind === "new"} attribution={attribution} />
-      {s.error ? (
-        <RetryMessage onRetry={s.retry} />
-      ) : s.loading ? (
-        <Spinner />
-      ) : (
-        !shown.length && <RowMessage>{t("TMDB lists nothing here yet.")}</RowMessage>
+    <section className="radar-digest">
+      <button
+        className="radar-digest-heading"
+        onClick={() => open(feed, feed === "Trending" ? period : undefined)}
+      >
+        <h2>
+          {feed === "Trending"
+            ? period === "day"
+              ? t("Trending Today")
+              : t("Trending This Week")
+            : t(feed)}
+        </h2>
+        <ArrowUpRight size={18} />
+      </button>
+      {lead?.meta.background && (
+        <img className="radar-lead-art" src={lead.meta.background} alt="" loading="lazy" />
       )}
-      {s.hasMore && !s.error && <ShowMore loading={s.loading} onClick={s.more} />}
+      {groups.map(([label, list]) => (
+        <div key={label}>
+          {label && <h3>{t(label)}</h3>}
+          {list.slice(0, label ? 2 : 3).map((e) => (
+            <EventRow key={e.key} event={e} brief />
+          ))}
+          {!list.length && sync.online && !sync.loading && !sync.data?.failures && (
+            <small>{t("No matching records in this scope.")}</small>
+          )}
+        </div>
+      ))}
+      <SyncStatus sync={sync} />
     </section>
   );
 }
@@ -580,105 +491,74 @@ function ReleasesSection({ tmdbKey }: { tmdbKey: string }) {
 export function RadarView({ active = true }: { active?: boolean }) {
   const t = useT();
   const { settings } = useSettings();
-  const { openSettings, setView } = useView();
+  const { openSettings } = useView();
   const { people } = useFollows();
-  const [space, setSpace] = useState("For You");
-  const [digital, setDigital] = useState(false);
-  const tmdbKey = settings.tmdbKey;
+  const [tab, setTab] = useState<Tab>("Overview");
+  const [today, setToday] = useState(() => localIsoDay());
+  useEffect(() => {
+    if (!active) return;
+    const timer = setInterval(() => setToday(localIsoDay()), 60000);
+    return () => clearInterval(timer);
+  }, [active]);
   const scrollRef = useRef<HTMLElement>(null);
-  const [scrollEl, setScrollEl] = useState<HTMLElement | null>(null);
   useScrollMemory("radar", scrollRef, active);
-
-  const scrollCb = useCallback((el: HTMLElement | null) => {
-    (scrollRef as { current: HTMLElement | null }).current = el;
-    setScrollEl(el);
-  }, []);
-
+  const common = { key: settings.tmdbKey, people, translate: settings.translateTitles };
+  const open = (f: Feed, period?: "day" | "week") => {
+    if (period) {
+      const profile = activeProfileId();
+      savePreferences(profile, f, { ...readPreferences(profile, f), period });
+    }
+    setTab(f);
+    scrollRef.current?.scrollTo({ top: 0 });
+  };
   return (
     <main
+      ref={scrollRef}
       data-frame-page="radar"
-      ref={scrollCb}
-      className="relative h-full overflow-y-auto overflow-x-hidden bg-canvas"
+      className="radar-page relative h-full overflow-y-auto overflow-x-hidden bg-canvas"
     >
-      <ScrollRootContext.Provider value={scrollEl}>
-        <div className="relative flex w-full flex-col gap-6 px-5 md:px-12 pb-32 pt-12">
-          <header className="frame-section-heading">
-            <h1 className="text-[34px] font-semibold tracking-tight text-ink">{t("Radar")}</h1>
-            <p className="mt-1 text-[14px] text-ink-subtle">
-              {people.length > 0
-                ? people.length === 1
-                  ? t("Following 1 person.")
-                  : t("Following {n} people.", { n: people.length })
-                : t("Follow actors and directors to shape what you see here.")}{" "}
-              <button
-                type="button"
-                onClick={() => setView("following")}
-                className="text-accent hover:underline"
-              >
-                {t("Manage Following")}
-              </button>
-            </p>
-          </header>
-          {!tmdbKey ? (
-            <div className="flex flex-col items-start gap-3 rounded-2xl bg-surface p-6 ring-1 ring-edge-soft">
-              <p className="text-[14px] text-ink">
-                {t("Radar reads titles and people from TMDB. Add your TMDB key to use it.")}
-              </p>
-              <button
-                type="button"
-                onClick={() => openSettings("library")}
-                className="rounded-full bg-accent px-4 py-1.5 text-[13px] font-semibold text-canvas"
-              >
-                {t("Add TMDB key")}
-              </button>
+      <div className="radar-body">
+        <header className="frame-section-heading radar-mast">
+          <h1>{t("Radar")}</h1>
+          <span>
+            {t("Worldwide")} · {t("Cairo time")}
+          </span>
+        </header>
+        <nav className="frame-radar-index" aria-label={t("Radar")}>
+          {(["Overview", ...feeds] as Tab[]).map((id) => (
+            <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>
+              {t(id)}
+            </button>
+          ))}
+        </nav>
+        {!common.key && (
+          <p className="radar-key">
+            {t("Connect TMDB for movie releases, filmographies and trending titles.")}{" "}
+            <button onClick={() => openSettings("library")}>{t("Add TMDB key")}</button>
+          </p>
+        )}
+        {active &&
+          (tab === "Overview" ? (
+            <div className="radar-overview">
+              {feeds
+                .filter((f) => !!common.key || f === "TV Releases")
+                .map((feed) => (
+                  <Digest key={feed} feed={feed} common={common} today={today} open={open} />
+                ))}
+              {common.key && (
+                <Digest feed="Trending" period="week" common={common} today={today} open={open} />
+              )}
             </div>
           ) : (
-            <>
-              <nav className="frame-radar-index" aria-label={t("Radar")}>
-                {["For You", "Releases", "Explore"].map((label) => (
-                  <button
-                    key={label}
-                    type="button"
-                    aria-pressed={space === label}
-                    onClick={() => setSpace(label)}
-                  >
-                    {t(label)}
-                  </button>
-                ))}
-              </nav>
-              {active &&
-                (space === "For You" ? (
-                  <ForYouSection tmdbKey={tmdbKey} />
-                ) : space === "Explore" ? (
-                  <TrendingSection tmdbKey={tmdbKey} />
-                ) : (
-                  <section className="grid gap-5">
-                    <div className="flex gap-3">
-                      {[false, true].map((value) => (
-                        <button
-                          key={String(value)}
-                          aria-pressed={digital === value}
-                          className={PILL}
-                          onClick={() => setDigital(value)}
-                        >
-                          {value
-                            ? t("Digital Releases") + " · " + t("Egypt")
-                            : t("Release calendar")}
-                        </button>
-                      ))}
-                    </div>
-                    {digital ? (
-                      <DigitalReleasesSection tmdbKey={tmdbKey} />
-                    ) : (
-                      <ReleasesSection tmdbKey={tmdbKey} />
-                    )}
-                  </section>
-                ))}
-            </>
-          )}
-        </div>
-        <BackToTop scrollRef={scrollRef} />
-      </ScrollRootContext.Provider>
+            (common.key || tab === "TV Releases") && (
+              <Section key={activeProfileId() + tab} feed={tab} common={common} today={today} />
+            )
+          ))}
+        <footer>
+          {t("Coverage depends on published source records. Future dates may change.")}
+        </footer>
+      </div>
+      <BackToTop scrollRef={scrollRef} />
     </main>
   );
 }

@@ -1,0 +1,307 @@
+.radar-page {
+  color: var(--color-ink);
+  container-type: inline-size;
+}
+.radar-body {
+  padding: clamp(1rem, 4vw, 3rem);
+  padding-bottom: 6rem;
+  display: grid;
+  gap: 1.4rem;
+}
+.radar-mast,
+.radar-head,
+.radar-tools,
+.radar-meta,
+.radar-sync,
+.radar-range,
+.radar-switch,
+.radar-fields,
+.radar-digest-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.radar-mast,
+.radar-head,
+.radar-meta,
+.radar-digest-heading {
+  justify-content: space-between;
+}
+.radar-mast {
+  border-bottom: 1px solid var(--color-edge-soft);
+  padding-bottom: 1rem;
+}
+.radar-mast h1 {
+  font: 500 2.5rem var(--frame-display, serif);
+}
+.radar-mast span,
+.radar-sync,
+.radar-meta,
+.radar-page footer,
+.radar-page small,
+.radar-head p {
+  color: var(--color-ink-muted);
+  font-size: 0.8rem;
+}
+.radar-page .frame-radar-index {
+  justify-self: start;
+}
+.radar-page button:focus-visible,
+.radar-page input:focus-visible,
+.radar-page select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.radar-page button:hover,
+.radar-link,
+.radar-key button {
+  color: var(--color-accent);
+}
+.radar-page button:disabled {
+  opacity: 0.5;
+}
+.radar-page button[aria-pressed="true"] {
+  background: var(--color-elevated);
+  color: var(--color-accent);
+}
+.radar-section,
+.radar-results,
+.radar-calendars {
+  display: grid;
+  gap: 1.15rem;
+  min-width: 0;
+}
+.radar-head h2,
+.radar-digest h2 {
+  font: 500 clamp(1.2rem, 2vw, 1.7rem) var(--frame-display, serif);
+}
+.radar-tools,
+.radar-fields {
+  gap: 0.65rem 1rem;
+}
+.radar-tools {
+  border-block: 1px solid var(--color-edge-soft);
+  padding-block: 0.7rem;
+}
+.radar-range label,
+.radar-fields label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+}
+.radar-range input,
+.radar-fields :is(input, select),
+.radar-action,
+.radar-switch button,
+.radar-range button {
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-edge-soft);
+  border-radius: var(--frame-radius, 6px);
+  padding: 0.35rem 0.65rem;
+  font-size: 0.82rem;
+}
+.radar-switch {
+  gap: 0.2rem;
+}
+.radar-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+}
+.radar-sync {
+  font-size: 0.75rem;
+  gap: 0.4rem;
+}
+.radar-sync button {
+  padding: 0.45rem;
+}
+.radar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.radar-entry {
+  display: flex;
+  align-items: start;
+  gap: 0.4rem;
+  min-width: 0;
+  border-bottom: 1px solid var(--color-edge-soft);
+  padding: 0.45rem 0;
+}
+.radar-title {
+  text-align: start;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex: 1;
+}
+.radar-title :is(strong, small) {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.radar-title strong {
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1.3;
+}
+.radar-title small {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  margin-top: 0.15rem;
+}
+.radar-title img,
+.radar-art-placeholder {
+  width: 2.65rem;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  flex: none;
+  border-radius: var(--frame-radius, 4px);
+  background: var(--color-surface);
+}
+.radar-art-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--color-ink-muted);
+  font-family: var(--frame-display, serif);
+}
+.radar-poster .radar-title {
+  display: grid;
+  width: 100%;
+  align-content: start;
+  gap: 0.5rem;
+}
+.radar-poster .radar-title :is(img, .radar-art-placeholder) {
+  width: 100%;
+}
+.radar-provenance {
+  font-size: 0.7rem;
+  color: var(--color-ink-muted);
+  max-width: 40%;
+  text-align: end;
+}
+.radar-poster .radar-provenance {
+  max-width: 100%;
+  text-align: start;
+}
+.radar-evidence {
+  display: grid;
+  gap: 0.3rem;
+  overflow-wrap: anywhere;
+}
+.radar-provenance button {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.radar-day {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) 1fr;
+  gap: 0.75rem;
+}
+.radar-day h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  padding-block: 0.8rem;
+}
+.radar-results h3,
+.radar-calendars h3 {
+  font-size: 1.15rem;
+  padding-block: 0.65rem;
+}
+.radar-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.3rem;
+}
+.radar-digest {
+  border-top: 2px solid var(--color-edge-soft);
+  padding-top: 0.65rem;
+  min-width: 0;
+}
+.radar-digest:first-child {
+  border-color: var(--color-accent);
+}
+.radar-digest-heading {
+  width: 100%;
+  text-align: start;
+  margin-bottom: 0.75rem;
+}
+.radar-lead-art {
+  width: 100%;
+  max-height: 9rem;
+  aspect-ratio: 4/1;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: var(--frame-radius, 4px);
+}
+.radar-digest h3 {
+  font-size: 0.77rem;
+  color: var(--color-accent);
+  margin-block: 0.7rem 0.3rem;
+}
+.radar-digest .radar-sync {
+  justify-content: flex-end;
+}
+.radar-digest .radar-entry:last-child {
+  border-bottom: 0;
+}
+.radar-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--color-edge-soft);
+}
+.radar-calendar > b,
+.radar-cell {
+  background: var(--color-canvas);
+  padding: 0.35rem;
+  min-width: 0;
+}
+.radar-calendar > b,
+.radar-cell time {
+  font-size: 0.74rem;
+  color: var(--color-ink-muted);
+}
+.radar-cell {
+  min-height: 4.3rem;
+}
+.radar-cell .radar-entry {
+  display: block;
+}
+.radar-cell .radar-title :is(img, .radar-art-placeholder) {
+  display: none;
+}
+.radar-cell .radar-title strong {
+  font-size: 0.78rem;
+}
+.radar-cell .radar-provenance {
+  max-width: 100%;
+  text-align: start;
+}
+.radar-empty {
+  color: var(--color-ink-muted);
+  padding-block: 1rem;
+}
+.radar-page footer {
+  border-top: 1px solid var(--color-edge-soft);
+  padding-top: 1rem;
+}
+@container (max-width:700px) {
+  .radar-overview,
+  .radar-day {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .radar-calendars {
+    overflow: auto;
+  }
+  .radar-calendar {
+    min-width: 640px;
+  }
+}
