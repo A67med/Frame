@@ -60,7 +60,7 @@ Start with a preset, then open **Settings → Appearance → Your themes** to ch
 
 ## Install
 
-1. On Windows 10 or 11 x64, open the [latest release](https://github.com/A67med/Frame/releases/latest) and download the x64 setup executable.
+1. On Windows 10 or 11 x64, open the [latest stable release](https://github.com/A67med/Frame/releases/latest) and download the x64 setup executable. See the [v0.6.0 changelog](docs/releases/v0.6.0.md) for the Radar redesign.
 2. Run the installer under the Windows account that will use Frame. The installer includes the native media engine and its sidecars. The interface runs in Microsoft Edge WebView2.
 3. Open Frame and choose a media folder. Enable online metadata or add-ons in Settings if you want them.
 
