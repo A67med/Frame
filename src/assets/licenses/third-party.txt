@@ -2,7 +2,7 @@ THIRD-PARTY SOFTWARE NOTICES
 
 Harbor bundles the open source components listed below. Each is used under
 the licence named in its heading. The full text of every licence referenced
-187 components across 7 licences.
+178 components across 7 licences.
 
 here is available in Harbor under Settings, Licenses and attribution.
 
@@ -86,7 +86,7 @@ ISC  (10 components)
       https://github.com/yargs/yargs-parser#readme
 
 ==============================================================================
-MIT  (151 components)
+MIT  (142 components)
 ==============================================================================
 
   @rive-app/canvas 2.41.0
@@ -169,24 +169,12 @@ MIT  (151 components)
       https://github.com/lipis/flag-icons#readme
   gifenc 1.0.3
       https://github.com/mattdesl/gifenc
-  hast-util-from-parse5 8.0.3
-      https://github.com/syntax-tree/hast-util-from-parse5#readme
-  hast-util-parse-selector 4.0.0
-      https://github.com/syntax-tree/hast-util-parse-selector#readme
-  hast-util-raw 9.1.0
-      https://github.com/syntax-tree/hast-util-raw#readme
   hast-util-to-jsx-runtime 2.3.6
       https://github.com/syntax-tree/hast-util-to-jsx-runtime#readme
-  hast-util-to-parse5 8.0.1
-      https://github.com/syntax-tree/hast-util-to-parse5#readme
   hast-util-whitespace 3.0.0
       https://github.com/syntax-tree/hast-util-whitespace#readme
-  hastscript 9.0.1
-      https://github.com/syntax-tree/hastscript#readme
   html-url-attributes 3.0.1
       https://github.com/rehypejs/rehype-minify/tree/main#readme
-  html-void-elements 3.0.0
-      https://github.com/wooorm/html-void-elements#readme
   inline-style-parser 0.2.7
       https://github.com/remarkablemark/inline-style-parser#readme
   is-alphabetical 2.0.1
@@ -329,8 +317,6 @@ MIT  (151 components)
       https://react.dev/
   react-markdown 10.1.0
       https://github.com/remarkjs/react-markdown#readme
-  rehype-raw 7.0.0
-      https://github.com/rehypejs/rehype-raw#readme
   remark-gfm 4.0.1
       https://github.com/remarkjs/remark-gfm#readme
   remark-parse 11.0.0
@@ -377,12 +363,8 @@ MIT  (151 components)
       https://github.com/syntax-tree/unist-util-visit-parents#readme
   vfile 6.0.3
       https://github.com/vfile/vfile#readme
-  vfile-location 5.0.3
-      https://github.com/vfile/vfile-location#readme
   vfile-message 4.0.3
       https://github.com/vfile/vfile-message#readme
-  web-namespaces 2.0.1
-      https://github.com/wooorm/web-namespaces#readme
   webworkify-webpack 2.1.5
       https://github.com/borisirota/webworkify-webpack
   wrap-ansi 6.2.0
