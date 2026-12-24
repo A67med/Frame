@@ -1,6 +1,7 @@
 import { safeFetch } from "@/infrastructure/networking/safe-fetch";
 import { createRequestScheduler } from "@/lib/request-scheduler";
 import { createCatalogCache, isCatalogPath } from "./tmdb-catalog-cache";
+import { isKeptOffline, recallAnswer, rememberAnswer } from "./tmdb-offline-cache";
 
 export const TMDB = "https://api.themoviedb.org/3";
 export const IMG = "https://image.tmdb.org/t/p";
@@ -132,18 +133,52 @@ export async function get<T>(
     const data = await (shared as Promise<T | null>);
     return cacheable ? structuredClone(data) : data;
   }
-  const run = fetchWithRetry<T>(target, path);
+  const run = fetchOrRecall<T>(target, path);
   tmdbInflight.set(target, run);
   try {
     const data = await run;
-    if (cacheable) catalogCache.set(target, data);
+    if (cacheable && tmdbReachable()) catalogCache.set(target, data);
     return data;
   } finally {
     tmdbInflight.delete(target);
   }
 }
 
-async function fetchWithRetry<T>(target: string, path: string): Promise<T | null> {
+/** How long after a failed connection earlier answers are tried first. */
+const UNREACHABLE_MS = 20_000;
+let unreachableUntil = 0;
+
+function tmdbReachable(): boolean {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return false;
+  return Date.now() >= unreachableUntil;
+}
+
+/**
+ * Asks TMDB and falls back to its last answer when it cannot be reached. While
+ * it is known to be unreachable, an earlier answer is used without waiting for
+ * another request to fail.
+ */
+async function fetchOrRecall<T>(target: string, path: string): Promise<T | null> {
+  const kept = isKeptOffline(path);
+  if (kept && !tmdbReachable()) {
+    const earlier = await recallAnswer<T>(target);
+    if (earlier != null) return earlier;
+  }
+  const answer = await fetchWithRetry<T>(target, path);
+  if (answer !== UNREACHABLE) {
+    if (kept && answer != null) void rememberAnswer(target, answer).catch(() => undefined);
+    return answer;
+  }
+  unreachableUntil = Date.now() + UNREACHABLE_MS;
+  return kept ? recallAnswer<T>(target) : null;
+}
+
+const UNREACHABLE = Symbol("tmdb-unreachable");
+
+async function fetchWithRetry<T>(
+  target: string,
+  path: string,
+): Promise<T | null | typeof UNREACHABLE> {
   for (let attempt = 0; attempt < 4; attempt += 1) {
     try {
       const backoffMs = Math.min(2000, 250 * 2 ** attempt);
@@ -165,8 +200,8 @@ async function fetchWithRetry<T>(target: string, path: string): Promise<T | null
         continue;
       }
       console.warn(`[tmdb] network error on ${path}`, e);
-      return null;
+      return UNREACHABLE;
     }
   }
-  return null;
+  return UNREACHABLE;
 }

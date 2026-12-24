@@ -49,6 +49,11 @@ export function clientFixture({ baseline = false, latency = 0, fetch } = {}) {
     },
     "@/lib/request-scheduler": loadModule(readSource("src/lib/request-scheduler.ts")),
     "./tmdb-catalog-cache": catalogModule(),
+    "./tmdb-offline-cache": {
+      isKeptOffline: () => true,
+      rememberAnswer: async () => {},
+      recallAnswer: async () => null,
+    },
   });
   return { client, requests: () => requests };
 }

@@ -22,6 +22,7 @@ test("release-date requests recover from rate limiting and cache only successful
     },
     "@/lib/request-scheduler": { createRequestScheduler },
     "./tmdb-catalog-cache": { createCatalogCache, isCatalogPath },
+    "./tmdb-offline-cache": { isKeptOffline: () => false },
   };
   new Function("require", "exports", source)((name) => dependencies[name], api);
   const first = await api.get("test-key", "movie/123/release_dates");
