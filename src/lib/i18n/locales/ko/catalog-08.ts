@@ -37,8 +37,6 @@ const catalog08: Record<string, string> = {
   "Read on this device": "이 기기에서 읽기",
   "Read the complete chapter with Edge TTS": "Edge TTS로 전체 챕터 읽기",
   "Read the rest": "나머지 읽기",
-  "Read titles, ids, and any poster/logo/backdrop already saved next to your files. Missing images are filled from TMDB.":
-    "파일 옆에 이미 저장된 제목, ID, 포스터, 로고, 배경 이미지를 읽습니다. 누락된 이미지는 TMDB에서 가져옵니다.",
   "Read {label}": "{label} 읽기",
   "Reader closed on your computer": "컴퓨터에서 리더가 닫혔습니다",
   "Reader review": "독자 리뷰",
@@ -95,7 +93,6 @@ const catalog08: Record<string, string> = {
     "모든 색상 변경, 글꼴 교체, 포스터 크기 조절, 배경화면 설정을 할 수 있습니다.",
   "Recommendations are temporarily unavailable.": "추천을 일시적으로 이용할 수 없습니다.",
   "Recommended": "추천",
-  "Recommended for You": "회원님을 위한 추천",
   "Recommended for you": "회원님을 위한 추천",
   "Reconfigure": "재설정",
   "Reconnecting": "다시 연결하는 중",
@@ -268,7 +265,6 @@ const catalog08: Record<string, string> = {
   "Remove {query}": "{query} 삭제",
   "Remove?": "삭제할까요?",
   "Removed": "삭제됨",
-  "Removed folder from your library": "라이브러리에서 폴더를 제거했습니다",
   'Removed from "{name}"': '"{name}"에서 삭제됨',
   "Removed from My List": "내 리스트에서 삭제됨",
   "Removed from Shelf": "서재에서 제거됨",
@@ -445,7 +441,6 @@ const catalog08: Record<string, string> = {
   "Return to full window": "전체 창으로 돌아가기",
   "Reveal": "표시",
   "Reveal engine folder": "엔진 폴더 열기",
-  "Reveal reviews": "리뷰 표시",
   "Reveal the show or movie artwork.": "프로그램 또는 영화 이미지를 공개합니다.",
   "Reveal the show or movie artwork. Off keeps the title but hides the poster.":
     "프로그램 또는 영화 이미지를 표시합니다. 끄면 제목은 유지하고 포스터만 숨깁니다.",
@@ -454,8 +449,6 @@ const catalog08: Record<string, string> = {
   "Review": "리뷰",
   "Review request": "검토 요청",
   "Review saved": "리뷰가 저장되었습니다",
-  "Reviews are hidden": "리뷰가 숨겨져 있습니다",
-  "Reviews couldn't be loaded right now.": "지금은 리뷰를 불러올 수 없습니다.",
   "Reviews on film pages are blurred until you reveal them.":
     "영화 페이지의 리뷰는 직접 표시할 때까지 흐리게 보입니다.",
   "Revisionist Westerns": "수정주의 웨스턴",
@@ -504,8 +497,6 @@ const catalog08: Record<string, string> = {
   "Rotten Tomatoes Popcornmeter, the audience score (%).":
     "Rotten Tomatoes Popcornmeter, 관객 점수(%).",
   "Rotten Tomatoes audience score": "Rotten Tomatoes 관객 점수",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "TV에 Rotten Tomatoes, Metacritic, Letterboxd, Trakt 및 Simkl 점수를 표시하려면 TV에 MDBList 키를 입력해야 합니다.",
   "Round": "라운드",
   "Rounded": "둥근 글꼴",
   "Rounded background panel behind the text. Most readable.":

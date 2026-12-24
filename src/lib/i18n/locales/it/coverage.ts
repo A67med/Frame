@@ -227,7 +227,6 @@ const coverage: Record<string, string> = {
   "Edit Folder Images": "Modifica immagini delle cartelle",
   "Edit your review": "Modifica la tua recensione",
   "Eisner Winner": "Vincitore dell'Eisner Award",
-  "Enable Letterboxd integration": "Abilita l'integrazione con Letterboxd",
   "Enter your code": "Inserisci il tuo codice",
   "Entertainment": "Intrattenimento",
   "Episode Not Found": "Episodio non trovato",
@@ -370,7 +369,6 @@ const coverage: Record<string, string> = {
   "Leading Lady": "Protagonista",
   "Lease it and return it after a while": "Lo prendi a noleggio e lo restituisci dopo un po'",
   "Legally enforce it": "Lo rende giuridicamente vincolante",
-  "Letterboxd Reviews": "Recensioni di Letterboxd",
   "Licensed": "Con licenza",
   "Lifestyle & Reality": "Lifestyle e reality",
   "Likes": "Mi piace",
@@ -1117,7 +1115,6 @@ const coverage: Record<string, string> = {
   "Preparing narration audio": "Preparazione dell'audio della narrazione",
   "Refresh interval in days": "Intervallo di aggiornamento in giorni",
   "Refresh policy": "Criterio di aggiornamento",
-  "Remove folder?": "Rimuovere la cartella?",
   "Remove server": "Rimuovi server",
   "Remove {name}?": "Rimuovere {name}?",
   "Save and sync": "Salva e sincronizza",
@@ -1217,15 +1214,6 @@ const coverage: Record<string, string> = {
   "{count} titles will never show the content advisory again.#few":
     "{count} titoli non mostreranno mai più l'avvertenza sui contenuti.",
   "Paused on Trakt": "In pausa su Trakt",
-  "On Letterboxd": "Su Letterboxd",
-  "Open Letterboxd profile": "Apri il profilo Letterboxd",
-  "Connect Letterboxd": "Collega Letterboxd",
-  "No Letterboxd lists shared yet": "Ancora nessuna lista Letterboxd condivisa",
-  "Link Letterboxd and the films and lists you keep there show up right here.":
-    "Collega Letterboxd e qui compariranno i film e le liste che tieni lì.",
-  "Show your Letterboxd card": "Mostra la tua scheda Letterboxd",
-  "Off by default. Shows your Letterboxd name, lists and film counts on your profile for anyone who visits. Manage the connection itself in Settings, Letterboxd.":
-    "Disattivato per impostazione predefinita. Mostra il nome, le liste e il numero di film di Letterboxd sul tuo profilo a chiunque lo visiti. Gestisci la connessione nelle Impostazioni, alla voce Letterboxd.",
   "Borderless window": "Finestra senza bordi",
   "True fullscreen covers the whole screen and hides the taskbar, but switching apps can flicker. Borderless window covers the same area with a frameless window, so alt-tab and overlays stay instant. Maximize fills the screen but keeps the taskbar and title bar.":
     "Lo schermo intero reale occupa tutto lo schermo e nasconde la barra delle applicazioni, ma il passaggio da un'app all'altra può causare sfarfallio. La finestra senza bordi copre la stessa area con una finestra priva di cornice, così alt-tab e gli elementi in sovrimpressione restano immediati. La modalità Ingrandita riempie lo schermo ma mantiene la barra delle applicazioni e la barra del titolo.",

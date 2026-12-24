@@ -1019,6 +1019,10 @@ test("backups neither enroll another device nor erase this device's channel or s
         isSecretKey: () => false,
         flushSecrets: async () => {},
       },
+      "@/lib/removed-stremboxd": {
+        isStremboxdSessionKey: () => false,
+        withoutStremboxdEntry: (_key: string, value: string) => value,
+      },
       "@/lib/storage-recovery": h.recovery,
       "@/features/library/local-library": {
         localLibraryReady: async () => {},

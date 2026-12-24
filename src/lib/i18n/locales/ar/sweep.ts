@@ -231,7 +231,6 @@ const sweep: Record<string, string> = {
   "Blur AniList comments by default": "تمويه تعليقات AniList افتراضيًا",
   "Blur Trakt comments by default": "تمويه تعليقات Trakt افتراضيًا",
   "Blur and actions": "التمويه والإجراءات",
-  "Blur comments and reviews by default": "تمويه التعليقات والمراجعات افتراضيًا",
   "Book": "كتاب",
   "Bookmark corner": "زاوية الإشارة المرجعية",
   "Bookmarks": "الإشارات المرجعية",
@@ -311,8 +310,6 @@ const sweep: Record<string, string> = {
   "Color & HDR tone-mapping": "اللون وتعيين درجات HDR",
   "Colors, posters, fonts and wallpaper.": "الألوان والملصقات والخطوط والخلفية.",
   "Combo": "تركيبة",
-  "Comments and reviews on detail pages stay blurred until you reveal them, even when they are not tagged as spoilers. This one switch covers Trakt and Letterboxd.":
-    "تبقى التعليقات والمراجعات في صفحات التفاصيل مموّهة حتى تكشفها، حتى لو لم تُوسم كحرق للأحداث. هذا المفتاح الواحد يشمل Trakt وLetterboxd.",
   "Community collections are unavailable right now.": "مجموعات المجتمع غير متاحة حالياً.",
   "Compare before and after": "قارن قبل وبعد",
   "Comparison by {credit}": "مقارنة من {credit}",
@@ -806,7 +803,6 @@ const sweep: Record<string, string> = {
     "اتركه فارغًا لاستخدام خادم مجتمع Frame، أو أدخل عنوان خادم تشغّله بنفسك.",
   "Let the TV keep its own theme": "ترك التلفزيون بسمته الخاصة",
   "Letterboxd": "Letterboxd",
-  "Letterboxd connection": "الاتصال بـ Letterboxd",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
     "تقييمات Letterboxd وTrakt وMetacritic والجمهور.",
   "Library, watch progress, and addons are syncing.":
@@ -1222,8 +1218,6 @@ const sweep: Record<string, string> = {
     "تُنشأ الغرف عند الطلب وتختفي عند مغادرة آخر شخص.",
   "Rotten Tomatoes Popcornmeter, the audience score (%).":
     "Rotten Tomatoes Popcornmeter، تقييم الجمهور (%).",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "تتطلب تقييمات Rotten Tomatoes وMetacritic وLetterboxd وTrakt وSimkl على التلفاز إدخال مفتاح MDBList على التلفاز.",
   "Row & player title size": "حجم عناوين الصفوف والمشغّل",
   "Rows": "الصفوف",
   "Rows on Home": "الصفوف في الرئيسية",

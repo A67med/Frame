@@ -49,7 +49,6 @@ const downloads: Record<string, string> = {
   "Point Frame at a folder. We scan it for movies and shows, parse titles from filenames, and enrich them with TMDB so they look the same as everything else here. We just remember the path; nothing is copied or moved.":
     "Укажите Frame папку. Мы найдём в ней фильмы и сериалы, определим названия по именам файлов и дополним данными TMDB, чтобы они выглядели так же, как всё остальное здесь. Мы просто запоминаем путь: ничего не копируется и не перемещается.",
   "No video files found in that folder.": "В этой папке нет видеофайлов.",
-  "Couldn't scan that folder.": "Не удалось просканировать папку.",
   "Couldn't open this file": "Не удалось открыть файл",
   ", then try again.": ", затем повторите попытку.",
   "You're offline": "Вы не в сети",

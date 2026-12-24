@@ -233,9 +233,7 @@ const catalog02: Record<string, string> = {
     "Awatary są wyświetlane jako kwadraty, więc kwadratowe obrazy dokładnie wypełniają kafelek. Pozostałe są przycinane względem środka.",
   "Average /10": "Średnia /10",
   "Average /5": "Średnia /5",
-  "Average Letterboxd rating out of 5.": "Średnia ocena Letterboxd w skali do 5.",
   "Average time": "Średni czas",
-  "Avg ★ {rating}": "Śr. ★ {rating}",
   "Award": "Nagroda",
   "Award Icons": "Ikony nagród",
   "Award Nominee": "Nominowany do nagrody",
@@ -415,11 +413,9 @@ const catalog02: Record<string, string> = {
   "Blur AniList comments by default": "Domyślnie rozmywaj komentarze AniList",
   "Blur Trakt comments by default": "Domyślnie rozmywaj komentarze Trakt",
   "Blur and actions": "Rozmycie i działania",
-  "Blur comments and reviews by default": "Domyślnie rozmywaj komentarze i recenzje",
   "Blur descriptions": "Rozmywaj opisy",
   "Blur episode artwork, titles, and descriptions for episodes you have not watched yet, on both shows and anime. Hover an episode to peek.":
     "Rozmywa grafiki, tytuły i opisy nieobejrzanych jeszcze odcinków, zarówno w serialach, jak i anime. Najedź na odcinek, aby podejrzeć.",
-  "Blur reviews by default": "Domyślnie rozmywaj recenzje",
   "Blur spoilers": "Rozmywaj spoilery",
   "Blur stream backdrop": "Rozmyj tło strumienia",
   "Blur thumbnails": "Rozmywaj miniatury",
@@ -497,8 +493,6 @@ const catalog02: Record<string, string> = {
   "Bring the Tissues": "Przygotuj chusteczki",
   "Bring trusted source packages aboard through Frame’s isolated extension worker.":
     "Dodawaj zaufane pakiety źródeł za pośrednictwem izolowanego procesu roboczego rozszerzeń Frame.",
-  "Bring your Letterboxd watchlist, diary, liked films and lists into Frame via the Stremboxd bridge.":
-    "Przenieś listę do obejrzenia, dziennik, polubione filmy i listy z Letterboxd do Frame za pośrednictwem mostu Stremboxd.",
   "Bring your lists with you": "Zabierz swoje listy ze sobą",
   "Bring your own": "Dodaj własne",
   "Bring your own avatars into the library.": "Dodaj własne awatary do biblioteki.",
@@ -676,7 +670,6 @@ const catalog02: Record<string, string> = {
   "Catalog": "Katalog",
   "Catalogs": "Katalogi",
   "Catalogs & metadata": "Katalogi i metadane",
-  "Catalogs to show": "Katalogi do wyświetlenia",
   "Catch stremio:// install links inside Frame": "Obsługuj łącza instalacyjne stremio:// w Frame",
   "Categories": "Kategorie",
   "Cause": "Przyczyna",

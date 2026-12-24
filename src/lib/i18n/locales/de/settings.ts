@@ -76,7 +76,6 @@ const settings: Record<string, string> = {
   "About AniList": "Über AniList",
   "About MyAnimeList": "Über MyAnimeList",
   "About Simkl": "Über Simkl",
-  "About Stremboxd": "Über Stremboxd",
   "About Trakt": "Über Trakt",
   "About two minutes for the auto-deploy path.":
     "Etwa zwei Minuten für die automatische Bereitstellung.",
@@ -279,7 +278,6 @@ const settings: Record<string, string> = {
   "Blur episode artwork, titles, and descriptions for episodes you have not watched yet, on both shows and anime. Hover an episode to peek.":
     "Zeichnet Episodenbilder, Titel und Beschreibungen noch nicht angesehener Episoden bei Serien und Anime weich. Fahre mit der Maus über eine Episode, um eine Vorschau anzuzeigen.",
   "Blur episode images on detail page": "Episodenbilder auf der Detailseite weichzeichnen",
-  "Blur reviews by default": "Rezensionen standardmäßig weichzeichnen",
   "Blur spoilers": "Spoiler weichzeichnen",
   "Blur stream backdrop": "Stream-Hintergrund weichzeichnen",
   "Blur thumbnails": "Vorschaubilder weichzeichnen",
@@ -302,8 +300,6 @@ const settings: Record<string, string> = {
   "Box color": "Feldfarbe",
   "Brighten dark movies": "Dunkle Filme aufhellen",
   "Brightness": "Helligkeit",
-  "Bring your Letterboxd watchlist, diary, liked films and lists into Frame via the Stremboxd bridge.":
-    "Importiere deine Letterboxd-Merkliste, dein Tagebuch, deine mit „Gefällt mir“ markierten Filme und deine Listen über die Stremboxd-Brücke in Frame.",
   "Brings back the small in-app tips you've dismissed without redoing the welcome flow.":
     "Zeigt die kleinen Hinweise in der App wieder an, die du geschlossen hast, ohne die Einführung zu wiederholen.",
   "Browse all releases": "Alle Veröffentlichungen durchsuchen",
@@ -344,7 +340,6 @@ const settings: Record<string, string> = {
     "Begrenzt die Dateigröße. Unbekannte Größen werden dennoch zugelassen.",
   "Card size": "Kartengröße",
   "Cards": "Karten",
-  "Catalogs to show": "Anzuzeigende Kataloge",
   "Catch stremio:// install links inside Frame": "stremio://-Installationslinks in Frame abfangen",
   "Cause": "Ursache",
   "Change…": "Ändern…",
@@ -443,7 +438,6 @@ const settings: Record<string, string> = {
   "Confirm full reset": "Vollständiges Zurücksetzen bestätigen",
   "Conflict": "Konflikt",
   "Connect": "Verbinden",
-  "Connect / Verify": "Verbinden / Verifizieren",
   "Connect AniList": "AniList verbinden",
   "Connect Discord or Telegram and Frame posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
     "Verbinde Discord oder Telegram, damit Frame eine Nachricht sendet, wenn etwas, dem du folgst, bald erscheint. Klicke zuerst auf „Testen“, um dir eine Beispielnachricht zu senden.",
@@ -500,8 +494,6 @@ const settings: Record<string, string> = {
   "Could not reach the server within 1.5 seconds. Check the address and that the server machine is online.":
     "Der Server konnte nicht innerhalb von 1,5 Sekunden erreicht werden. Überprüfe die Adresse und ob der Servercomputer online ist.",
   "Could not read that file.": "Diese Datei konnte nicht gelesen werden.",
-  "Could not resolve that Letterboxd list URL.":
-    "Diese Letterboxd-Listen-URL konnte nicht verarbeitet werden.",
   "Could not send:": "Senden fehlgeschlagen:",
   "Could not send: {error}": "Senden fehlgeschlagen: {error}",
   "Couldn't create the profile. {error}": "Profil konnte nicht erstellt werden. {error}",
@@ -554,7 +546,6 @@ const settings: Record<string, string> = {
   "Custom chrome": "Benutzerdefinierter Fensterrahmen",
   "Custom code": "Benutzerdefinierter Code",
   "Custom image": "Benutzerdefiniertes Bild",
-  "Custom lists": "Benutzerdefinierte Listen",
   "Custom location": "Benutzerdefinierter Speicherort",
   "Custom model id": "Benutzerdefinierte Modell-ID",
   "Custom palette": "Eigene Farbpalette",
@@ -656,7 +647,6 @@ const settings: Record<string, string> = {
     "Diagnose, manuelle Anpassungen und Dinge, die die meisten nie brauchen.",
   "Diagonal stripes across the fill, retro vibe.":
     "Diagonale Streifen über der Füllung, im Retro-Stil.",
-  "Diary": "Tagebuch",
   "Dim": "Abdunkeln",
   "Dim overlay": "Abdunkelung",
   "Direct P2P streaming": "Direktes P2P-Streaming",
@@ -765,7 +755,6 @@ const settings: Record<string, string> = {
   "Empty. The dials above cover what most people ever need.":
     "Leer. Die Regler oben decken alles ab, was die meisten je brauchen.",
   "Enable Anime4K": "Anime4K aktivieren",
-  "Enable Letterboxd integration": "Letterboxd-Integration aktivieren",
   "Enable SVP": "SVP aktivieren",
   "Enable TV navigation above to use focus navigation in the player.":
     "Aktiviere oben die TV-Navigation, um die Fokusnavigation im Player zu verwenden.",
@@ -912,8 +901,6 @@ const settings: Record<string, string> = {
   "From other devices on your Wi-Fi": "Von anderen Geräten in deinem WLAN",
   "Full": "Voll",
   "Full hero banner": "Vollflächiges Hero-Banner",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Frame never stores it.":
-    "Im Vollmodus meldest du dich mit deinem Letterboxd-Passwort an, um zusätzlich dein Tagebuch, die Aktivitäten deiner Freunde und deine persönlichen Bewertungen freizuschalten. Dein Passwort wird nur an Stremboxd gesendet, um ein Token zu erhalten; Frame speichert es niemals.",
   "Full mode — diary, friends & ratings enabled":
     "Vollmodus: Tagebuch, Freunde und Bewertungen aktiviert",
   "Full quality frames": "Einzelbilder in voller Qualität",
@@ -1043,7 +1030,6 @@ const settings: Record<string, string> = {
     "Hero-Karussell, Top 10, Trends, Im Kino und Reihen für einzelne Dienste.",
   "Hero carousel, Top 10, Trending, In Theaters, per-service rails. Addon catalogs append underneath, deduped.":
     "Hero-Karussell, Top 10, Trends, Im Kino und Reihen pro Dienst. Add-on-Kataloge werden darunter angefügt und Duplikate entfernt.",
-  "Hidden catalogs": "Ausgeblendete Kataloge",
   "Hide Live TV": "Live-TV ausblenden",
   "Hide adult content": "Inhalte für Erwachsene ausblenden",
   "Hide anime": "Anime ausblenden",
@@ -1271,7 +1257,6 @@ const settings: Record<string, string> = {
   "Let your graphics card do the heavy lifting of decoding video. It saves battery and keeps the CPU cool. Auto is right for almost everyone; only switch if playback looks wrong or won't start.":
     "Überlasse deiner Grafikkarte die aufwendige Videodekodierung. Das spart Akku und hält die CPU kühl. „Automatisch“ ist für fast alle die richtige Wahl; wechsle nur, wenn die Wiedergabe fehlerhaft ist oder nicht startet.",
   "Letterboxd password": "Letterboxd-Passwort",
-  "Letterboxd username": "Letterboxd-Benutzername",
   "Library & metadata": "Mediathek und Metadaten",
   "Library is empty. Nothing to repair.": "Mediathek ist leer. Nichts zu reparieren.",
   "Library, watch progress, and addon collection sync from this account.":
@@ -1279,7 +1264,6 @@ const settings: Record<string, string> = {
   "Lifts shadows so the pitch-black scenes are actually watchable.":
     "Hellt Schatten auf, damit tiefschwarze Szenen tatsächlich erkennbar sind.",
   "Lighter (w300)": "Leichter (w300)",
-  "Liked Films": "Mit „Gefällt mir“ markierte Filme",
   "Likely cam": "Wahrscheinlich Cam",
   "Line-free video mode": "Zeilenfreier Videomodus",
   "Live TV": "Live-TV",
@@ -1546,8 +1530,6 @@ const settings: Record<string, string> = {
   "Outline thickness": "Konturstärke",
   "Output device": "Ausgabegerät",
   "Overlay": "Einblendung",
-  "Overlays your Letterboxd rating on catalog posters (when available).":
-    "Blendet deine Letterboxd-Bewertung auf Katalogpostern ein, sofern verfügbar.",
   "PANELS": "PANELS",
   "PDF (print)": "PDF (Druck)",
   "PIN": "PIN",
@@ -1650,7 +1632,6 @@ const settings: Record<string, string> = {
     "Verbinde Frame mit einem Streaming-Server auf einem anderen Gerät, etwa dem Stremio-Dienst auf einem Heimserver. P2P-Streams werden dann auf diesem Gerät statt auf diesem Computer heruntergeladen und wiedergegeben.",
   "Pop-up position": "Pop-up-Position",
   "Popular": "Beliebt",
-  "Popular This Week": "Diese Woche beliebt",
   "Popular · AIO": "Beliebt · AIO",
   "Port": "Port",
   "Position": "Position",
@@ -1720,7 +1701,6 @@ const settings: Record<string, string> = {
     "Erhalte frühe Versionen mit den neuesten Fehlerbehebungen, bevor sie in der stabilen Version erscheinen. Betaversionen können noch Ecken und Kanten haben. Deaktiviere dies, um beim nächsten Update zur stabilen Version zurückzukehren.",
   "Recolor everything, swap fonts, resize posters, set a wallpaper.":
     "Alles neu einfärben, Schriftarten wechseln, Poster skalieren und ein Hintergrundbild festlegen.",
-  "Recommended for You": "Für dich empfohlen",
   "Record GIF": "GIF aufnehmen",
   "Recovery": "Wiederherstellung",
   "Redeploy": "Erneut bereitstellen",
@@ -2029,7 +2009,6 @@ const settings: Record<string, string> = {
   "Show forum threads and comments from AniList on anime detail pages.":
     "Zeige Forenthreads und Kommentare von AniList auf Anime-Detailseiten.",
   "Show full descriptions": "Vollständige Beschreibungen anzeigen",
-  "Show my rating on movie posters": "Meine Bewertung auf Filmplakaten anzeigen",
   "Show on Discord": "Auf Discord anzeigen",
   "Show what you are listening to": "Anzeigen, was du hörst",
   "Share the track, artist and album art while music plays, with a Listen in Frame button.":
@@ -2071,8 +2050,6 @@ const settings: Record<string, string> = {
     "Zeigt die Bewertung jeder Folge an. Füge deinen kostenlosen OMDb-API-Schlüssel hinzu, um echte IMDb-Wertungen zu erhalten; ohne ihn wird auf TMDB zurückgegriffen.",
   "Shows the episode synopsis on the cards. Turn it off to hide it.":
     "Zeigt die Episodenzusammenfassung auf den Karten an. Zum Ausblenden deaktivieren.",
-  "Shows your Letterboxd catalogs on the home page and a Letterboxd panel on film pages.":
-    "Zeigt deine Letterboxd-Kataloge auf der Startseite und einen Letterboxd-Bereich auf Filmseiten an.",
   "Side rail": "Seitenleiste",
   "Sidebar layout": "Seitenleistenlayout",
   "Sign in to Frame": "Bei Frame anmelden",
@@ -2381,7 +2358,6 @@ const settings: Record<string, string> = {
   "Tonemap to SDR": "Tonemapping auf SDR",
   "Top": "Oben",
   "Top 10 ribbon": "Top-10-Banderole",
-  "Top 250": "Top 250",
   "Top bar": "Obere Leiste",
   "Top dock": "Oberes Dock",
   "Top left": "Oben links",
@@ -2447,7 +2423,6 @@ const settings: Record<string, string> = {
     "Deaktiviert aufwendige Skalierung und Effekte, sodass das Video einfach abgespielt wird. Schont deinen Rechner am meisten. Wähle dies, wenn etwas ruckelt oder dein Lüfter laut aufdreht.",
   "Two paths: Frame handles the deploy for you, or you do it yourself with wrangler.":
     "Zwei Wege: Frame übernimmt die Bereitstellung für dich oder du erledigst sie selbst mit wrangler.",
-  "Two-factor authentication code": "Code für die Zwei-Faktor-Authentifizierung",
   "Type what you want in plain language and let a model find it. Bring your own API key.":
     "Beschreibe in Alltagssprache, was du suchst, und lass ein Modell danach suchen. Verwende deinen eigenen API-Schlüssel.",
   "Type what you want in plain language and let a model find it. Bring your own OpenRouter key.":
@@ -2522,7 +2497,6 @@ const settings: Record<string, string> = {
     "Verwendest du AIOStreams oder ein anderes Aggregator-Add-on? Dessen eigene Sortierung und Filterung erfolgen innerhalb des Add-ons, bevor Frame die Ergebnisse erhält. Anschließend wendet Frame zusätzlich den oben festgelegten Streamfilter und die Ergebnisreihenfolge an. Wenn weniger Ergebnisse als erwartet erscheinen, lass eine Seite großzügig eingestellt: Lockere entweder die internen Filter des Add-ons oder stelle Frames Streamfilter auf Ausgewogen oder Aus.",
   "VOLUME": "LAUTSTÄRKE",
   "Verified status": "Verifizierungsstatus",
-  "Verify & connect": "Verifizieren und verbinden",
   "Verify it works": "Funktion prüfen",
   "View all": "Alle anzeigen",
   "Vocal clarity": "Sprachverständlichkeit",
@@ -2660,7 +2634,6 @@ const settings: Record<string, string> = {
   "You're on the latest build. Earlier builds show up here as new versions ship.":
     "Du verwendest den neuesten Build. Frühere Builds erscheinen hier, sobald neue Versionen veröffentlicht werden.",
   "You're on the latest version.": "Du verwendest die neueste Version.",
-  "Your Letterboxd password": "Dein Letterboxd-Passwort",
   "Your Stremio sign-in. Library, watch progress, and addons sync from here.":
     "Deine Stremio-Anmeldung. Mediathek, Wiedergabefortschritt und Add-ons werden darüber synchronisiert.",
   "Your Trakt watchlist": "Deine Trakt-Merkliste",
@@ -2725,7 +2698,6 @@ const settings: Record<string, string> = {
   "jina_...": "jina_...",
   "language. Home filters to it.": "Sprache. Die Startseite filtert danach.",
   "languages. Home filters to these.": "Sprachen. Die Startseite filtert danach.",
-  "letterboxd.com/username/list/slug": "letterboxd.com/username/list/slug",
   "mdblist api key": "API-Schlüssel für mdblist",
   "mpv": "mpv",
   "mpv on the desktop app, HTML5 in the browser. The right engine without thinking about it.":

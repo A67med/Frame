@@ -256,7 +256,6 @@ const sweep: Record<string, string> = {
   "Blur AniList comments by default": "AniListのコメントをデフォルトでぼかす",
   "Blur Trakt comments by default": "Traktのコメントをデフォルトでぼかす",
   "Blur and actions": "ぼかしと操作",
-  "Blur comments and reviews by default": "コメントとレビューをデフォルトでぼかす",
   "Book": "書籍",
   "Bookmark corner": "ブックマークの角",
   "Bookmarks": "しおり",
@@ -344,8 +343,6 @@ const sweep: Record<string, string> = {
   "Color & HDR tone-mapping": "色とHDRトーンマッピング",
   "Colors, posters, fonts and wallpaper.": "色、ポスター、フォント、壁紙。",
   "Combo": "コンボ",
-  "Comments and reviews on detail pages stay blurred until you reveal them, even when they are not tagged as spoilers. This one switch covers Trakt and Letterboxd.":
-    "詳細ページのコメントとレビューは、スポイラーとしてタグ付けされていない場合でも、表示するまでぼかされます。この設定はTraktとLetterboxdの両方に適用されます。",
   "Community collections are unavailable right now.":
     "コミュニティコレクションは現在利用できません。",
   "Compare before and after": "変更前と変更後を比較",
@@ -464,7 +461,6 @@ const sweep: Record<string, string> = {
   "Detail recovery": "ディテール復元",
   "Devices": "デバイス",
   "Diagnostics": "診断",
-  "Diary": "日記",
   "Didn't get it? Send another code": "届きませんか？別のコードを送信",
   "Direction": "方向",
   "Disconnect": "接続解除",
@@ -868,7 +864,6 @@ const sweep: Record<string, string> = {
     "空欄のままにするとFrameのコミュニティサーバーを使用します。自分で運用するサーバーのアドレスを入力することもできます。",
   "Let the TV keep its own theme": "テレビ側のテーマを維持",
   "Letterboxd": "Letterboxd",
-  "Letterboxd connection": "Letterboxdとの連携",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
     "Letterboxd、Trakt、Metacritic、視聴者のスコア。",
   "Library, watch progress, and addons are syncing.":
@@ -1315,8 +1310,6 @@ const sweep: Record<string, string> = {
   "Roles": "役割",
   "Rooms are created on demand and disappear when the last person leaves.":
     "ルームは必要に応じて作成され、最後の参加者が退出すると消えます。",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "テレビでRotten Tomatoes、Metacritic、Letterboxd、Trakt、Simklの評価スコアを表示するには、テレビ側でMDBListキーを入力する必要があります。",
   "Row & player title size": "行とプレイヤーのタイトルサイズ",
   "Rows": "行",
   "Rows on Home": "ホームの行",

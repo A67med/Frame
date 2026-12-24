@@ -201,7 +201,6 @@ const identityAudit: Record<string, string> = {
   "Preparing narration audio": "Menyiapkan audio narasi",
   "Refresh interval in days": "Interval penyegaran dalam hari",
   "Refresh policy": "Kebijakan penyegaran",
-  "Remove folder?": "Hapus folder?",
   "Remove server": "Hapus server",
   "Remove {name}?": "Hapus {name}?",
   "Save and sync": "Simpan dan sinkronkan",

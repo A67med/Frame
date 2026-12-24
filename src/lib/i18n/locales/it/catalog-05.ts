@@ -219,7 +219,6 @@ const catalog05: Record<string, string> = {
   "Match the picture quality to your computer, smooth out weak connections, and fine-tune the mpv engine with plain-language controls.":
     "Adatta la qualità dell'immagine al computer, stabilizza le connessioni deboli e regola con precisione il motore mpv tramite comandi intuitivi.",
   "Match this computer": "Adatta a questo computer",
-  "Match with TMDB": "Associa con TMDB",
   "Matched": "Associato",
   "Matching moments": "Momenti corrispondenti",
   "Matching the details": "Confronto dei dettagli",
@@ -581,9 +580,6 @@ const catalog05: Record<string, string> = {
     "La modalità notte attenua delicatamente i momenti più rumorosi per la visione notturna. I profili si attivano al caricamento della traccia successiva e si combinano con il normalizzatore.",
   "Nightmare Maker": "Creatore di incubi",
   "No": "No",
-  "No .nfo files detected. TMDB matching is recommended.":
-    "Nessun file .nfo rilevato. Si consiglia l'associazione tramite TMDB.",
-  "No .nfo files here": "Nessun file .nfo qui",
   "No Chromecast, DLNA, or Roku devices found. Make sure your TV is on, woken up, and on the same Wi-Fi.":
     "Nessun dispositivo Chromecast, DLNA o Roku trovato. Assicurati che la TV sia accesa, attiva e connessa alla stessa rete Wi-Fi.",
   "No Cloudflare accounts found for this token.":
@@ -782,9 +778,6 @@ const catalog05: Record<string, string> = {
     "Ancora nessun promemoria. Usa l'orologio nella pagina di una serie per ricevere notifiche sui nuovi episodi e sulle nuove stagioni.",
   "No response": "Nessuna risposta",
   "No results found.": "Nessun risultato trovato.",
-  "No reviews from your friends for this film.":
-    "Nessuna recensione dei tuoi amici per questo film.",
-  "No reviews yet.": "Ancora nessuna recensione.",
   "No rules match your search.": "Nessuna regola corrisponde alla ricerca.",
   "No saved filters yet. Hit New filter to build one.":
     "Ancora nessun filtro salvato. Premi Nuovo filtro per crearne uno.",
@@ -896,7 +889,6 @@ const catalog05: Record<string, string> = {
   "Not out yet": "Non ancora uscito",
   "Not provided": "Non fornito",
   "Not quit without long notice": "Non dimetterti senza un lungo preavviso",
-  "Not rated": "Senza valutazione",
   "Not right?": "Non è così?",
   "Not running": "Non in esecuzione",
   "Not set": "Non impostato",

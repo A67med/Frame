@@ -383,7 +383,6 @@ const catalog15: Record<string, string> = {
     "Zaraz potem otrzymasz jednorazowy kod odzyskiwania.",
   "You will not be able to change it again for 14 days, and your old handle may be taken by someone else.":
     "Nie będzie można zmienić go ponownie przez 14 dni, a poprzedni identyfikator może zostać zajęty przez inną osobę.",
-  "You ★ {rating}": "Twoja ★ {rating}",
   "You'll leave the player and open the full details page.":
     "Opuścisz odtwarzacz i otworzysz pełną stronę szczegółów.",
   "You'll need this to access settings while controls are on.":
@@ -422,8 +421,6 @@ const catalog15: Record<string, string> = {
   "Your Frame account is signed in on the TV.": "Konto Frame jest zalogowane na telewizorze.",
   "Your IP or device is blocked. Some providers geo restrict or limit how many devices can connect at once.":
     "Twój adres IP lub urządzenie jest zablokowane. Niektórzy dostawcy stosują ograniczenia geograficzne lub ograniczają liczbę urządzeń, które mogą łączyć się jednocześnie.",
-  "Your Letterboxd password": "Twoje hasło do Letterboxd",
-  "Your Letterboxd watchlist is empty.": "Twoja lista do obejrzenia w Letterboxd jest pusta.",
   "Your Lists": "Twoje listy",
   "Your MAL Lists": "Twoje listy MAL",
   "Your MAL: {name}": "Twój MAL: {name}",
@@ -489,7 +486,6 @@ const catalog15: Record<string, string> = {
     "Twoja twarz w pokojach wspólnego oglądania, sesjach i na czacie. Jest nakładana na konto Stremio.",
   "Your favorites": "Twoje ulubione",
   "Your filters": "Twoje filtry",
-  "Your folders": "Twoje foldery",
   "Your friends have not shared anything yet. Activity sharing is off by default.":
     "Twoi znajomi niczego jeszcze nie udostępnili. Udostępnianie aktywności jest domyślnie wyłączone.",
   "Your groups": "Twoje grupy",
@@ -716,7 +712,6 @@ const catalog15: Record<string, string> = {
   "last {episode}": "ostatni: {episode}",
   "lead or co-lead of {n} acclaimed titles": "główna lub równorzędna rola w {n} uznanych tytułach",
   "left": "do lewej",
-  "letterboxd.com/username/list/slug": "letterboxd.com/username/list/slug",
   "libmpv did not load, so playback falls back to HTML5 and formats like MKV may refuse to play. On Linux, install your distribution's libmpv package, then restart Frame.":
     "Nie udało się wczytać libmpv, dlatego odtwarzanie przełączyło się na HTML5, a formaty takie jak MKV mogą nie działać. W systemie Linux zainstaluj pakiet libmpv swojej dystrybucji, a następnie uruchom ponownie Frame.",
   "like": "np.",

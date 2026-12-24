@@ -148,7 +148,6 @@ const catalog07: Record<string, string> = {
   "Reveal comments": "Mostra i commenti",
   "Reveal engine folder": "Mostra la cartella del motore",
   "Reveal image": "Mostra l'immagine",
-  "Reveal reviews": "Mostra le recensioni",
   "Reveal the show or movie artwork.": "Mostra l'immagine della serie o del film.",
   "Reveal the show or movie artwork. Off keeps the title but hides the poster.":
     "Mostra l'immagine della serie o del film. Se disattivato, mantiene il titolo ma nasconde il poster.",
@@ -159,8 +158,6 @@ const catalog07: Record<string, string> = {
   "Review": "Recensione",
   "Review request": "Richiesta di recensione",
   "Review saved": "Recensione salvata",
-  "Reviews are hidden": "Le recensioni sono nascoste",
-  "Reviews couldn't be loaded right now.": "Impossibile caricare le recensioni in questo momento.",
   "Reviews on film pages are blurred until you reveal them.":
     "Le recensioni nelle pagine dei film sono sfocate finché non le mostri.",
   "Revisionist Westerns": "Western revisionisti",
@@ -211,8 +208,6 @@ const catalog07: Record<string, string> = {
   "Rotten Tomatoes Popcornmeter, the audience score (%).":
     "Rotten Tomatoes Popcornmeter, il punteggio del pubblico (%).",
   "Rotten Tomatoes audience score": "Punteggio del pubblico di Rotten Tomatoes",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "Per mostrare sulla TV i punteggi di Rotten Tomatoes, Metacritic, Letterboxd, Trakt e Simkl, devi inserire una chiave MDBList sulla TV.",
   "Round": "Tondo",
   "Rounded": "Arrotondato",
   "Rounded background panel behind the text. Most readable.":
@@ -957,7 +952,6 @@ const catalog07: Record<string, string> = {
   "Show me more like this": "Mostramene altri simili a questo",
   "Show more": "Mostra altro",
   "Show more chapters": "Mostra altri capitoli",
-  "Show my rating on movie posters": "Mostra la mia valutazione sulle locandine dei film",
   "Show off your taste": "Metti in mostra i tuoi gusti",
   "Show off. [b]bold[/b], [color=gold]color[/color], [youtube]link[/youtube], [img]https://...[/img] and more.":
     "Mettiti in mostra. Puoi usare [b]grassetto[/b], [color=gold]colore[/color], [youtube]link[/youtube], [img]https://...[/img] e altro.",
@@ -1046,9 +1040,6 @@ const catalog07: Record<string, string> = {
   "Show {n} more addons": "Mostra altri {n} Add-on",
   "Show {n} more addons#few": "Mostra altri {n} Add-on#few",
   "Show {n} more addons#one": "Mostra un altro {n} Add-on#one",
-  "Show {n} more reviews": "Mostra altre {n} recensioni",
-  "Show {n} more reviews#few": "Mostra altre {n} recensioni#few",
-  "Show {n} more reviews#one": "Mostra un'altra recensione ({n})#one",
   "Showcase": "Vetrina",
   "Showing all sources.": "Sono mostrate tutte le fonti.",
   "Showing first {n1} of {n2} channels. Use search or a category to narrow down.":
@@ -1086,8 +1077,6 @@ const catalog07: Record<string, string> = {
     "Mostra la trama dell'Episodio sulle schede. Disattiva per nasconderla.",
   "Shows the stream list every time.": "Mostra sempre la Lista degli stream.",
   "Shows titles suitable up to age {age}.": "Mostra titoli adatti fino a {age} anni.",
-  "Shows your Letterboxd catalogs on the home page and a Letterboxd panel on film pages.":
-    "Mostra i tuoi cataloghi Letterboxd nella Home e un pannello Letterboxd nelle pagine dei Film.",
   "Showtime": "Orario dello spettacolo",
   "Shrink": "Riduci",
   "Shudder": "Shudder",

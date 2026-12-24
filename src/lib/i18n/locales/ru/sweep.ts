@@ -253,7 +253,6 @@ const sweep: Record<string, string> = {
   "Blur AniList comments by default": "Размывать комментарии AniList по умолчанию",
   "Blur Trakt comments by default": "Размывать комментарии Trakt по умолчанию",
   "Blur and actions": "Размытие и действия",
-  "Blur comments and reviews by default": "Размывать комментарии и отзывы по умолчанию",
   "Book": "Книга",
   "Bookmark corner": "Угол закладки",
   "Bookmarks": "Закладки",
@@ -340,8 +339,6 @@ const sweep: Record<string, string> = {
   "Color & HDR tone-mapping": "Цвет и тональная компрессия HDR",
   "Colors, posters, fonts and wallpaper.": "Цвета, постеры, шрифты и обои.",
   "Combo": "Комбо",
-  "Comments and reviews on detail pages stay blurred until you reveal them, even when they are not tagged as spoilers. This one switch covers Trakt and Letterboxd.":
-    "Комментарии и отзывы на страницах с описанием остаются размытыми, пока вы их не откроете, даже если они не помечены как спойлеры. Один переключатель для Trakt и Letterboxd.",
   "Community collections are unavailable right now.": "Подборки сообщества сейчас недоступны.",
   "Compare before and after": "Сравнить до и после",
   "Comparison by {credit}": "Сравнение от {credit}",
@@ -460,7 +457,6 @@ const sweep: Record<string, string> = {
   "Detail recovery": "Восстановление деталей",
   "Devices": "Устройства",
   "Diagnostics": "Диагностика",
-  "Diary": "Дневник",
   "Didn't get it? Send another code": "Не получили? Отправить код ещё раз",
   "Direction": "Направление",
   "Disconnect": "Отключить",
@@ -865,7 +861,6 @@ const sweep: Record<string, string> = {
     "Оставьте пустым, чтобы использовать сервер сообщества Frame, или укажите адрес своего сервера.",
   "Let the TV keep its own theme": "Оставить телевизору свою тему",
   "Letterboxd": "Letterboxd",
-  "Letterboxd connection": "Подключение Letterboxd",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
     "Оценки Letterboxd, Trakt, Metacritic и зрителей.",
   "Library, watch progress, and addons are syncing.":
@@ -1311,8 +1306,6 @@ const sweep: Record<string, string> = {
   "Roles": "Роли",
   "Rooms are created on demand and disappear when the last person leaves.":
     "Комнаты создаются по запросу и исчезают, когда уходит последний участник.",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "Для оценок Rotten Tomatoes, Metacritic, Letterboxd, Trakt и Simkl на ТВ нужен ключ MDBList, введённый на ТВ.",
   "Row & player title size": "Размер заголовков в рядах и плеере",
   "Rows": "Ряды",
   "Rows on Home": "Ряды на главной",

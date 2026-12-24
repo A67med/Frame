@@ -457,7 +457,6 @@ const surfaces5: Record<string, string> = {
   "Preparing narration audio": "Подготовка озвучивания",
   "Refresh interval in days": "Интервал обновления в днях",
   "Refresh policy": "Режим обновления",
-  "Remove folder?": "Удалить папку?",
   "Remove server": "Удалить сервер",
   "Remove {name}?": "Удалить {name}?",
   "Save and sync": "Сохранить и синхронизировать",

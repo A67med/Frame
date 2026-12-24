@@ -176,8 +176,6 @@ import { AnimeRelatedRail } from "./detail/anime-related-rail";
 import { CharacterCard } from "./detail/character-card";
 import { useAnimeAnilistDetails } from "./detail/use-anime-anilist-details";
 import { useAnimeCharacters } from "./detail/use-anime-characters";
-import { LetterboxdPanel } from "./detail/letterboxd-panel";
-import { LetterboxdReviews } from "./detail/letterboxd-reviews";
 import { searchAnime } from "@/lib/search";
 import { useTraktRelated } from "@/lib/providers/trakt-related";
 
@@ -2428,30 +2426,6 @@ export function DetailView({
               label: t("Statistics"),
               minHeight: 200,
               node: <AnimeStatsDonut slices={anilistExtra.statusDistribution} />,
-            });
-          }
-          if (!isAnime) {
-            railSections.push({
-              key: "letterboxdPanel",
-              label: t("Letterboxd"),
-              minHeight: 120,
-              node: (
-                <LetterboxdPanel
-                  meta={meta}
-                  imdbId={detail?.imdbId ?? (meta.id.startsWith("tt") ? meta.id : null)}
-                />
-              ),
-            });
-            railSections.push({
-              key: "letterboxdReviews",
-              label: t("Letterboxd Reviews"),
-              minHeight: 120,
-              node: (
-                <LetterboxdReviews
-                  meta={meta}
-                  imdbId={detail?.imdbId ?? (meta.id.startsWith("tt") ? meta.id : null)}
-                />
-              ),
             });
           }
           if (railSections.length === 0) return null;

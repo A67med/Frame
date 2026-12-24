@@ -1,6 +1,5 @@
-// Frame keeps Letterboxd as its only tracker. Trakt, Simkl, AniList and
-// MyAnimeList stay compiled in until their code is deleted, but report no
-// session and send no requests. Stored sessions are left untouched, so the
+// Trakt, Simkl, AniList and MyAnimeList stay compiled in until their code is
+// deleted, but report no session and send no requests. Stored sessions are left untouched, so the
 // tokens survive in backups and nothing is wiped.
 export const TRACKERS_REMOVED = true;
 

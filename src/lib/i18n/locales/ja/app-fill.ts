@@ -541,15 +541,11 @@ const appFill: Record<string, string> = {
   "Keep it": "残す",
   "Back to lists": "リストに戻る",
   "{n} / {max} items": "{n} / {max}件",
-  "Your folders": "フォルダー",
-  "Folders Frame imported your movies and shows from. Rescan to pick up new files.":
-    "Frameが映画や番組をインポートしたフォルダーです。新しいファイルを取り込むには再スキャンしてください。",
   "1 file": "1ファイル",
   "{n} files": "{n}ファイル",
   "Remove folder": "フォルダーを削除",
   "Remove this folder and its {n} items? Files on your disk are not deleted.":
     "このフォルダーとその{n}件のアイテムを削除しますか？ディスク上のファイルは削除されません。",
-  "Removed folder from your library": "ライブラリからフォルダを削除しました",
   "Folders": "フォルダ",
   "Remove from MyAnimeList": "MyAnimeListから削除",
   "Loading your MyAnimeList…": "MyAnimeListを読み込んでいます…",

@@ -558,15 +558,11 @@ const appFill: Record<string, string> = {
   "{n} / {max} items": "{n} / {max} элементов",
   'Add titles with the search above, or hit "Add to list" on any movie or show\'s page.':
     'Добавляйте названия через поиск выше или нажмите "Добавить в список" на странице фильма или сериала.',
-  "Your folders": "Ваши папки",
-  "Folders Frame imported your movies and shows from. Rescan to pick up new files.":
-    "Папки, из которых Frame импортировал ваши фильмы и сериалы. Пересканируйте, чтобы найти новые файлы.",
   "1 file": "1 файл",
   "{n} files": "{n} файлов",
   "Remove folder": "Удалить папку",
   "Remove this folder and its {n} items? Files on your disk are not deleted.":
     "Удалить эту папку и её {n} элементов? Файлы на диске не удаляются.",
-  "Removed folder from your library": "Папка удалена из библиотеки",
   "Folders": "Папки",
   "Remove from MyAnimeList": "Удалить из MyAnimeList",
   "Loading your MyAnimeList…": "Загрузка MyAnimeList…",

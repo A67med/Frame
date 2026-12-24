@@ -343,7 +343,6 @@ const audit: Record<string, string> = {
   "Preparing narration audio": "جارٍ تجهيز صوت السرد",
   "Refresh interval in days": "الفاصل الزمني للتحديث بالأيام",
   "Refresh policy": "سياسة التحديث",
-  "Remove folder?": "إزالة المجلد؟",
   "Remove server": "إزالة الخادم",
   "Remove {name}?": "إزالة {name}؟",
   "Save and sync": "الحفظ والمزامنة",

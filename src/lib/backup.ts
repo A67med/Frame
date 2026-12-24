@@ -11,6 +11,7 @@ import {
   setSecret,
 } from "@/lib/secret-store";
 import { setItemWithRecovery } from "@/lib/storage-recovery";
+import { isStremboxdSessionKey, withoutStremboxdEntry } from "@/lib/removed-stremboxd";
 import {
   localLibraryReady,
   readLocalLibrary,
@@ -123,14 +124,13 @@ export const BACKUP_SECTIONS: readonly BackupSection[] = [
   {
     key: "sessions",
     label: "Service sign-ins",
-    description: "Your saved Trakt, Simkl, MAL, AniList, and Letterboxd logins.",
+    description: "Your saved Trakt, Simkl, MAL, and AniList logins.",
     warning: true,
     patterns: [
       "harbor.trakt.session.v1",
       "harbor.simkl.session.v1",
       "harbor.mal.session.v1",
       "harbor.anilist.session.v1",
-      "harbor.letterboxd.session.v1",
     ],
   },
   {
@@ -145,6 +145,7 @@ export const BACKUP_SECTIONS: readonly BackupSection[] = [
       "harbor.charfavorites.",
       "harbor.library.local.v1",
       "harbor.library.local.removed.v1",
+      "harbor.library.folders.v1",
       "harbor.customlists",
       "harbor.collections",
     ],
@@ -290,6 +291,7 @@ function isPortable(key: string): boolean {
   if (key.startsWith("harbor.update.")) return false;
   if (key === "harbor.auth" || key.startsWith("harbor.auth.")) return false;
   if (key === "harbor.together.clientId") return false;
+  if (isStremboxdSessionKey(key)) return false;
   return true;
 }
 
@@ -437,7 +439,9 @@ export function parseBackup(text: string): ParsedBackup {
   }
   const data: Record<string, string> = {};
   for (const [k, v] of Object.entries(b.data)) {
-    if (typeof v === "string" && isPortable(k)) data[k] = v;
+    if (typeof v !== "string" || !isPortable(k)) continue;
+    const cleaned = withoutStremboxdEntry(k, v);
+    if (cleaned != null) data[k] = cleaned;
   }
   // The local library is replaced as one document, so a damaged one would
   // fail halfway through the restore; refuse it before anything is written.

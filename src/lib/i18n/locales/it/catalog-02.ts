@@ -5,14 +5,11 @@ const catalog02: Record<string, string> = {
   "Blur AniList comments by default": "Sfoca per impostazione predefinita i commenti di AniList",
   "Blur Trakt comments by default": "Sfoca per impostazione predefinita i commenti di Trakt",
   "Blur and actions": "Sfocatura e azioni",
-  "Blur comments and reviews by default":
-    "Sfoca per impostazione predefinita commenti e recensioni",
   "Blur comments by default": "Sfoca per impostazione predefinita i commenti",
   "Blur descriptions": "Sfoca le descrizioni",
   "Blur episode artwork, titles, and descriptions for episodes you have not watched yet, on both shows and anime. Hover an episode to peek.":
     "Sfoca immagini, titoli e descrizioni degli episodi che non hai ancora visto, sia per le serie sia per gli anime. Passa il puntatore su un episodio per dare un'occhiata.",
   "Blur episode images on detail page": "Sfoca le immagini degli episodi nella pagina dei dettagli",
-  "Blur reviews by default": "Sfoca per impostazione predefinita le recensioni",
   "Blur spoilers": "Sfoca gli spoiler",
   "Blur stream backdrop": "Sfoca lo sfondo dello stream",
   "Blur thumbnails": "Sfoca le miniature",
@@ -93,8 +90,6 @@ const catalog02: Record<string, string> = {
   "Bring the Tissues": "Fazzoletti alla mano",
   "Bring trusted source packages aboard through Frame’s isolated extension worker.":
     "Porta a bordo pacchetti di fonti affidabili tramite il worker isolato per le estensioni di Frame.",
-  "Bring your Letterboxd watchlist, diary, liked films and lists into Frame via the Stremboxd bridge.":
-    "Importa in Frame la lista di visione, il diario, i film che ti piacciono e le liste di Letterboxd tramite il bridge Stremboxd.",
   "Bring your lists with you": "Porta con te le tue liste",
   "Bring your own": "Usa i tuoi",
   "Bring your own avatars into the library.": "Importa i tuoi avatar nella raccolta.",
@@ -264,7 +259,6 @@ const catalog02: Record<string, string> = {
   "Catalog": "Catalogo",
   "Catalogs": "Cataloghi",
   "Catalogs & metadata": "Cataloghi e metadati",
-  "Catalogs to show": "Cataloghi da mostrare",
   "Catch stremio:// install links inside Frame":
     "Intercetta in Frame i link di installazione stremio://",
   "Categories": "Categorie",
@@ -589,8 +583,6 @@ const catalog02: Record<string, string> = {
     "Parole separate da virgole. Le tracce audio o dei sottotitoli il cui nome corrisponde a una di queste parole vengono ignorate durante la selezione automatica. Puoi comunque sceglierle manualmente nel lettore.",
   "Commanding Range": "Grande presenza scenica",
   "Comments": "Commenti",
-  "Comments and reviews on detail pages stay blurred until you reveal them, even when they are not tagged as spoilers. This one switch covers Trakt and Letterboxd.":
-    "I commenti e le recensioni nelle pagine dei dettagli restano sfocati finché non li riveli, anche se non sono contrassegnati come spoiler. Questa singola opzione vale per Trakt e Letterboxd.",
   "Comments are blurred until you reveal them, even if they are not tagged as spoilers.":
     "I commenti restano sfocati finché non li riveli, anche se non sono contrassegnati come spoiler.",
   "Comments are hidden": "I commenti sono nascosti",
@@ -658,7 +650,6 @@ const catalog02: Record<string, string> = {
   "Conflict": "Conflitto",
   "Congrats! Tap to view your badges.": "Congratulazioni! Tocca per vedere i tuoi badge.",
   "Connect": "Collega",
-  "Connect / Verify": "Collega / Verifica",
   "Connect AniList": "Collega AniList",
   "Connect AniList in Frame on your computer to see your lists here.":
     "Collega AniList in Frame sul computer per vedere qui le tue liste.",
@@ -887,8 +878,6 @@ const catalog02: Record<string, string> = {
   "Could not remove photo.": "Impossibile rimuovere la foto.",
   "Could not remove your rating": "Impossibile rimuovere la tua valutazione",
   "Could not resolve hostname": "Impossibile risolvere il nome host",
-  "Could not resolve that Letterboxd list URL.":
-    "Impossibile interpretare l'URL della lista Letterboxd.",
   "Could not respond to that invite.": "Impossibile rispondere all'invito.",
   "Could not save changes.": "Impossibile salvare le modifiche.",
   "Could not save that edit.": "Impossibile salvare la modifica.",
@@ -971,8 +960,6 @@ const catalog02: Record<string, string> = {
     "Impossibile raggiungere Frame. Controlla la connessione",
   "Couldn't reach Frame. Showing this device only.":
     "Impossibile raggiungere Frame. Vengono mostrati solo i contenuti di questo dispositivo.",
-  "Couldn't reach Letterboxd. Try refreshing.":
-    "Impossibile raggiungere Letterboxd. Prova ad aggiornare.",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
     "Impossibile raggiungere MyAnimeList. Controlla la connessione e riapri Big Picture.",
   "Couldn't reach MyAnimeList. Try refreshing.":
@@ -1017,7 +1004,6 @@ const catalog02: Record<string, string> = {
   "Couldn't save your layout. {error}": "Impossibile salvare il layout. {error}",
   "Couldn't save: the reordered list failed safety validation. Nothing was written.":
     "Impossibile salvare: la lista riordinata non ha superato la verifica di sicurezza. Non è stata apportata alcuna modifica.",
-  "Couldn't scan that folder.": "Impossibile scansionare la cartella.",
   "Couldn't set up SVP: {err}": "Impossibile configurare SVP: {err}",
   "Couldn't start SVP Manager: {err}": "Impossibile avviare SVP Manager: {err}",
   "Couldn't start on port {WEB_PORT}. Another app may be using it; toggle off and on to retry.":
@@ -1128,7 +1114,6 @@ const catalog02: Record<string, string> = {
   "Custom image": "Immagine personalizzata",
   "Custom image loaded": "Immagine personalizzata caricata",
   "Custom length": "Durata personalizzata",
-  "Custom lists": "Liste personalizzate",
   "Custom location": "Posizione personalizzata",
   "Custom model id": "ID modello personalizzato",
   "Custom model id (optional)": "ID modello personalizzato (facoltativo)",

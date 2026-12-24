@@ -1,5 +1,4 @@
 const lists: Record<string, string> = {
-  "Add a list": "إضافة قائمة",
   "Add list": "إضافة قائمة",
   "List URL or ID": "رابط القائمة أو المعرّف",
   "No lists yet": "لا توجد قوائم بعد",
@@ -9,10 +8,6 @@ const lists: Record<string, string> = {
   "{source} list detected": "تم اكتشاف قائمة {source}",
   "We'll name it from the URL.": "سنسمّيها من الرابط.",
   "Keep typing, or paste the full list URL.": "تابع الكتابة، أو الصق رابط القائمة الكامل.",
-  "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
-    "الصق رابط قائمة من Trakt أو MDBList أو TMDB أو Letterboxd أو IMDb أو MAL",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Frame pulls the titles in and keeps the artwork sharp.":
-    "الصق قائمة عامة من Trakt أو MDBList أو TMDB أو Letterboxd أو IMDb أو MyAnimeList. يجلب Frame العناوين ويبقي الصور حادّة.",
 
   "Every collection": "كل المجموعات",
   "Every saga in one place. Search anything: if it exists, it's here.":
@@ -22,11 +17,11 @@ const lists: Record<string, string> = {
   "That's every {category} collection we could find.":
     "هذه كل مجموعة {category} تمكّنا من العثور عليها.",
 
-  Title: "العنوان",
-  Source: "المصدر",
+  "Title": "العنوان",
+  "Source": "المصدر",
   "From {source}": "من {source}",
   "Name (optional)": "الاسم (اختياري)",
-  Size: "الحجم",
+  "Size": "الحجم",
   "Custom length": "مدة مخصّصة",
   "Around {min} min": "نحو {min} دقيقة",
   "{media} between {lo}-{hi} minutes. Pick a length, not a wall of options.":

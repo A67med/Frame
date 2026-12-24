@@ -5,7 +5,6 @@ const downloads: Record<string, string> = {
   "All complete": "Alle vollständig",
   "Cancel download": "Download abbrechen",
   "Continue Watching screenshots": "Screenshots für „Weiterschauen“",
-  "Couldn't scan that folder.": "Dieser Ordner konnte nicht gescannt werden.",
   "Delete download and file": "Download und Datei löschen",
   "Download failed  ·  click to retry": "Download fehlgeschlagen  ·  zum Wiederholen klicken",
   "Download failed, click to retry": "Download fehlgeschlagen, zum Wiederholen klicken",

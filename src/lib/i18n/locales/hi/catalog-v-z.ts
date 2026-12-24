@@ -13,7 +13,6 @@ const catalogVZ: Record<string, string> = {
   "Verified Frame Staff": "सत्यापित Frame स्टाफ़",
   "Verified status": "सत्यापन स्थिति",
   "Verify": "सत्यापित करें",
-  "Verify & connect": "सत्यापित करें और कनेक्ट करें",
   "Verify and witness the signing": "हस्ताक्षर सत्यापित करें और उसके साक्षी बनें",
   "Verify it works": "जांचें कि यह काम करता है",
   "Verify key": "की सत्यापित करें",
@@ -53,7 +52,6 @@ const catalogVZ: Record<string, string> = {
   "View identifiers": "आइडेंटिफ़ायर देखें",
   "View more": "और देखें",
   "View my profile": "मेरी प्रोफ़ाइल देखें",
-  "View on Letterboxd": "Letterboxd पर देखें",
   "View profile": "प्रोफ़ाइल देखें",
   "View {name}": "{name} देखें",
   "View {title}": "{title} देखें",
@@ -559,7 +557,6 @@ const catalogVZ: Record<string, string> = {
     "इसके ठीक बाद आपको एक बार इस्तेमाल होने वाला रिकवरी कोड मिलेगा।",
   "You will not be able to change it again for 14 days, and your old handle may be taken by someone else.":
     "आप इसे अगले 14 दिनों तक फिर नहीं बदल पाएँगे, और आपका पुराना हैंडल कोई और ले सकता है।",
-  "You ★ {rating}": "आपकी रेटिंग ★ {rating}",
   "You'll compete with peers for it": "इसके लिए आपकी प्रतिस्पर्धा अपने साथियों से होगी",
   "You'll leave the player and open the full details page.":
     "आप प्लेयर से बाहर निकलकर पूरी जानकारी वाला पेज खोलेंगे।",
@@ -610,8 +607,6 @@ const catalogVZ: Record<string, string> = {
   "Your Frame account is signed in on the TV.": "आपका Frame अकाउंट TV पर साइन इन है।",
   "Your IP or device is blocked. Some providers geo restrict or limit how many devices can connect at once.":
     "आपका IP या डिवाइस ब्लॉक है। कुछ प्रोवाइडर भौगोलिक प्रतिबंध लगाते हैं या एक साथ कनेक्ट होने वाले डिवाइसों की संख्या सीमित करते हैं।",
-  "Your Letterboxd password": "आपका Letterboxd पासवर्ड",
-  "Your Letterboxd watchlist is empty.": "आपकी Letterboxd वॉचलिस्ट खाली है।",
   "Your Lists": "आपकी सूचियाँ",
   "Your MAL Lists": "आपकी MAL सूचियाँ",
   "Your MAL: {name}": "आपका MAL: {name}",
@@ -680,7 +675,6 @@ const catalogVZ: Record<string, string> = {
     "Watch Together रूम, सेशन और चैट में दिखने वाली आपकी पहचान। यह आपके Stremio अकाउंट से अलग, उसके ऊपर जुड़ती है।",
   "Your favorites": "आपके पसंदीदा",
   "Your filters": "आपके फ़िल्टर",
-  "Your folders": "आपके फ़ोल्डर",
   "Your friends have not shared anything yet. Activity sharing is off by default.":
     "आपके दोस्तों ने अभी तक कुछ साझा नहीं किया है। गतिविधि साझा करना डिफ़ॉल्ट रूप से बंद है।",
   "Your groups": "आपके ग्रुप",

@@ -1,5 +1,4 @@
 const lists: Record<string, string> = {
-  "Add a list": "Thêm một danh sách",
   "Add list": "Thêm danh sách",
   "List URL or ID": "URL hoặc ID danh sách",
   "No lists yet": "Chưa có danh sách",
@@ -9,10 +8,6 @@ const lists: Record<string, string> = {
   "{source} list detected": "Đã phát hiện danh sách {source}",
   "We'll name it from the URL.": "Tên sẽ được lấy từ URL.",
   "Keep typing, or paste the full list URL.": "Tiếp tục nhập hoặc dán URL đầy đủ của danh sách.",
-  "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
-    "Dán URL danh sách Trakt, MDBList, TMDB, Letterboxd, IMDb hoặc MAL",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Frame pulls the titles in and keeps the artwork sharp.":
-    "Dán danh sách công khai từ Trakt, MDBList, TMDB, Letterboxd, IMDb hoặc MyAnimeList. Frame sẽ nhập các tựa phim và giữ hình ảnh sắc nét.",
   "Every saga in one place. Search anything: if it exists, it's here.":
     "Mọi loạt phim trong một nơi. Tìm bất cứ nội dung nào: nếu có, bạn sẽ thấy ở đây.",
   "Search every collection on TMDB...": "Tìm kiếm mọi bộ sưu tập trên TMDB...",

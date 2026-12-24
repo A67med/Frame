@@ -342,7 +342,6 @@ const catalog04: Record<string, string> = {
   "Hidden by default. Manifest paths often carry API keys (debrid tokens, OMDB keys, etc.) you don't want over a shoulder.":
     "Nascosto per impostazione predefinita. I percorsi dei manifest spesso contengono chiavi API (token debrid, chiavi OMDB e così via) che non vuoi mostrare a chi ti sta vicino.",
   "Hidden by filter: {reason}": "Nascosto dal filtro: {reason}",
-  "Hidden catalogs": "Cataloghi nascosti",
   "Hidden from visitors": "Nascosto ai visitatori",
   "Hidden gems": "Gemme nascoste",
   "Hidden language": "Lingua nascosta",
@@ -559,7 +558,6 @@ const catalog04: Record<string, string> = {
   "How sharp trailers play. Auto follows your connection speed, and the Watch Trailer button targets 1080p. Pick 1080p or Best (up to 4K when the source has it) to force higher. 1080p and Best merge separate video and audio with the bundled ffmpeg, so they take a beat longer to start.":
     "La nitidezza dei trailer. Auto segue la velocità della connessione e il pulsante Guarda il trailer punta a 1080p. Scegli 1080p o Migliore, fino a 4K se disponibile nella fonte, per forzare una qualità superiore. 1080p e Migliore uniscono video e audio separati con ffmpeg incluso, quindi impiegano un po' più di tempo ad avviarsi.",
   "How should the home screen read?": "Come vuoi che si presenti la schermata Home?",
-  "How should we import this folder?": "Come vuoi importare questa cartella?",
   "How solid the enhanced glass looks.": "Quanto appare opaco il vetro avanzato.",
   "How subtitles look during playback. Live preview below.":
     "L'aspetto dei sottotitoli durante la riproduzione. Anteprima in tempo reale qui sotto.",
@@ -606,8 +604,6 @@ const catalog04: Record<string, string> = {
   "Icon packs and single-award art from the community":
     "Pacchetti di icone e immagini per singoli premi dalla community",
   "Iconic Long-Runners": "Grandi classici longevi",
-  "Identify every file by its name and pull fresh titles and artwork from TMDB.":
-    "Identifica ogni file dal nome e recupera da TMDB titoli e immagini aggiornati.",
   "Identify song": "Identifica brano",
   "Identify the current song": "Identifica il brano attuale",
   "Identify this title before exporting.": "Identifica questo titolo prima di esportarlo.",
@@ -682,7 +678,6 @@ const catalog04: Record<string, string> = {
   "Import failed, try again": "Importazione non riuscita, riprova",
   "Import folder": "Importa cartella",
   "Import font": "Importa carattere",
-  "Import from .nfo files": "Importa da file .nfo",
   "Import from Trakt": "Importa da Trakt",
   "Import from another source": "Importa da un'altra fonte",
   "Import from file...": "Importa da file...",
@@ -1107,11 +1102,7 @@ const catalog04: Record<string, string> = {
     "Lascia che sia la scheda grafica a occuparsi della decodifica video. Risparmia batteria e mantiene fresca la CPU. Auto va bene per quasi tutti; cambia questa opzione solo se la riproduzione presenta problemi o non si avvia.",
   "Letter spacing": "Spaziatura dei caratteri",
   "Letterboxd": "Letterboxd",
-  "Letterboxd Reviews": "Recensioni di Letterboxd",
-  "Letterboxd connection": "Connessione a Letterboxd",
   "Letterboxd password": "Password di Letterboxd",
-  "Letterboxd unavailable right now.": "Letterboxd non è disponibile al momento.",
-  "Letterboxd username": "Nome utente di Letterboxd",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
     "Letterboxd, Trakt, Metacritic e valutazioni del pubblico.",
   "Letters": "Lettere",
@@ -1138,7 +1129,6 @@ const catalog04: Record<string, string> = {
   "Lights Out": "Buio totale",
   "Like comment": "Metti Mi piace al commento",
   "Like list": "Metti Mi piace alla Lista",
-  "Liked Films": "Film piaciuti",
   "Likely cam": "Probabile ripresa CAM",
   "Likes": "Mi piace",
   "Limit reached": "Limite raggiunto",
@@ -1221,7 +1211,6 @@ const catalog04: Record<string, string> = {
   "Loaded {loaded} of {total} shows...": "Caricate {loaded} serie su {total}...",
   "Loaded {name}": "Caricamento completato: {name}",
   "Loading": "Caricamento",
-  "Loading Letterboxd…": "Caricamento di Letterboxd…",
   "Loading book collections…": "Caricamento delle raccolte di libri…",
   "Loading chapter": "Caricamento del capitolo",
   "Loading chapter list…": "Caricamento dell'elenco dei capitoli…",
@@ -1233,7 +1222,6 @@ const catalog04: Record<string, string> = {
   "Loading extensions…": "Caricamento degli Add-on…",
   "Loading favorites from other providers…": "Caricamento dei preferiti da altri provider…",
   "Loading favorites…": "Caricamento dei preferiti…",
-  "Loading friends' reviews…": "Caricamento delle recensioni degli amici…",
   "Loading groups": "Caricamento dei gruppi",
   "Loading models…": "Caricamento dei modelli…",
   "Loading more": "Caricamento di altri elementi",

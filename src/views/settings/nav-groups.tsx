@@ -69,14 +69,7 @@ export const NAV_GROUPS: Array<{ heading: string | null; items: NavItem[] }> = [
         id: "trackers",
         label: "Letterboxd",
         Icon: IconLetterboxd,
-        keywords: [
-          "letterboxd",
-          "tracker",
-          "watchlist",
-          "diary",
-          "watch history",
-          "connect service",
-        ],
+        keywords: ["letterboxd", "stremboxd", "tracker", "watchlist", "diary"],
       },
       {
         id: "library",
@@ -93,12 +86,6 @@ export const NAV_GROUPS: Array<{ heading: string | null; items: NavItem[] }> = [
           "ratings",
           "posters",
         ],
-      },
-      {
-        id: "letterboxd",
-        label: "Letterboxd",
-        Icon: IconLetterboxd,
-        keywords: ["letterboxd", "stremboxd", "watchlist", "diary", "films", "ratings", "friends"],
       },
     ],
   },

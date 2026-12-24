@@ -6,7 +6,6 @@ const lists: Record<string, string> = {
   "{media} produced by {name}, ranked from biggest hits to overlooked gems.":
     "{media} producidos por {name}, ordenados desde los mayores éxitos hasta las joyas ignoradas.",
   "{source} list detected": "Lista de {source} detectada",
-  "Add a list": "Agregar una lista",
   "Add list": "Agregar lista",
   "Around {min} min": "Alrededor de {min} min",
   "Every saga in one place. Search anything: if it exists, it's here.":
@@ -22,10 +21,6 @@ const lists: Record<string, string> = {
   "Name (optional)": "Nombre (opcional)",
   "No lists saved yet.": "Aún no hay listas guardadas.",
   "No lists yet": "Aún no hay listas",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Frame pulls the titles in and keeps the artwork sharp.":
-    "Pega una lista pública de Trakt, MDBList, TMDB, Letterboxd, IMDb o MyAnimeList. Frame importará los títulos y mantendrá nítidas las imágenes.",
-  "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
-    "Pega la URL de una lista de Trakt, MDBList, TMDB, Letterboxd, IMDb o MAL",
   "Remove from list": "Quitar de la lista",
   'Remove list "{name}"?': '¿Eliminar la lista "{name}"?',
   "Search every collection on TMDB...": "Buscar en todas las colecciones de TMDB...",

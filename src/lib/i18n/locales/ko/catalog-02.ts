@@ -50,11 +50,9 @@ const catalog02: Record<string, string> = {
   "Blur AniList comments by default": "AniList 댓글 기본 흐림 처리",
   "Blur Trakt comments by default": "Trakt 댓글 기본 흐림 처리",
   "Blur and actions": "흐림 처리 및 작업",
-  "Blur comments and reviews by default": "댓글과 리뷰 기본 흐림 처리",
   "Blur descriptions": "설명 흐리게 표시",
   "Blur episode artwork, titles, and descriptions for episodes you have not watched yet, on both shows and anime. Hover an episode to peek.":
     "아직 시청하지 않은 프로그램 및 애니메이션 에피소드의 이미지, 제목, 설명을 흐리게 표시합니다. 에피소드에 마우스를 올리면 미리 볼 수 있습니다.",
-  "Blur reviews by default": "기본적으로 리뷰 흐리게 표시",
   "Blur spoilers": "스포일러 흐리게 표시",
   "Blur stream backdrop": "스트림 배경 흐리게",
   "Blur thumbnails": "썸네일 흐리게 표시",
@@ -135,8 +133,6 @@ const catalog02: Record<string, string> = {
   "Bring the Tissues": "휴지를 준비하세요",
   "Bring trusted source packages aboard through Frame’s isolated extension worker.":
     "Frame의 격리된 확장 프로그램 워커를 통해 신뢰하는 소스 패키지를 추가하세요.",
-  "Bring your Letterboxd watchlist, diary, liked films and lists into Frame via the Stremboxd bridge.":
-    "Stremboxd 브리지를 통해 Letterboxd 관심 목록, 다이어리, 좋아요 표시한 영화 및 리스트를 Frame로 가져옵니다.",
   "Bring your lists with you": "내 목록 가져오기",
   "Bring your own": "직접 추가",
   "Bring your own avatars into the library.": "내 아바타를 라이브러리로 가져오세요.",
@@ -315,7 +311,6 @@ const catalog02: Record<string, string> = {
   "Catalog": "카탈로그",
   "Catalogs": "카탈로그",
   "Catalogs & metadata": "카탈로그 및 메타데이터",
-  "Catalogs to show": "표시할 카탈로그",
   "Catch stremio:// install links inside Frame": "Frame에서 stremio:// 설치 링크 열기",
   "Categories": "카테고리",
   "Cause": "원인",
@@ -641,8 +636,6 @@ const catalog02: Record<string, string> = {
     "쉼표로 구분된 단어입니다. 이름에 이 단어 중 하나라도 포함된 오디오 또는 자막 트랙은 자동 선택에서 제외됩니다. 플레이어에서 직접 선택할 수는 있습니다.",
   "Commanding Range": "압도적인 연기 스펙트럼",
   "Comments": "댓글",
-  "Comments and reviews on detail pages stay blurred until you reveal them, even when they are not tagged as spoilers. This one switch covers Trakt and Letterboxd.":
-    "상세 페이지의 댓글과 리뷰는 스포일러로 표시되지 않았더라도 직접 표시할 때까지 흐리게 처리됩니다. 이 설정 하나로 Trakt와 Letterboxd에 모두 적용됩니다.",
   "Comments are blurred until you reveal them, even if they are not tagged as spoilers.":
     "스포일러로 표시되지 않은 댓글도 직접 표시하기 전까지 흐리게 보입니다.",
   "Common picks for a fresh setup.": "새로 설정할 때 많이 선택하는 항목입니다.",
@@ -694,12 +687,10 @@ const catalog02: Record<string, string> = {
   "Conflict": "충돌",
   "Congrats! Tap to view your badges.": "축하합니다! 탭하여 배지를 확인하세요.",
   "Connect": "연결",
-  "Connect / Verify": "연결 / 확인",
   "Connect AniList in Frame on your computer to see your lists here.":
     "컴퓨터의 Frame에서 AniList를 연결하면 여기서 목록을 볼 수 있습니다.",
   "Connect Discord or Telegram and Frame posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
     "Discord 또는 Telegram을 연결하면 팔로우한 콘텐츠의 공개가 임박했을 때 Frame가 메시지를 보냅니다. 먼저 테스트를 눌러 샘플 메시지를 보내 보세요.",
-  "Connect Letterboxd": "Letterboxd 연결",
   "Connect MyAnimeList": "MyAnimeList 연결",
   "Connect MyAnimeList in Frame on your computer to see your lists here.":
     "컴퓨터의 Frame에서 MyAnimeList를 연결하면 여기서 목록을 볼 수 있습니다.",

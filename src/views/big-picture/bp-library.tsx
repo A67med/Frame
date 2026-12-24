@@ -41,7 +41,6 @@ const NETWORK_TABS = new Set<BpLibTab>([
   "anilist",
   "mal",
   "simkl",
-  "letterboxd",
 ]);
 
 const SERVICE_NAMES: Partial<Record<BpLibTab, string>> = {
@@ -49,7 +48,6 @@ const SERVICE_NAMES: Partial<Record<BpLibTab, string>> = {
   anilist: "AniList",
   mal: "MyAnimeList",
   simkl: "Simkl",
-  letterboxd: "Letterboxd",
 };
 
 const TYPES: Array<{ id: TypeKey; label: string }> = [

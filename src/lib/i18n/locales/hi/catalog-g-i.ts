@@ -477,7 +477,6 @@ const catalogGI: Record<string, string> = {
     "डिफ़ॉल्ट रूप से छिपा हुआ। मैनिफ़ेस्ट पाथ में अक्सर API कुंजियाँ (डीब्रिड टोकन, OMDB कुंजियाँ आदि) होती हैं, जिन्हें आप नहीं चाहेंगे कि पास खड़ा कोई व्यक्ति देखे।",
   "Hidden by filter: {reason}": "फ़िल्टर के कारण छिपाया गया: {reason}",
   "Hidden card": "छिपा हुआ कार्ड",
-  "Hidden catalogs": "छिपे हुए कैटलॉग",
   "Hidden from visitors": "विज़िटर को नहीं दिखेगा",
   "Hidden gems": "छिपे हुए नगीने",
   "Hidden language": "छिपी हुई भाषा",
@@ -696,7 +695,6 @@ const catalogGI: Record<string, string> = {
   "How sharp trailers play. Auto follows your connection speed, and the Watch Trailer button targets 1080p. Pick 1080p or Best (up to 4K when the source has it) to force higher. 1080p and Best merge separate video and audio with the bundled ffmpeg, so they take a beat longer to start.":
     "ट्रेलर किस क्वालिटी में चलेंगे। ऑटो आपके कनेक्शन की स्पीड के अनुसार क्वालिटी चुनता है और ट्रेलर देखें बटन 1080p को लक्षित करता है। बेहतर क्वालिटी के लिए 1080p या सर्वश्रेष्ठ (स्रोत पर उपलब्ध होने पर 4K तक) चुनें। 1080p और सर्वश्रेष्ठ, साथ दिए गए ffmpeg की मदद से अलग-अलग वीडियो और ऑडियो को मिलाते हैं, इसलिए उन्हें शुरू होने में थोड़ा ज़्यादा समय लगता है।",
   "How should the home screen read?": "होम स्क्रीन कैसी दिखनी चाहिए?",
-  "How should we import this folder?": "इस फ़ोल्डर को कैसे इम्पोर्ट करें?",
   "How solid the enhanced glass looks.": "एन्हांस्ड ग्लास कितना अपारदर्शी दिखता है।",
   "How subtitles look during playback. Live preview below.":
     "प्लेबैक के दौरान सबटाइटल कैसे दिखते हैं। नीचे लाइव प्रीव्यू है।",
@@ -745,8 +743,6 @@ const catalogGI: Record<string, string> = {
   "Iconic Long-Runners": "लंबे समय से चल रहे प्रतिष्ठित शीर्षक",
   "Identifies the song with Google Gemini (free tier, no usage cap). Get a key at":
     "Google Gemini से गाने की पहचान करता है (मुफ़्त टियर, इस्तेमाल की कोई सीमा नहीं)। कुंजी यहाँ पाएँ",
-  "Identify every file by its name and pull fresh titles and artwork from TMDB.":
-    "हर फ़ाइल को उसके नाम से पहचानें और TMDB से नए शीर्षक व आर्टवर्क लें।",
   "Identify song": "गाना पहचानें",
   "Identify the current song": "मौजूदा गाना पहचानें",
   "Identify this title before exporting.": "एक्सपोर्ट करने से पहले इस शीर्षक को पहचानें।",
@@ -830,7 +826,6 @@ const catalogGI: Record<string, string> = {
   "Import failed, try again": "इम्पोर्ट विफल रहा, फिर कोशिश करें",
   "Import folder": "फ़ोल्डर इम्पोर्ट करें",
   "Import font": "फ़ॉन्ट इंपोर्ट करें",
-  "Import from .nfo files": ".nfo फ़ाइलों से इम्पोर्ट करें",
   "Import from Trakt": "Trakt से इम्पोर्ट करें",
   "Import from another source": "किसी दूसरे स्रोत से इम्पोर्ट करें",
   "Import from file...": "फ़ाइल से इम्पोर्ट करें...",

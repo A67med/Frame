@@ -141,8 +141,6 @@ const coverage: Record<string, string> = {
   "Could not upload image.": "Impossible de téléverser l’image.",
   "Couldn't load this title.": "Impossible de charger ce titre.",
   "Couldn't load your catalogs": "Impossible de charger vos catalogues",
-  "Couldn't reach Letterboxd. Try refreshing.":
-    "Impossible de joindre Letterboxd. Essayez d’actualiser.",
   "Country": "Pays",
   "Cover for damage when you leave": "Couvrir les éventuels dégâts à votre départ",
   "Cover image": "Image de couverture",
@@ -821,7 +819,6 @@ const coverage: Record<string, string> = {
     "Votre responsable dit : « Envoyez votre feuille de temps d’ici vendredi. » Vous enregistrez :",
   "Your business profit": "Le bénéfice de votre entreprise",
   "Your holiday plans": "Vos projets de vacances",
-  "Your Letterboxd watchlist is empty.": "Votre liste à voir Letterboxd est vide.",
   "Your name and the details shown at the top of your profile.":
     "Votre nom et les informations affichées en haut de votre profil.",
   "Your own image": "Votre propre image",
@@ -1052,7 +1049,6 @@ const coverage: Record<string, string> = {
   "Preparing narration audio": "Préparation de la narration audio",
   "Refresh interval in days": "Intervalle d’actualisation en jours",
   "Refresh policy": "Politique d’actualisation",
-  "Remove folder?": "Supprimer le dossier ?",
   "Remove server": "Supprimer le serveur",
   "Remove {name}?": "Supprimer {name} ?",
   "Save and sync": "Enregistrer et synchroniser",

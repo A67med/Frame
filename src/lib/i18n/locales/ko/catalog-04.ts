@@ -259,8 +259,6 @@ const catalog04: Record<string, string> = {
   "Folder": "폴더",
   "Folder selection is available in the Frame app": "폴더 선택은 Frame 앱에서 사용할 수 있습니다.",
   "Folders": "폴더",
-  "Folders Frame imported your movies and shows from. Rescan to pick up new files.":
-    "Frame가 영화와 시리즈를 가져온 폴더입니다. 새 파일을 추가하려면 다시 스캔하세요.",
   "Follow them out?": "따라 나갈까요?",
   "Following addon order": "애드온 순서 적용 중",
   "Font": "글꼴",
@@ -330,7 +328,6 @@ const catalog04: Record<string, string> = {
   "Found peers but no data yet. The torrent may be slow.":
     "피어를 찾았지만 아직 데이터가 없습니다. 토렌트 속도가 느릴 수 있습니다.",
   "Found peers, no data yet": "피어를 찾았지만 아직 데이터 없음",
-  "Found {n} .nfo file in this folder.": "이 폴더에서 .nfo 파일 {n}개를 찾았습니다.",
   "Found {n}: {names}. Saved under the wrong id by the 0.9.65 bug, which breaks Continue Watching and Trakt marking.":
     "{n}개를 찾았습니다: {names}. 0.9.65 버그로 잘못된 ID 아래에 저장되어 이어 보기 및 Trakt 표시가 작동하지 않습니다.",
   "Found {n}: {names}. These are saved under the wrong id, which breaks Continue Watching and Trakt marking.":
@@ -417,8 +414,6 @@ const catalog04: Record<string, string> = {
   "Full details": "전체 상세 정보",
   "Full hero banner": "전체 히어로 배너",
   "Full list": "전체 목록",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Frame never stores it.":
-    "전체 모드는 Letterboxd 비밀번호로 로그인하여 다이어리, 친구 활동 및 개인 평점도 이용할 수 있습니다. 비밀번호는 토큰 발급을 위해 Stremboxd에만 전송되며 Frame에는 절대 저장되지 않습니다.",
   "Full mode — diary, friends & ratings enabled": "전체 모드 · 다이어리, 친구 및 평점 사용 가능",
   "Full quality frames": "최고 화질 프레임",
   "Full quality hero image": "최고 화질 히어로 이미지",
@@ -882,7 +877,6 @@ const catalog04: Record<string, string> = {
     "기본적으로 숨겨집니다. 매니페스트 경로에는 다른 사람에게 노출하고 싶지 않은 API 키(Debrid 토큰, OMDB 키 등)가 포함되는 경우가 많습니다.",
   "Hidden by filter: {reason}": "필터로 숨겨짐: {reason}",
   "Hidden card": "뒤집힌 카드",
-  "Hidden catalogs": "숨긴 카탈로그",
   "Hidden from visitors": "방문자에게 숨김",
   "Hidden gems": "숨은 명작",
   "Hidden language": "숨긴 언어",

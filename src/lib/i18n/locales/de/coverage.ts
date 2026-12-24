@@ -93,8 +93,6 @@ const coverage: Record<string, string> = {
   "Could not upload image.": "Bild konnte nicht hochgeladen werden.",
   "Couldn't load this title.": "Dieser Titel konnte nicht geladen werden.",
   "Couldn't load your catalogs": "Deine Kataloge konnten nicht geladen werden",
-  "Couldn't reach Letterboxd. Try refreshing.":
-    "Letterboxd war nicht erreichbar. Versuche zu aktualisieren.",
   "Country": "Land",
   "Cover image": "Titelbild",
   "Created": "Erstellt",
@@ -568,7 +566,6 @@ const coverage: Record<string, string> = {
   "You can change your handle": "Du kannst deine Kennung ändern",
   "You will not be able to change it again for 14 days, and your old handle may be taken by someone else.":
     "Du kannst ihn 14 Tage lang nicht erneut ändern und dein alter Benutzername könnte von jemand anderem übernommen werden.",
-  "Your Letterboxd watchlist is empty.": "Deine Letterboxd-Merkliste ist leer.",
   'Your addons answered for "{q}", but nothing in the results opens here.':
     "Deine Add-ons haben Ergebnisse für „{q}“ geliefert, aber keines davon lässt sich hier öffnen.",
   "Your avatar, banner, and how the whole profile is styled.":
@@ -837,7 +834,6 @@ const coverage: Record<string, string> = {
   "Preparing narration audio": "Audio zum Vorlesen wird vorbereitet",
   "Refresh interval in days": "Aktualisierungsintervall in Tagen",
   "Refresh policy": "Aktualisierungsrichtlinie",
-  "Remove folder?": "Ordner entfernen?",
   "Remove server": "Server entfernen",
   "Remove {name}?": "{name} entfernen?",
   "Save and sync": "Speichern und synchronisieren",

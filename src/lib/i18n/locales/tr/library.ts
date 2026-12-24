@@ -8,7 +8,6 @@ const library: Record<string, string> = {
   "About this series": "Bu seri hakkında",
   "Add a TMDB key in Settings to unlock the full discovery feed.":
     "Tam keşif akışının kilidini açmak için Ayarlar'a bir TMDB anahtarı ekleyin.",
-  "Add a list": "Liste ekleyin",
   "Add a local folder": "Yerel klasör ekle",
   "Add a repository": "Depo ekle",
   "Add favorite": "Favorilere ekle",
@@ -59,7 +58,6 @@ const library: Record<string, string> = {
   "Couldn't load the calendar": "Takvim yüklenemedi",
   "Couldn't reach Simkl. Try refreshing.": "Simkl'ye ulaşılamadı. Yenilemeyi deneyin.",
   "Couldn't reach Trakt. Try refreshing.": "Trakt'a ulaşılamadı. Yenilemeyi deneyin.",
-  "Couldn't scan that folder.": "Bu klasör taranamadı.",
   "Custom source": "Özel kaynak",
   "Dark": "Koyu",
   "Delete download": "İndirmeyi sil",
@@ -158,10 +156,6 @@ const library: Record<string, string> = {
   "Page": "Sayfa",
   "Page gap": "Sayfa aralığı",
   "Page {n}": "Sayfa {n}",
-  "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
-    "Trakt, MDBList, TMDB, Letterboxd, IMDb veya MAL liste URL'si yapıştırın",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Frame pulls the titles in and keeps the artwork sharp.":
-    "Trakt, MDBList, TMDB, Letterboxd, IMDb veya MyAnimeList'ten herkese açık bir liste yapıştırın. Frame listedeki yapımları içe aktarır ve görselleri yüksek kalitede tutar.",
   "Pick what you want in your calendar. Mix and match: tracked people, genres, streamers, countries, Trakt lists.":
     "Takviminizde görmek istediklerinizi seçin. Takip edilen kişiler, türler, yayın platformları, ülkeler ve Trakt listelerini dilediğiniz gibi birleştirin.",
   "Plan to Watch": "İzlenecekler",

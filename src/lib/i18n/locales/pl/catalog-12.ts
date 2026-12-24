@@ -64,7 +64,6 @@ const catalog12: Record<string, string> = {
   "Show me more like this": "Pokaż więcej podobnych",
   "Show more": "Pokaż więcej",
   "Show more chapters": "Pokaż więcej rozdziałów",
-  "Show my rating on movie posters": "Pokaż moją ocenę na plakatach filmów",
   "Show off your taste": "Pochwal się swoim gustem",
   "Show off. [b]bold[/b], [color=gold]color[/color], [youtube]link[/youtube], [img]https://...[/img] and more.":
     "Pochwal się. [b]pogrubienie[/b], [color=gold]kolor[/color], [youtube]link[/youtube], [img]https://...[/img] i nie tylko.",
@@ -140,7 +139,6 @@ const catalog12: Record<string, string> = {
     "Używaj zdjęcia profilowego AniList jako awatara Frame.",
   "Show your Frame profile picture on the community":
     "Pokaż swoje zdjęcie profilowe Frame w społeczności",
-  "Show your Letterboxd card": "Pokaż swoją kartę Letterboxd",
   "Show your Simkl card": "Pokaż swoją kartę Simkl",
   "Show your favourite games, books and music on your profile":
     "Pokaż na swoim profilu ulubione gry, książki i muzykę",
@@ -188,8 +186,6 @@ const catalog12: Record<string, string> = {
   "Shows the stream list every time.": "Za każdym razem pokazuje listę strumieni.",
   "Shows titles suitable up to age {age}.":
     "Wyświetla tytuły odpowiednie dla osób w wieku do {age} lat.",
-  "Shows your Letterboxd catalogs on the home page and a Letterboxd panel on film pages.":
-    "Wyświetla katalogi Letterboxd na stronie głównej oraz panel Letterboxd na stronach filmów.",
   "Showtime": "Czas na seans",
   "Shrink": "Zmniejsz",
   "Shudder": "Shudder",

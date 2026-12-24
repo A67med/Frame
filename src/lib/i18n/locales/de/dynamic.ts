@@ -13,7 +13,7 @@ const dynamic: Record<string, string> = {
   "A favorite title or one of your themes will appear here":
     "Ein Lieblingstitel oder eines deiner Designs wird hier angezeigt",
   "Accept the terms": "Bedingungen akzeptieren",
-  Actor: "Schauspieler",
+  "Actor": "Schauspieler",
   "Add a channel": "Kanal hinzufügen",
   "Add to tile {n}": "Zu Kachel {n} hinzufügen",
   "Add {n} titles from your Frame watchlist to Trakt? Trakt skips any it already has.#few":
@@ -56,7 +56,7 @@ const dynamic: Record<string, string> = {
   "Choose API in the sidebar": "API in der Seitenleiste auswählen",
   "Click Activate in the email": "In der E-Mail auf Aktivieren klicken",
   "Close cell": "Zelle schließen",
-  Colored: "Farbig",
+  "Colored": "Farbig",
   "Confirm personal use once more and tick the box to agree to the API terms.":
     "Bestätige die persönliche Nutzung noch einmal und aktiviere das Kontrollkästchen, um den API-Bedingungen zuzustimmen.",
   "Copy your API Key": "API-Schlüssel kopieren",
@@ -169,8 +169,6 @@ const dynamic: Record<string, string> = {
     "Zeige im Player eine Sperrschaltfläche an, die Eingaben per Maus, Tastatur, Fernbedienung und Medientasten blockiert, bis du sie entsperrst.",
   "Show {n} more addons#few": "{n} weitere Add-ons anzeigen",
   "Show {n} more addons#one": "{n} weiteres Add-on anzeigen",
-  "Show {n} more reviews#few": "{n} weitere Rezensionen anzeigen",
-  "Show {n} more reviews#one": "{n} weitere Rezension anzeigen",
   "Showing {shown} of {total}. Refine the search to see more.":
     "{shown} von {total} werden angezeigt. Verfeinere die Suche, um mehr zu sehen.",
   "Sign in, or make an account": "Anmelden oder Konto erstellen",
@@ -222,7 +220,7 @@ const dynamic: Record<string, string> = {
   "Your account needs activating": "Dein Konto muss aktiviert werden",
   "in {n} weeks#few": "in {n} Wochen",
   "in {n} weeks#one": "in {n} Woche",
-  love: "Liebe",
+  "love": "Liebe",
   "nav.people": "Top-Persönlichkeiten",
   "no sources returned anything": "Keine Quelle hat Ergebnisse geliefert",
   "plays via": "Wiedergabe über",

@@ -219,8 +219,6 @@ const appFill: Record<string, string> = {
   "Finding the one": "Buscando el indicado",
   "Fix a section": "Corregir una sección",
   "Fix one section": "Corregir una sección",
-  "Folders Frame imported your movies and shows from. Rescan to pick up new files.":
-    "Carpetas desde las que Frame importó tus películas y series. Vuelve a escanearlas para detectar archivos nuevos.",
   "Font name can only use letters, numbers, and spaces.":
     "El nombre de la fuente solo puede contener letras, números y espacios.",
   "For reliable HDR on this display, switch to True HDR, separate window in Settings.":
@@ -469,7 +467,6 @@ const appFill: Record<string, string> = {
   "Remove reminder": "Eliminar recordatorio",
   "Remove this folder and its {n} items? Files on your disk are not deleted.":
     "¿Quitar esta carpeta y sus {n} elementos? Los archivos del disco no se eliminarán.",
-  "Removed folder from your library": "Carpeta eliminada de tu biblioteca",
   "Removed from My List": "Se quitó de Mi lista",
   "Removed from showcase": "Se quitó de la galería",
   "Rename list": "Cambiar nombre de la lista",
@@ -685,7 +682,6 @@ const appFill: Record<string, string> = {
   "You've sailed these waters dry.": "Ya exploraste hasta el último rincón.",
   "Your canvas runs in a sandbox with no scripts, so use HTML and CSS for layout and art.":
     "Tu lienzo se ejecuta en un entorno aislado sin scripts, así que usa HTML y CSS para el diseño y los gráficos.",
-  "Your folders": "Tus carpetas",
   "Your friends have not shared anything yet. Activity sharing is off by default.":
     "Tus amigos aún no compartieron nada. Compartir actividad está desactivado de forma predeterminada.",
   "Your groups": "Tus grupos",

@@ -6,7 +6,6 @@ const miscA: Record<string, string> = {
     " için kurulum sayfası Frame'ın yerleşik tarayıcısında açılır. Seçeneklerinizi belirleyin. Sayfadaki Yükle'ye tıkladığınızda Frame bağlantıyı otomatik olarak yakalar ve eklentiyi günceller.",
   "'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     " için kurulum sayfasını açın. Seçeneklerinizi belirleyin, ardından verilen yükleme bağlantısını kopyalayıp eklentiyi güncellemek için aşağıya yapıştırın.",
-  "+ Watchlist": "+ İzleme Listesi",
   "+{count} more": "+{count} daha",
   "+{n} more, search to find yours": "+{n} tane daha, sizinkini bulmak için arayın",
   ", {hiddenCount} hidden": ", {hiddenCount} gizli",
@@ -315,7 +314,6 @@ const miscA: Record<string, string> = {
     "Başlangıçta hepsi etkindir. Abone olmadıklarınızı kapatın.",
   "All packs": "Tüm paketler",
   "All releases on GitHub": "GitHub'daki tüm sürümler",
-  "All reviews": "Tüm incelemeler",
   "All selected": "Tümü seçili",
   "All set. Everything below came over from your phone.":
     "Her şey hazır. Aşağıdakilerin tümü telefonunuzdan aktarıldı.",
@@ -452,8 +450,6 @@ const miscA: Record<string, string> = {
   "Autoplay trailer on detail pages": "Ayrıntı sayfalarında fragmanı otomatik oynat",
   "Available sources": "Kullanılabilir kaynaklar",
   "Average /10": "Ortalama /10",
-  "Average Letterboxd rating out of 5.": "5 üzerinden ortalama Letterboxd puanı.",
-  "Avg ★ {rating}": "Ort. ★ {rating}",
   "Award": "Ödül",
   "Award Winners": "Ödüllü Eserler",
   "Award icons": "Ödül simgeleri",
@@ -547,8 +543,6 @@ const miscA: Record<string, string> = {
   "Blur AniList comments by default": "AniList yorumlarını varsayılan olarak bulanıklaştır",
   "Blur Trakt comments by default": "Trakt yorumlarını varsayılan olarak bulanıklaştır",
   "Blur and actions": "Bulanıklaştırma ve eylemler",
-  "Blur comments and reviews by default":
-    "Yorumları ve incelemeleri varsayılan olarak bulanıklaştır",
   "Blur stream backdrop": "Yayın arka planını bulanıklaştır",
   "Blur up": "Yukarı doğru bulanıklaştır",
   "Blur up looks smoothest. Fade is lighter on older devices. Instant turns it off.":
@@ -796,8 +790,6 @@ const miscA: Record<string, string> = {
   "Combo": "Kombinasyon",
   "Come back to Frame and try casting again.": "Frame'a dönüp tekrar aktarmayı deneyin.",
   "Comments": "Yorumlar",
-  "Comments and reviews on detail pages stay blurred until you reveal them, even when they are not tagged as spoilers. This one switch covers Trakt and Letterboxd.":
-    "Ayrıntı sayfalarındaki yorumlar ve incelemeler, spoiler olarak etiketlenmemiş olsalar bile siz gösterene kadar bulanık kalır. Bu tek ayar hem Trakt'ı hem de Letterboxd'ı kapsar.",
   "Comments are blurred until you reveal them, even if they are not tagged as spoilers.":
     "Spoiler olarak etiketlenmemiş olsalar bile yorumlar siz açana kadar bulanık görünür.",
   "Comments are hidden": "Yorumlar gizli",
@@ -1199,7 +1191,6 @@ const miscA: Record<string, string> = {
   "Edit filter": "Filtreyi düzenle",
   "Edit hover style": "Üzerine gelme stilini düzenle",
   "Edit profile": "Profili düzenle",
-  "Edit row": "Satırı düzenle",
   "Edit the HTML and CSS by hand": "HTML ve CSS'yi elle düzenle",
   "Editing the TV": "TV ayarları düzenleniyor",
   "Editing the TV for {name}": "{name} için TV ayarları düzenleniyor",
@@ -1426,7 +1417,6 @@ const miscA: Record<string, string> = {
   "Forward {n}s": "{n} sn ileri sar",
   "Found": "Bulundu",
   "Found peers, no data yet": "Eşler bulundu, henüz veri yok",
-  "Found {n} .nfo file in this folder.": "Bu klasörde {n} .nfo dosyası bulundu.",
   "Found {n}: {names}. Saved under the wrong id by the 0.9.65 bug, which breaks Continue Watching and Trakt marking.":
     "{n} bulundu: {names}. 0.9.65 hatası nedeniyle yanlış kimlikle kaydedilmiş; bu durum İzlemeye Devam Et'i ve Trakt işaretlemelerini bozar.",
   "Four things worth checking once.": "Bir kez kontrol etmeye değer dört şey.",

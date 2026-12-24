@@ -792,7 +792,6 @@ const coverage: Record<string, string> = {
   "Preparing narration audio": "正在准备朗读音频",
   "Refresh interval in days": "刷新间隔（天）",
   "Refresh policy": "刷新策略",
-  "Remove folder?": "移除文件夹？",
   "Remove server": "移除服务器",
   "Remove {name}?": "移除 {name}？",
   "Save and sync": "保存并同步",

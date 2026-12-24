@@ -494,15 +494,11 @@ const appFill: Record<string, string> = {
   "Keep it": "Giữ lại",
   "Back to lists": "Quay lại danh sách",
   "{n} / {max} items": "{n} / {max} mục",
-  "Your folders": "Thư mục của bạn",
-  "Folders Frame imported your movies and shows from. Rescan to pick up new files.":
-    "Các thư mục mà Frame đã nhập phim và phim bộ vào thư viện. Quét lại để tìm tệp mới.",
   "1 file": "1 tệp",
   "{n} files": "{n} tệp",
   "Remove folder": "Xóa thư mục",
   "Remove this folder and its {n} items? Files on your disk are not deleted.":
     "Xóa thư mục này và {n} mục trong đó? Các tệp trên ổ đĩa sẽ không bị xóa.",
-  "Removed folder from your library": "Đã xóa thư mục khỏi thư viện",
   "Remove from MyAnimeList": "Xóa khỏi MyAnimeList",
   "Loading your MyAnimeList…": "Đang tải MyAnimeList của bạn…",
   "Couldn't reach MyAnimeList. Try refreshing.":

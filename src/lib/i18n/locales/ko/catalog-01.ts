@@ -143,7 +143,6 @@ const catalog01: Record<string, string> = {
   "About AniList": "AniList 정보",
   "About MyAnimeList": "MyAnimeList 정보",
   "About Simkl": "Simkl 정보",
-  "About Stremboxd": "Stremboxd 정보",
   "About Trakt": "Trakt 정보",
   "About a minute. Free for personal use.": "약 1분이 걸립니다. 개인 용도는 무료입니다.",
   "About avatar packs": "아바타 팩 정보",
@@ -249,7 +248,6 @@ const catalog01: Record<string, string> = {
     "먼저 표시 이름을 추가하세요. 프로필에 표시되는 이름입니다.",
   "Add a few friends and their watching, ratings, and favorites land here.":
     "친구를 추가하면 친구의 시청 내역, 평점, 즐겨찾기가 여기에 표시됩니다.",
-  "Add a list": "목록 하나 추가",
   "Add a local folder": "로컬 폴더 추가",
   "Add a movie or show to this list...": "이 목록에 영화 또는 시리즈 추가...",
   "Add a playlist": "재생목록 추가",
@@ -490,7 +488,6 @@ const catalog01: Record<string, string> = {
   "All packs": "모든 팩",
   "All playlists": "모든 재생목록",
   "All releases on GitHub": "GitHub의 모든 릴리스",
-  "All reviews": "모든 리뷰",
   "All selected": "모두 선택됨",
   "All set. Everything below came over from your phone.":
     "설정이 완료되었습니다. 아래의 모든 항목을 휴대폰에서 가져왔습니다.",
@@ -811,9 +808,7 @@ const catalog01: Record<string, string> = {
     "아바타는 정사각형으로 표시되므로 정사각형 이미지가 타일을 깔끔하게 채웁니다. 다른 이미지는 중앙을 기준으로 잘립니다.",
   "Average /10": "평균 /10",
   "Average /5": "평균 /5",
-  "Average Letterboxd rating out of 5.": "Letterboxd 평균 평점(5점 만점)입니다.",
   "Average time": "평균 시간",
-  "Avg ★ {rating}": "평균 ★ {rating}",
   "Award": "상",
   "Award Icons": "어워드 아이콘",
   "Award Nominee": "수상 후보",

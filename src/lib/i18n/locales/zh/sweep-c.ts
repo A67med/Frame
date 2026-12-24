@@ -214,8 +214,6 @@ const sweepC: Record<string, string> = {
   "Folder": "文件夹",
   "Folder selection is available in the Frame app": "Frame 应用中支持选择文件夹",
   "Folders": "文件夹",
-  "Folders Frame imported your movies and shows from. Rescan to pick up new files.":
-    "Frame 从这些文件夹导入了你的电影和剧集。重新扫描以添加新文件。",
   "Following addon order": "遵循插件顺序",
   "for {count} more episodes": "再下载 {count} 集",
   "for 1 more episode": "再下载 1 集",
@@ -333,8 +331,6 @@ const sweepC: Record<string, string> = {
   "Full details": "完整详情",
   "Full hero banner": "全幅焦点横幅",
   "Full mode — diary, friends & ratings enabled": "完整模式，已启用日记、好友动态和评分",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Frame never stores it.":
-    "完整模式会使用你的 Letterboxd 密码登录，还可解锁日记、好友动态和个人评分。你的密码只会发送给 Stremboxd 以获取令牌，Frame 绝不会存储密码。",
   "Full Roster": "完整阵容",
   "Full screen": "全屏",
   "Fullscreen": "全屏",
@@ -601,7 +597,6 @@ const sweepC: Record<string, string> = {
   "Hidden": "已隐藏",
   "Hidden by filter: {reason}": "因筛选条件而隐藏：{reason}",
   "Hidden card": "隐藏的卡片",
-  "Hidden catalogs": "隐藏的目录",
   "Hidden from visitors": "对访客隐藏",
   "Hidden gems": "冷门佳作",
   "Hidden Gems": "冷门佳作",
@@ -737,7 +732,6 @@ const sweepC: Record<string, string> = {
   "How quickly the Frame cursor moves with the right stick.": "Frame 光标随右摇杆移动的速度。",
   "How sharp trailers play, and when they start on their own.":
     "预告片播放的清晰度，以及何时自动播放。",
-  "How should we import this folder?": "要如何导入此文件夹？",
   "How solid the enhanced glass looks.": "增强玻璃效果的厚重程度。",
   "How the canvas works": "画布的工作原理",
   "How the four pillars are weighted": "四个维度的权重分配",
@@ -819,7 +813,6 @@ const sweepC: Record<string, string> = {
   "Import cancelled": "导入已取消",
   "Import data from {name}": "从 {name} 导入数据",
   "Import folder": "导入文件夹",
-  "Import from .nfo files": "从 .nfo 文件导入",
   "Import from {name}": "从 {name} 导入",
   "Import from another source": "从其他来源导入",
   "Import images": "导入图片",
@@ -1106,9 +1099,6 @@ const sweepC: Record<string, string> = {
   "Letter spacing": "字间距",
   "Letterboxd": "Letterboxd",
   "Letterboxd password": "Letterboxd 密码",
-  "Letterboxd Reviews": "Letterboxd 评论",
-  "Letterboxd unavailable right now.": "Letterboxd 当前不可用。",
-  "Letterboxd username": "Letterboxd 用户名",
   "Letters": "字母",
   "Licensed": "已获授权",
   "Lifestyle & Reality": "生活方式与真人秀",
@@ -1119,7 +1109,6 @@ const sweepC: Record<string, string> = {
   "Lightest, for weaker cards.": "最轻量，适合性能较弱的显卡。",
   "Lights Out": "熄灯时刻",
   "like": "例如",
-  "Liked Films": "喜欢的电影",
   "Likely cam": "疑似枪版",
   "Likes": "点赞",
   "limit reached": "已达上限",
@@ -1176,9 +1165,7 @@ const sweepC: Record<string, string> = {
   "Loading extensions…": "正在加载扩展…",
   "Loading favorites from other providers…": "正在从其他提供商加载收藏…",
   "Loading favorites…": "正在加载收藏…",
-  "Loading friends' reviews…": "正在加载好友的评论…",
   "Loading groups": "正在加载群组",
-  "Loading Letterboxd…": "正在加载 Letterboxd…",
 };
 
 export default sweepC;

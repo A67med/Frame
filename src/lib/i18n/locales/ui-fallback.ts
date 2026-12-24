@@ -425,9 +425,6 @@ const uiFallback: Record<string, string> = {
   "6-digit code": "6-digit code",
   "640 × 360. Fastest to start, softest picture.": "640 × 360. Fastest to start, softest picture.",
   "90 seconds": "90 seconds",
-  "A Letterboxd list you added by address.": "A Letterboxd list you added by address.",
-  "A list by {owner}, {n} films.": "A list by {owner}, {n} films.",
-  "A list by {owner}.": "A list by {owner}.",
   "A pack file lists your images with names and sets. Point items at files next to the JSON, at http links, or inline them as data URIs. Hover a set you imported and press Export to write one out.":
     "A pack file lists your images with names and sets. Point items at files next to the JSON, at http links, or inline them as data URIs. Hover a set you imported and press Export to write one out.",
   "A pack swaps Frame's built-in badge art, or adds whole new badges of its own.":
@@ -490,8 +487,6 @@ const uiFallback: Record<string, string> = {
   "Bench": "Bench",
   "Both shows direct, debrid, and peer-to-peer results together. Direct/debrid keeps torrents out of the way unless nothing else is available. P2P puts torrents first.":
     "Both shows direct, debrid, and peer-to-peer results together. Direct/debrid keeps torrents out of the way unless nothing else is available. P2P puts torrents first.",
-  "Bring your Letterboxd watchlist, diary, liked films and lists into Frame through the Stremboxd bridge.":
-    "Bring your Letterboxd watchlist, diary, liked films and lists into Frame through the Stremboxd bridge.",
   "Browse community badge packs": "Browse community badge packs",
   "Build a pack in one of these tools, export the JSON, host it as a gist, then paste the raw link below.":
     "Build a pack in one of these tools, export the JSON, host it as a gist, then paste the raw link below.",
@@ -517,8 +512,6 @@ const uiFallback: Record<string, string> = {
   "Changing the metadata language reloads Frame so the new language takes effect. Apply when you're done with the options above.":
     "Changing the metadata language reloads Frame so the new language takes effect. Apply when you're done with the options above.",
   "Charity Navigator": "Charity Navigator",
-  "Checks the username against Stremboxd and turns on the catalogs it finds.":
-    "Checks the username against Stremboxd and turns on the catalogs it finds.",
   "Chips are off, so the row stays bare.": "Chips are off, so the row stays bare.",
   "Choose a file": "Choose a file",
   "Choose source": "Choose source",
@@ -544,7 +537,6 @@ const uiFallback: Record<string, string> = {
     "Connect Discord or Telegram and Frame posts a message when something you follow is about to drop. Hit Send test to send yourself a sample first.",
   "Connect Jellyfin, Emby, and Plex libraries on this device. Credentials stay in native secret storage. Each server keeps its own refresh schedule, and cached titles stay available while a server is offline.":
     "Connect Jellyfin, Emby, and Plex libraries on this device. Credentials stay in native secret storage. Each server keeps its own refresh schedule, and cached titles stay available while a server is offline.",
-  "Connected. {n} catalogs are available.": "Connected. {n} catalogs are available.",
   "Content Advisory": "Content Advisory",
   "Content advisory style": "Content advisory style",
   "Continue Watching on Home": "Continue Watching on Home",
@@ -648,10 +640,6 @@ const uiFallback: Record<string, string> = {
     "Forces a compatibility present mode that removes a thin bright line some monitors show at the screen edge. Side effects: 4K playback can drop to a slideshow and HDR content looks dimmer, because this mode bypasses the HDR display path. Leave off unless you see that line. Restart playback to apply.",
   "Frosts the still image on each unwatched episode in the list.":
     "Frosts the still image on each unwatched episode in the list.",
-  "Full mode is active, so diary, friends activity and your ratings all work.":
-    "Full mode is active, so diary, friends activity and your ratings all work.",
-  "Full mode signs in with your Letterboxd password so your diary, friends activity and personal ratings work too. The password goes only to Stremboxd to fetch a token, and Frame never stores it.":
-    "Full mode signs in with your Letterboxd password so your diary, friends activity and personal ratings work too. The password goes only to Stremboxd to fetch a token, and Frame never stores it.",
   "Full pack format reference: docs/avatar-packs.md in the Frame repository.":
     "Full pack format reference: docs/avatar-packs.md in the Frame repository.",
   "Full time": "Full time",
@@ -783,8 +771,6 @@ const uiFallback: Record<string, string> = {
   "Keyboard size": "Keyboard size",
   "L": "L",
   "Latest chapters": "Latest chapters",
-  "Letterboxd asked for a second step. Enter the six digit code, then connect again.":
-    "Letterboxd asked for a second step. Enter the six digit code, then connect again.",
   "Licence texts": "Licence texts",
   "Lift subtitles clear of a letterbox bar or a burned-in logo.":
     "Lift subtitles clear of a letterbox bar or a burned-in logo.",
@@ -881,8 +867,6 @@ const uiFallback: Record<string, string> = {
     "Opens Stremio's donation page in your browser.",
   "Opens anilist.co in your browser, where you can read what AniList does and make a free account.":
     "Opens anilist.co in your browser, where you can read what AniList does and make a free account.",
-  "Opens stremboxd.com, the community bridge that reads Letterboxd on Frame's behalf.":
-    "Opens stremboxd.com, the community bridge that reads Letterboxd on Frame's behalf.",
   "Opens three editors for CSS, JavaScript, and an HTML overlay. Changes apply as you type.":
     "Opens three editors for CSS, JavaScript, and an HTML overlay. Changes apply as you type.",
   "Opens trakt.tv in your browser, where you can read what Trakt does and make a free account.":
@@ -900,8 +884,6 @@ const uiFallback: Record<string, string> = {
     "Paste a link to a png, webp, or svg. Frame will use it for this badge everywhere streams show format chips.",
   "Paste a stream": "Paste a stream",
   "Paste from clipboard": "Paste from clipboard",
-  "Paste the address of any public Letterboxd list to add it as its own row.":
-    "Paste the address of any public Letterboxd list to add it as its own row.",
   "Paste the page address": "Paste the page address",
   "Pattern to match": "Pattern to match",
   "Peek at a title on hover": "Peek at a title on hover",
@@ -942,8 +924,6 @@ const uiFallback: Record<string, string> = {
   "Previous match": "Previous match",
   "Probes the server's settings endpoint from this device and reports what came back.":
     "Probes the server's settings endpoint from this device and reports what came back.",
-  "Public mode reads your account with nothing but your username. You get your watchlist, liked films, popular this week and the Top 250, and no password is needed.":
-    "Public mode reads your account with nothing but your username. You get your watchlist, liked films, popular this week and the Top 250, and no password is needed.",
   "Pull every title on your Trakt watchlist into Frame. Anything already saved is left alone.":
     "Pull every title on your Trakt watchlist into Frame. Anything already saved is left alone.",
   "Pulls what you have part-watched on Simkl into the row, marked with the Simkl logo. Requires a connected Simkl account.":
@@ -954,8 +934,6 @@ const uiFallback: Record<string, string> = {
     "Puts a small bookmark on posters you have already saved.",
   "Puts the current offset on screen while you nudge subtitle timing with Z or X, so you can see how far you have shifted them.":
     "Puts the current offset on screen while you nudge subtitle timing with Z or X, so you can see how far you have shifted them.",
-  "Puts the score you gave a film in the corner of its poster, wherever Letterboxd has one for you.":
-    "Puts the score you gave a film in the corner of its poster, wherever Letterboxd has one for you.",
   "Read the source, file an issue, or fork it and send a patch.":
     "Read the source, file an issue, or fork it and send a patch.",
   "Reading your environment details…": "Reading your environment details…",
@@ -1026,8 +1004,6 @@ const uiFallback: Record<string, string> = {
     "Send every title in your Frame watchlist up to Trakt. Safe to run again, Trakt skips anything it already has.",
   "Send the alert through the Telegram bot set up on the Destinations tab.":
     "Send the alert through the Telegram bot set up on the Destinations tab.",
-  "Sent once to Stremboxd to obtain a sign-in token. Frame never keeps it.":
-    "Sent once to Stremboxd to obtain a sign-in token. Frame never keeps it.",
   "Set as home team": "Set as home team",
   "Shader files": "Shader files",
   "Shadow strength": "Shadow strength",
@@ -1061,14 +1037,11 @@ const uiFallback: Record<string, string> = {
   "Sign in to sync your library, add-ons and watch history with Stremio.":
     "Sign in to sync your library, add-ons and watch history with Stremio.",
   "Sign in with Discord": "Sign in with Discord",
-  "Sign in with Full mode to use this catalog.": "Sign in with Full mode to use this catalog.",
   "Sign out of Stremio": "Sign out of Stremio",
   "Signed in": "Signed in",
   "Signed in as {email}. Your library, add-ons and watch history sync with Stremio.":
     "Signed in as {email}. Your library, add-ons and watch history sync with Stremio.",
   "Signed in. Enter your server address below.": "Signed in. Enter your server address below.",
-  "Signs in to Letterboxd and unlocks your diary, friends activity and ratings.":
-    "Signs in to Letterboxd and unlocks your diary, friends activity and ratings.",
   "Simkl is a free site for tracking the movies, shows, and anime you watch. Open it to read more or to make an account.":
     "Simkl is a free site for tracking the movies, shows, and anime you watch. Open it to read more or to make an account.",
   "Simkl progress": "Simkl progress",
@@ -1137,8 +1110,6 @@ const uiFallback: Record<string, string> = {
     "The filled part of the timeline. Default follows your Frame accent.",
   "The full text of every licence covering software distributed with Frame. Select any entry to save a copy.":
     "The full text of every licence covering software distributed with Frame. Select any entry to save a copy.",
-  "The handle in your profile address, letterboxd.com/your-name.":
-    "The handle in your profile address, letterboxd.com/your-name.",
   "The most memory the head start is allowed to take while a video plays.":
     "The most memory the head start is allowed to take while a video plays.",
   "The principal open source components Frame is built from.":
@@ -1164,8 +1135,6 @@ const uiFallback: Record<string, string> = {
     "These are Frame's own, drawn for Frame. Take them for a theme, a fork, a mockup, a personal project. Keep the credit on the artists and do not sell the set on its own.",
   "These organisations provide their services to Frame at no cost.":
     "These organisations provide their services to Frame at no cost.",
-  "These rows are switched on but hidden from your home page. Choose Show to bring one back.":
-    "These rows are switched on but hidden from your home page. Choose Show to bring one back.",
   "This badge is hidden everywhere streams show format chips.":
     "This badge is hidden everywhere streams show format chips.",
   "This badge uses art you picked instead of Frame's default.":
@@ -1193,8 +1162,6 @@ const uiFallback: Record<string, string> = {
     "Turn this off to keep the rule but stop it sending anything for now.",
   "Turn this on and Frame watches just the Live TV channels you starred. Off means every channel in your playlists.":
     "Turn this on and Frame watches just the Live TV channels you starred. Off means every channel in your playlists.",
-  "Turning this on adds your Letterboxd catalogs to the home page and a Letterboxd panel to every film page.":
-    "Turning this on adds your Letterboxd catalogs to the home page and a Letterboxd panel to every film page.",
   "Type any release name here to see what Frame would badge it with.":
     "Type any release name here to see what Frame would badge it with.",
   "Unavailable while Continue Watching is kept private to each profile, because Simkl progress is shared across every profile on this account.":
@@ -1284,7 +1251,6 @@ const uiFallback: Record<string, string> = {
   "{n} badges use art you picked instead of Frame's default.":
     "{n} badges use art you picked instead of Frame's default.",
   "{n} badges, by {name}": "{n} badges, by {name}",
-  "{n} films.": "{n} films.",
   "{n} followed": "{n} followed",
   "{n} found": "{n} found",
   "{n} images in that pack could not be loaded.": "{n} images in that pack could not be loaded.",
@@ -1453,8 +1419,6 @@ const uiFallback: Record<string, string> = {
   "60 fps": "60 fps",
   "Match display": "Match display",
   "Keep folders up to date": "Keep folders up to date",
-  "Checks the folders already in your library when you open it and adds anything new it finds. Titles you already have are left alone, including any you corrected with Identify.":
-    "Checks the folders already in your library when you open it and adds anything new it finds. Titles you already have are left alone, including any you corrected with Identify.",
   "Selected": "Selected",
   "Picture in picture": "Picture in picture",
   "Picture in picture style": "Picture in picture style",
@@ -1737,6 +1701,170 @@ const uiFallback: Record<string, string> = {
   "Your library is empty": "Your library is empty",
   'Titles you add with "Add to Watchlist" and titles you watch show up here, along with your Stremio library once you sign in.':
     'Titles you add with "Add to Watchlist" and titles you watch show up here, along with your Stremio library once you sign in.',
+  // Smart local library, Scan Center and storage.
+  "Add {path} to your library?": "Add {path} to your library?",
+  "Add these {n} folders to your library?": "Add these {n} folders to your library?",
+  "Drop a video to play it, or a folder to add it to your library":
+    "Drop a video to play it, or a folder to add it to your library",
+  "File missing": "File missing",
+  "TMDB could not be reached, so your correction was kept.":
+    "TMDB could not be reached, so your correction was kept.",
+  "Files to change": "Files to change",
+  "All {n} files": "All {n} files",
+  "Save for {title}": "Save for {title}",
+  "Undo my correction and match automatically": "Undo my correction and match automatically",
+  "Smaller than the minimum size": "Smaller than the minimum size",
+  "Lower the minimum size in the folder's options to include them.":
+    "Lower the minimum size in the folder's options to include them.",
+  "In a folder you excluded": "In a folder you excluded",
+  "Stop excluding the folder in its options to include them.":
+    "Stop excluding the folder in its options to include them.",
+  "Not a type Frame adds by itself": "Not a type Frame adds by itself",
+  "Add the type to the folder's options to include them.":
+    "Add the type to the folder's options to include them.",
+  "Not one of the types chosen for this folder": "Not one of the types chosen for this folder",
+  "Below the folder levels you set": "Below the folder levels you set",
+  "Raise the number of levels in the folder's options to include them.":
+    "Raise the number of levels in the folder's options to include them.",
+  "Links to other folders or files": "Links to other folders or files",
+  "Links are not followed. Add the real folder instead.":
+    "Links are not followed. Add the real folder instead.",
+  "Windows did not let Frame read this. Check the folder's permissions, then rescan.":
+    "Windows did not let Frame read this. Check the folder's permissions, then rescan.",
+  "This disappeared during the scan. Rescan to check again.":
+    "This disappeared during the scan. Rescan to check again.",
+  "This could not be read. Check the drive or network connection, then rescan.":
+    "This could not be read. Check the drive or network connection, then rescan.",
+  "Some places could not be read. Nothing in them was marked as missing.":
+    "Some places could not be read. Nothing in them was marked as missing.",
+  "Stopped before the end. What was already added is kept.":
+    "Stopped before the end. What was already added is kept.",
+  "The folder is not connected. Plug in the drive or check the network, then rescan.":
+    "The folder is not connected. Plug in the drive or check the network, then rescan.",
+  "The scan failed. Your library was not changed. Try again.":
+    "The scan failed. Your library was not changed. Try again.",
+  "{n} new": "{n} new",
+  "{n} updated": "{n} updated",
+  "{n} moved": "{n} moved",
+  "{n} back again": "{n} back again",
+  "{n} missing": "{n} missing",
+  "{n} skipped": "{n} skipped",
+  "{n} problems": "{n} problems",
+  "Nothing changed": "Nothing changed",
+  "New files": "New files",
+  "Changed files": "Changed files",
+  "Moved or renamed files": "Moved or renamed files",
+  "Watch history and your corrections stayed with them.":
+    "Watch history and your corrections stayed with them.",
+  "{n} files you removed from your library were left out.":
+    "{n} files you removed from your library were left out.",
+  "Add them back": "Add them back",
+  "No scans yet": "No scans yet",
+  "After a scan you can see here what was added, changed or left out, and why.":
+    "After a scan you can see here what was added, changed or left out, and why.",
+  "No duplicates": "No duplicates",
+  "Copies of the same file, and other versions of the same title, are listed here.":
+    "Copies of the same file, and other versions of the same title, are listed here.",
+  "Copies of the same file": "Copies of the same file",
+  "Same size and same content where checked. The extra copies take up {size}. Frame never deletes your files, so open the folder to decide.":
+    "Same size and same content where checked. The extra copies take up {size}. Frame never deletes your files, so open the folder to decide.",
+  "Other versions of the same title": "Other versions of the same title",
+  "Different files, such as another resolution or edition. You may want to keep them.":
+    "Different files, such as another resolution or edition. You may want to keep them.",
+  "Choose a folder inside this one.": "Choose a folder inside this one.",
+  "{n} files from the excluded folders are in your library. Take them out? Files on your disk are not deleted.":
+    "{n} files from the excluded folders are in your library. Take them out? Files on your disk are not deleted.",
+  "Titles come from": "Titles come from",
+  "TMDB only": "TMDB only",
+  ".nfo files and local artwork first": ".nfo files and local artwork first",
+  "Titles you corrected yourself always stay as you set them.":
+    "Titles you corrected yourself always stay as you set them.",
+  "File types": "File types",
+  "Leave empty for the usual video types. Example: mkv, mp4, vob":
+    "Leave empty for the usual video types. Example: mkv, mp4, vob",
+  "Usual video types": "Usual video types",
+  "Minimum file size in MB": "Minimum file size in MB",
+  "Leave empty to use the size from Settings.": "Leave empty to use the size from Settings.",
+  "Folder levels to read": "Folder levels to read",
+  "Leave empty to read every folder inside. 0 reads only this folder.":
+    "Leave empty to read every folder inside. 0 reads only this folder.",
+  "Excluded folders": "Excluded folders",
+  "Stop excluding": "Stop excluding",
+  "Exclude a folder": "Exclude a folder",
+  "Pick up changes in this folder automatically": "Pick up changes in this folder automatically",
+  "Save and scan": "Save and scan",
+  "That folder could not be read. Nothing was changed.":
+    "That folder could not be read. Nothing was changed.",
+  "None of this folder's files were found there. Nothing was changed.":
+    "None of this folder's files were found there. Nothing was changed.",
+  "Found {found} of {total} files there. Use this folder from now on?":
+    "Found {found} of {total} files there. Use this folder from now on?",
+  "Folder reconnected. Watch history and your corrections were kept.":
+    "Folder reconnected. Watch history and your corrections were kept.",
+  "Looking for your files…": "Looking for your files…",
+  "Waiting to be scanned": "Waiting to be scanned",
+  "Not connected. Its titles are kept until the drive is back.":
+    "Not connected. Its titles are kept until the drive is back.",
+  "Not scanned yet": "Not scanned yet",
+  "Last scanned {when}": "Last scanned {when}",
+  "The last scan did not finish. Last complete scan: {when}":
+    "The last scan did not finish. Last complete scan: {when}",
+  "The last scan did not finish.": "The last scan did not finish.",
+  "No folders yet": "No folders yet",
+  "Add the folders where you keep movies and shows. Nothing is copied or moved.":
+    "Add the folders where you keep movies and shows. Nothing is copied or moved.",
+  "The folder is somewhere else now": "The folder is somewhere else now",
+  "Folder options": "Folder options",
+  "Scan all folders": "Scan all folders",
+  "That could not be read. Nothing was changed.": "That could not be read. Nothing was changed.",
+  "None of the missing files were found there.": "None of the missing files were found there.",
+  "Reconnected {n} files. Watch history and your corrections were kept.":
+    "Reconnected {n} files. Watch history and your corrections were kept.",
+  "This is not the same file as before. Use it for {title} anyway?":
+    "This is not the same file as before. Use it for {title} anyway?",
+  "File reconnected.": "File reconnected.",
+  "Remove {n} missing files from your library? Their corrections are lost.":
+    "Remove {n} missing files from your library? Their corrections are lost.",
+  "No missing files": "No missing files",
+  "Files that were moved are found again by themselves. If one is gone, it is listed here instead of disappearing from your library.":
+    "Files that were moved are found again by themselves. If one is gone, it is listed here instead of disappearing from your library.",
+  "These files are no longer where they were. If you moved them, show Frame the new folder and it matches them by content.":
+    "These files are no longer where they were. If you moved them, show Frame the new folder and it matches them by content.",
+  "Look in a folder": "Look in a folder",
+  "Remove all from library": "Remove all from library",
+  "Choose the file": "Choose the file",
+  "Reading folders. {n} files found so far.": "Reading folders. {n} files found so far.",
+  "Checking files: {done} of {total}": "Checking files: {done} of {total}",
+  "Finding titles: {done} of {total}": "Finding titles: {done} of {total}",
+  "Scanning {folder}": "Scanning {folder}",
+  "{n} more waiting": "{n} more waiting",
+  "Scan progress": "Scan progress",
+  "Last scans": "Last scans",
+  "Missing files": "Missing files",
+  "Duplicates": "Duplicates",
+  "Scan Center": "Scan Center",
+  "Follows your library folders while Frame is open and picks up new, moved and removed files. Titles you corrected stay as you set them.":
+    "Follows your library folders while Frame is open and picks up new, moved and removed files. Titles you corrected stay as you set them.",
+  "Title details for offline use": "Title details for offline use",
+  "Descriptions, cast and episode lists from TMDB, shown when you are offline. Your library and corrections are stored separately.":
+    "Descriptions, cast and episode lists from TMDB, shown when you are offline. Your library and corrections are stored separately.",
+  "{size} for {n} pages": "{size} for {n} pages",
+  "Letterboxd with Stremboxd": "Letterboxd with Stremboxd",
+  "Get your addon address": "Get your addon address",
+  "Stremboxd is a separate addon with its own website. Set up your lists there and copy the address it gives you. Frame never asks for your Letterboxd password.":
+    "Stremboxd is a separate addon with its own website. Set up your lists there and copy the address it gives you. Frame never asks for your Letterboxd password.",
+  "Open stremboxd.com": "Open stremboxd.com",
+  "Add it to Frame": "Add it to Frame",
+  "Open Addons and paste the address into the Install from URL box. It works like any other addon, and you can remove it there at any time.":
+    "Open Addons and paste the address into the Install from URL box. It works like any other addon, and you can remove it there at any time.",
+  "Open Addons": "Open Addons",
+  "Your saved Trakt, Simkl, MAL, and AniList logins.":
+    "Your saved Trakt, Simkl, MAL, and AniList logins.",
+  "Frame does not connect to Letterboxd. Add your lists yourself with the Stremboxd addon.":
+    "Frame does not connect to Letterboxd. Add your lists yourself with the Stremboxd addon.",
+  ".nfo files, otherwise TMDB": ".nfo files, otherwise TMDB",
+  "Last scanned {when}. Some places could not be read.":
+    "Last scanned {when}. Some places could not be read.",
 };
 
 export default uiFallback;

@@ -49,7 +49,6 @@ const downloads: Record<string, string> = {
   "Point Frame at a folder. We scan it for movies and shows, parse titles from filenames, and enrich them with TMDB so they look the same as everything else here. We just remember the path; nothing is copied or moved.":
     "Frameでフォルダーを指定してください。フォルダー内の映画や番組をスキャンし、ファイル名からタイトルを解析して、TMDBの情報を追加します。これにより、ほかの作品と同じように表示されます。記憶するのはパスだけで、ファイルのコピーや移動は行いません。",
   "No video files found in that folder.": "そのフォルダーに動画ファイルはありません。",
-  "Couldn't scan that folder.": "そのフォルダーをスキャンできませんでした。",
   "Couldn't open this file": "このファイルを開けませんでした",
   'This file is in OneDrive. If "Files On-Demand" is on, the file is a cloud placeholder until it\'s downloaded. Right-click it in Explorer and pick':
     "このファイルはOneDriveにあります。「ファイル オンデマンド」がオンの場合、ダウンロードされるまではクラウド上のプレースホルダーです。エクスプローラーで右クリックし、次を選択してください",

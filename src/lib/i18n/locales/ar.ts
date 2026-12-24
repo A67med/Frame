@@ -62,6 +62,7 @@ const ar: Record<string, string> = {
   ...mediaStart,
   ...spooktober,
   ...videoCast,
+  ...smartLibrary,
   ...coverage,
   ...settingsFill,
   ...profileFill,
@@ -709,3 +710,4 @@ const ar: Record<string, string> = {
 
 export default ar;
 import videoCast from "./ar/video-cast";
+import smartLibrary from "./ar/smart-library";

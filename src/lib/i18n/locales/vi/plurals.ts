@@ -67,8 +67,6 @@ const plurals: Record<string, string> = {
   "Searching {count} sources…#few": "Đang tìm trong {count} nguồn…",
   "Show {n} more addons#one": "Hiện thêm {n} tiện ích bổ sung",
   "Show {n} more addons#few": "Hiện thêm {n} tiện ích bổ sung",
-  "Show {n} more reviews#one": "Hiện thêm {n} bài đánh giá",
-  "Show {n} more reviews#few": "Hiện thêm {n} bài đánh giá",
   "Up {n} spots this week#one": "Tăng {n} bậc trong tuần này",
   "Up {n} spots this week#few": "Tăng {n} bậc trong tuần này",
   "View all {n} winners#one": "Xem tất cả {n} phim đoạt giải",

@@ -164,6 +164,7 @@ function parseStoredSettings(raw: string | null): Settings {
       scrapers?: unknown;
       scrapersAcknowledged?: boolean;
       _scrapersV2?: boolean;
+      letterboxd?: unknown;
       _animeRowsV1?: boolean;
       _tennisWtaV1?: boolean;
       _liquidGlassOptIn?: boolean;
@@ -291,6 +292,7 @@ function parseStoredSettings(raw: string | null): Settings {
     delete parsed.scrapers;
     delete parsed.scrapersAcknowledged;
     delete parsed._scrapersV2;
+    delete parsed.letterboxd;
     if (!parsed._liquidGlassOptIn) {
       parsed.liquidGlass = false;
       parsed.experimentalLiquidGlassEnabled = false;
@@ -427,10 +429,6 @@ function parseStoredSettings(raw: string | null): Settings {
       animeRows: {
         ...DEFAULT.animeRows,
         ...parsed.animeRows,
-      },
-      letterboxd: {
-        ...DEFAULT.letterboxd,
-        ...parsed.letterboxd,
       },
       preferredSubLangs: (parsed.preferredSubLangs ?? DEFAULT.preferredSubLangs).map(languageName),
       preferredAudioLangs: (parsed.preferredAudioLangs ?? DEFAULT.preferredAudioLangs).map(

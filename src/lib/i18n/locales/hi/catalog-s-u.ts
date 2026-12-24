@@ -706,7 +706,6 @@ const catalogSU: Record<string, string> = {
   "Show me more like this": "इस तरह का और कंटेंट दिखाएँ",
   "Show more": "और दिखाएँ",
   "Show more chapters": "और अध्याय दिखाएँ",
-  "Show my rating on movie posters": "फ़िल्म के पोस्टर पर मेरी रेटिंग दिखाएँ",
   "Show off your taste": "अपनी पसंद की झलक दिखाएँ",
   "Show off. [b]bold[/b], [color=gold]color[/color], [youtube]link[/youtube], [img]https://...[/img] and more.":
     "अपना हुनर दिखाएँ। [b]बोल्ड[/b], [color=gold]रंग[/color], [youtube]लिंक[/youtube], [img]https://...[/img] और भी बहुत कुछ।",
@@ -781,7 +780,6 @@ const catalogSU: Record<string, string> = {
   "Show your AniList profile picture as your Frame avatar.":
     "अपनी AniList प्रोफ़ाइल फ़ोटो को Frame अवतार के रूप में इस्तेमाल करें।",
   "Show your Frame profile picture on the community": "कम्युनिटी में अपना Frame प्रोफ़ाइल चित्र दिखाएँ",
-  "Show your Letterboxd card": "अपना Letterboxd कार्ड दिखाएँ",
   "Show your Simkl card": "अपना Simkl कार्ड दिखाएँ",
   "Show your favourite games, books and music on your profile":
     "अपनी प्रोफ़ाइल पर अपने पसंदीदा गेम, किताबें और संगीत दिखाएँ",
@@ -795,9 +793,6 @@ const catalogSU: Record<string, string> = {
   "Show {n} more addons": "{n} और ऐडऑन दिखाएँ",
   "Show {n} more addons#few": "{n} और ऐडऑन दिखाएँ#few",
   "Show {n} more addons#one": "{n} और ऐडऑन दिखाएँ#one",
-  "Show {n} more reviews": "{n} और समीक्षाएँ दिखाएँ",
-  "Show {n} more reviews#few": "{n} और समीक्षाएँ दिखाएँ#few",
-  "Show {n} more reviews#one": "{n} और समीक्षाएँ दिखाएँ#one",
   "Showcase": "शोकेस",
   "Showing all sources.": "सभी स्रोत दिखाए जा रहे हैं।",
   "Showing first {n1} of {n2} channels. Use search or a category to narrow down.":
@@ -836,8 +831,6 @@ const catalogSU: Record<string, string> = {
     "कार्ड पर एपिसोड का सारांश दिखाता है। इसे छिपाने के लिए बंद कर दें।",
   "Shows the stream list every time.": "हर बार स्ट्रीम सूची दिखाता है।",
   "Shows titles suitable up to age {age}.": "{age} वर्ष तक की उम्र के लिए उपयुक्त शीर्षक दिखाता है।",
-  "Shows your Letterboxd catalogs on the home page and a Letterboxd panel on film pages.":
-    "होम पेज पर आपके Letterboxd कैटलॉग और फ़िल्म पेजों पर Letterboxd पैनल दिखाता है।",
   "Showtime": "Showtime",
   "Shrink": "सिकोड़ें",
   "Shudder": "Shudder",
@@ -2288,7 +2281,6 @@ const catalogSU: Record<string, string> = {
   "Top 100 Writer": "शीर्ष 100 लेखक",
   "Top 100 Writers": "शीर्ष 100 लेखक",
   "Top 100 on AniList": "AniList पर शीर्ष 100",
-  "Top 250": "शीर्ष 250",
   "Top Action": "शीर्ष एक्शन",
   "Top Adventure": "शीर्ष एडवेंचर",
   "Top Airing on MAL": "MAL पर प्रसारित हो रहे शीर्ष एनीमे",
@@ -2541,7 +2533,6 @@ const catalogSU: Record<string, string> = {
   "Two pages": "दो पेज",
   "Two paths: Frame handles the deploy for you, or you do it yourself with wrangler.":
     "दो तरीके हैं: Frame आपके लिए डिप्लॉयमेंट संभाले, या आप wrangler से इसे ख़ुद करें।",
-  "Two-factor authentication code": "टू-फ़ैक्टर ऑथेंटिकेशन कोड",
   "Type": "प्रकार",
   "Type a key on this TV": "इस TV पर कोई कुंजी टाइप करें",
   "Type a name to find their photo.": "उनकी फ़ोटो खोजने के लिए नाम टाइप करें।",

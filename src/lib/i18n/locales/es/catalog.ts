@@ -1805,8 +1805,6 @@ const catalog: Record<string, string> = {
   "Short": "Corto",
   "Show {n} more addons#few": "Mostrar {n} complementos más",
   "Show {n} more addons#one": "Mostrar {n} complementos más",
-  "Show {n} more reviews#few": "Mostrar {n} reseñas más",
-  "Show {n} more reviews#one": "Mostrar {n} reseñas más",
   "Show {name}": "Mostrar {name}",
   "Show a lock control in the player that blocks mouse, keyboard, remote, and media-key input until you unlock it.":
     "Muestra un control de bloqueo en el reproductor que bloquea las entradas del mouse, teclado, control remoto y teclas multimedia hasta que lo desbloquees.",

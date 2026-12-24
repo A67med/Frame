@@ -149,14 +149,10 @@ const library: Record<string, string> = {
     "播放看过一部分的内容时，显示提示，让您选择从上次位置继续或从头开始。也适用于从 Stremio 或 Trakt 同步的项目。",
   "Please add your TMDB API key in the Library & Metadata settings to view this folder.":
     "请在“媒体库与元数据”设置中添加 TMDB API 密钥，以查看此文件夹。",
-  "Bring your Letterboxd watchlist, diary, liked films and lists into Frame via the Stremboxd bridge.":
-    "通过 Stremboxd 桥接服务，将你的 Letterboxd 想看清单、日记、喜欢的电影和列表导入 Frame。",
   "Public mode uses just your username: watchlist, liked films, popular and Top 250. No password needed.":
     "公开模式只需用户名，即可访问想看清单、喜欢的电影、热门电影和 Top 250，无需密码。",
   "Remove list": "移除列表",
-  "letterboxd.com/username/list/slug": "letterboxd.com/username/list/slug",
   "Watchlist": "想看清单",
-  "Could not resolve that Letterboxd list URL.": "无法解析该 Letterboxd 列表 URL。",
   "Saved frame": "保存的画面",
   "Auto-sync subtitles": "自动同步字幕",
   "Community sync": "社区同步",
@@ -271,7 +267,6 @@ const library: Record<string, string> = {
   "Delete this list?": "删除此列表？",
   'Add titles with the search above, or hit "Add to list" on any movie or show\'s page.':
     "使用上方的搜索添加片名，或在任意电影或剧集页面点击“添加到列表”。",
-  "Removed folder from your library": "已从媒体库中移除文件夹",
   "No titles found in this collection.": "此合集中未找到片名。",
   "Stremio didn't confirm the move. Your collection may be unchanged. Reload to see the current state.":
     "Stremio 未确认移动操作。你的收藏可能没有变化。请重新加载以查看当前状态。",
@@ -384,17 +379,12 @@ const library: Record<string, string> = {
   "Sign in to Stremio or connect Trakt to see what you've been watching here.":
     "登录 Stremio 或连接 Trakt，即可在此查看您的观看记录。",
   "to bring in your library.": "以导入您的媒体库。",
-  "Add a list": "添加列表",
   "Add list": "添加列表",
   "List URL or ID": "列表 URL 或 ID",
   "No lists saved yet.": "尚未保存列表。",
   'Remove list "{name}"?': "要移除列表“{name}”吗？",
   "{source} list detected": "检测到 {source} 列表",
   "Keep typing, or paste the full list URL.": "继续输入，或粘贴完整的列表 URL。",
-  "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
-    "粘贴 Trakt、MDBList、TMDB、Letterboxd、IMDb 或 MAL 列表 URL",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Frame pulls the titles in and keeps the artwork sharp.":
-    "粘贴来自 Trakt、MDBList、TMDB、Letterboxd、IMDb 或 MyAnimeList 的公开列表。Frame 会导入其中的作品，并保持海报清晰。",
   "Search every collection on TMDB...": "搜索 TMDB 上的所有系列合集…",
   "That's every collection TMDB knows about.": "以上是 TMDB 收录的全部系列合集。",
   "That's every {category} collection we could find.": "以上是我们能找到的全部{category}系列合集。",
@@ -476,7 +466,6 @@ const library: Record<string, string> = {
   "Stremio reports a different order than was saved.": "Stremio 报告的顺序与已保存的顺序不同。",
   "A safety copy of your addon order. One is saved automatically before Frame writes any change, and you can save one yourself any time. The five most recent are kept.":
     "插件顺序的安全副本。Frame 每次写入更改前都会自动保存一个，你也可以随时手动保存。系统会保留最近五个。",
-  "+ Watchlist": "+ 片单",
   "Add {n} titles from your Frame watchlist to Trakt? Trakt skips any it already has.":
     "要将 Frame 片单中的 {n} 部作品添加到 Trakt 吗？Trakt 会跳过已有的作品。",
   "Add {n} titles from your Trakt watchlist to Frame?":
@@ -546,8 +535,6 @@ const library: Record<string, string> = {
   "Plays + ratings sync from Frame to Trakt.tv.": "播放记录和评分会从 Frame 同步到 Trakt.tv。",
   "Queue": "播放队列",
   "Rate on SIMKL": "在 SIMKL 上评分",
-  "Read titles, ids, and any poster/logo/backdrop already saved next to your files. Missing images are filled from TMDB.":
-    "读取标题、ID，以及已保存在文件旁的海报、Logo 和背景图。缺失的图片将从 TMDB 补充。",
   "Refresh list": "刷新列表",
   "Remove {n} items from your library? Files on your disk are not deleted.":
     "要从媒体库中移除 {n} 个项目吗？磁盘上的文件不会被删除。",
@@ -646,8 +633,6 @@ const library: Record<string, string> = {
     "你在下方所做的更改会保存在这台电脑上，但不会同步到电视。这是 Frame 的故障，并非你的操作有误。",
   "Clears the saved URL so you can point Frame at another relay.":
     "清除已保存的 URL，以便将 Frame 指向其他中继。",
-  "Comments and reviews on detail pages stay blurred until you reveal them, even when they are not tagged as spoilers. This one switch covers Trakt and Letterboxd.":
-    "详情页上的评论和影评会保持模糊，直到你主动显示，即使它们未标记为剧透。此开关同时适用于 Trakt 和 Letterboxd。",
   "Could not reach the extension list. Check your server connection and try again.":
     "无法获取扩展列表。请检查服务器连接后重试。",
   "Couldn't load your library. Try refreshing.": "无法加载你的媒体库。请尝试刷新。",
@@ -686,8 +671,6 @@ const library: Record<string, string> = {
   "Publish a theme, share a list, keep both when you reinstall.":
     "发布主题、分享片单，并在重新安装后保留两者。",
   "Re-download": "重新下载",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "电视端的 Rotten Tomatoes、Metacritic、Letterboxd、Trakt 和 Simkl 评分需要在电视上输入 MDBList 密钥。",
   "Saved on this device": "已保存在此设备上",
   "Saved on this device. Another Frame install starts fresh.":
     "已保存在此设备上。其他 Frame 实例将从全新状态开始。",
@@ -772,7 +755,6 @@ const library: Record<string, string> = {
   "View collection page": "查看合集页面",
   "When people share a collection it shows up here. Build one you love and share it, that is how it starts.":
     "当有人分享合集时，它就会显示在这里。创建一个你喜欢的合集并分享出去，一切就从这里开始。",
-  "Your Letterboxd watchlist is empty.": "你的 Letterboxd 想看列表为空。",
   "Loading your library...": "正在加载你的媒体库…",
   "Nothing saved yet. Add a title from any details page.":
     "尚未保存任何内容。可从任意详情页添加作品。",
@@ -866,15 +848,6 @@ const library: Record<string, string> = {
   "Open the library, hit Share a theme, and your first publication shows up here with its review status, downloads, and version history.":
     "打开媒体库，点击“分享主题”。首次发布后，这里将显示审核状态、下载量和版本历史。",
   "Paused on Trakt": "已在 Trakt 上暂停观看",
-  "On Letterboxd": "在 Letterboxd 上查看",
-  "Open Letterboxd profile": "打开 Letterboxd 个人资料",
-  "Connect Letterboxd": "连接 Letterboxd",
-  "No Letterboxd lists shared yet": "尚未分享任何 Letterboxd 列表",
-  "Link Letterboxd and the films and lists you keep there show up right here.":
-    "关联 Letterboxd，你在那里收藏的电影和列表就会显示在这里。",
-  "Show your Letterboxd card": "显示你的 Letterboxd 卡片",
-  "Off by default. Shows your Letterboxd name, lists and film counts on your profile for anyone who visits. Manage the connection itself in Settings, Letterboxd.":
-    "默认关闭。启用后，任何访问者都能在你的个人资料中看到 Letterboxd 名称、列表和电影数量。连接本身可在“设置”的“Letterboxd”中管理。",
 };
 
 export default library;

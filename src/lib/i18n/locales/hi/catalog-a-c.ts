@@ -180,7 +180,6 @@ const catalogAC: Record<string, string> = {
   "About AniList": "AniList के बारे में",
   "About MyAnimeList": "MyAnimeList के बारे में",
   "About Simkl": "Simkl के बारे में",
-  "About Stremboxd": "Stremboxd के बारे में",
   "About Trakt": "Trakt के बारे में",
   "About a minute. Free for personal use.": "लगभग एक मिनट. निजी उपयोग के लिए मुफ़्त.",
   "About avatar packs": "अवतार पैक के बारे में",
@@ -289,7 +288,6 @@ const catalogAC: Record<string, string> = {
     "पहले डिस्प्ले नाम जोड़ें. यही नाम आपकी प्रोफ़ाइल पर दिखाया जाता है.",
   "Add a few friends and their watching, ratings, and favorites land here.":
     "कुछ दोस्त जोड़ें और वे क्या देख रहे हैं, उनकी रेटिंग और पसंदीदा शीर्षक यहाँ दिखाई देंगे।",
-  "Add a list": "एक सूची जोड़ें",
   "Add a local folder": "एक लोकल फ़ोल्डर जोड़ें",
   "Add a movie or show to this list...": "इस सूची में कोई फ़िल्म या शो जोड़ें...",
   "Add a playlist": "प्लेलिस्ट जोड़ें",
@@ -534,7 +532,6 @@ const catalogAC: Record<string, string> = {
   "All packs": "सभी पैक",
   "All playlists": "सभी प्लेलिस्ट",
   "All releases on GitHub": "GitHub पर सभी रिलीज़",
-  "All reviews": "सभी समीक्षाएँ",
   "All selected": "सभी चुने गए",
   "All set. Everything below came over from your phone.":
     "सब तैयार है। नीचे दी गई हर चीज़ आपके फ़ोन से आ गई है।",
@@ -864,9 +861,7 @@ const catalogAC: Record<string, string> = {
     "अवतार चौकोर दिखते हैं, इसलिए चौकोर चित्र टाइल में साफ़-साफ़ भर जाते हैं। दूसरे चित्र बीच से क्रॉप किए जाते हैं।",
   "Average /10": "औसत /10",
   "Average /5": "औसत /5",
-  "Average Letterboxd rating out of 5.": "5 में से औसत Letterboxd रेटिंग।",
   "Average time": "औसत समय",
-  "Avg ★ {rating}": "औसत ★ {rating}",
   "Award": "पुरस्कार",
   "Award Icons": "पुरस्कार आइकन",
   "Award Nominee": "पुरस्कार के लिए नामांकित",
@@ -1064,13 +1059,11 @@ const catalogAC: Record<string, string> = {
   "Blur AniList comments by default": "AniList की टिप्पणियाँ डिफ़ॉल्ट रूप से ब्लर करें",
   "Blur Trakt comments by default": "Trakt की टिप्पणियाँ डिफ़ॉल्ट रूप से ब्लर करें",
   "Blur and actions": "ब्लर और कार्रवाइयाँ",
-  "Blur comments and reviews by default": "टिप्पणियाँ और समीक्षाएँ डिफ़ॉल्ट रूप से ब्लर करें",
   "Blur comments by default": "टिप्पणियाँ डिफ़ॉल्ट रूप से ब्लर करें",
   "Blur descriptions": "विवरण ब्लर करें",
   "Blur episode artwork, titles, and descriptions for episodes you have not watched yet, on both shows and anime. Hover an episode to peek.":
     "शो और एनीमे दोनों में, उन एपिसोड का आर्टवर्क, शीर्षक और विवरण ब्लर करें जिन्हें आपने अभी तक नहीं देखा है। झलक देखने के लिए किसी एपिसोड पर होवर करें।",
   "Blur episode images on detail page": "विवरण पेज पर एपिसोड की इमेज ब्लर करें",
-  "Blur reviews by default": "समीक्षाएँ डिफ़ॉल्ट रूप से ब्लर करें",
   "Blur spoilers": "स्पॉइलर ब्लर करें",
   "Blur stream backdrop": "स्ट्रीम का बैकड्रॉप ब्लर करें",
   "Blur thumbnails": "थंबनेल ब्लर करें",
@@ -1154,8 +1147,6 @@ const catalogAC: Record<string, string> = {
   "Bring the Tissues": "रूमाल साथ रखें",
   "Bring trusted source packages aboard through Frame’s isolated extension worker.":
     "Frame के आइसोलेटेड एक्सटेंशन वर्कर के ज़रिए भरोसेमंद स्रोत पैकेज जोड़ें.",
-  "Bring your Letterboxd watchlist, diary, liked films and lists into Frame via the Stremboxd bridge.":
-    "Stremboxd ब्रिज के ज़रिए अपनी Letterboxd वॉचलिस्ट, डायरी, पसंद की गई फ़िल्में और सूचियाँ Frame में लाएँ।",
   "Bring your lists with you": "अपनी सूचियाँ साथ लाएँ",
   "Bring your own": "अपना खुद का लाएँ",
   "Bring your own avatars into the library.": "अपने अवतारों को लाइब्रेरी में लाएँ।",
@@ -1341,7 +1332,6 @@ const catalogAC: Record<string, string> = {
   "Catalog": "कैटलॉग",
   "Catalogs": "कैटलॉग",
   "Catalogs & metadata": "कैटलॉग और मेटाडेटा",
-  "Catalogs to show": "दिखाए जाने वाले कैटलॉग",
   "Catch stremio:// install links inside Frame": "Frame में stremio:// इंस्टॉल लिंक हैंडल करें",
   "Categories": "श्रेणियाँ",
   "Cause": "कारण",
@@ -1671,8 +1661,6 @@ const catalogAC: Record<string, string> = {
     "कॉमा से अलग किए गए शब्द। जिन ऑडियो या सबटाइटल ट्रैक के नाम इनमें से किसी से मेल खाते हैं, वे अपने-आप चयन के दौरान छोड़ दिए जाते हैं। आप फिर भी उन्हें प्लेयर में मैन्युअल रूप से चुन सकते हैं।",
   "Commanding Range": "दमदार दायरा",
   "Comments": "टिप्पणियाँ",
-  "Comments and reviews on detail pages stay blurred until you reveal them, even when they are not tagged as spoilers. This one switch covers Trakt and Letterboxd.":
-    "विवरण पेजों पर टिप्पणियाँ और समीक्षाएँ तब तक धुंधली रहेंगी, जब तक आप उन्हें नहीं दिखाते, भले ही उन पर स्पॉइलर का टैग न हो। यह एक सेटिंग Trakt और Letterboxd दोनों पर लागू होती है।",
   "Comments are blurred until you reveal them, even if they are not tagged as spoilers.":
     "टिप्पणियाँ तब तक धुंधली रहती हैं, जब तक आप उन्हें नहीं दिखाते, भले ही उन पर स्पॉइलर का टैग न हो।",
   "Comments are hidden": "टिप्पणियाँ छिपी हुई हैं",
@@ -1739,13 +1727,11 @@ const catalogAC: Record<string, string> = {
   "Conflict": "टकराव",
   "Congrats! Tap to view your badges.": "बधाई! अपने बैज देखने के लिए टैप करें।",
   "Connect": "कनेक्ट करें",
-  "Connect / Verify": "कनेक्ट करें / सत्यापित करें",
   "Connect AniList": "AniList कनेक्ट करें",
   "Connect AniList in Frame on your computer to see your lists here.":
     "अपनी सूचियाँ यहाँ देखने के लिए अपने कंप्यूटर पर Frame में AniList कनेक्ट करें।",
   "Connect Discord or Telegram and Frame posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
     "Discord या Telegram कनेक्ट करें और जब आपकी फ़ॉलो की हुई कोई चीज़ रिलीज़ होने वाली हो, तो Frame एक संदेश पोस्ट करेगा। पहले खुद को एक टेस्ट मैसेज भेजने के लिए टेस्ट दबाएँ।",
-  "Connect Letterboxd": "Letterboxd कनेक्ट करें",
   "Connect MyAnimeList": "MyAnimeList कनेक्ट करें",
   "Connect MyAnimeList in Frame on your computer to see your lists here.":
     "अपनी सूचियाँ यहाँ देखने के लिए अपने कंप्यूटर पर Frame में MyAnimeList कनेक्ट करें।",
@@ -1975,7 +1961,6 @@ const catalogAC: Record<string, string> = {
   "Could not remove photo.": "फ़ोटो हटाई नहीं जा सकी।",
   "Could not remove your rating": "आपकी रेटिंग हटाई नहीं जा सकी",
   "Could not resolve hostname": "होस्टनेम रिज़ॉल्व नहीं हो सका",
-  "Could not resolve that Letterboxd list URL.": "उस Letterboxd लिस्ट के URL को पहचाना नहीं जा सका।",
   "Could not respond to that invite.": "उस आमंत्रण का जवाब नहीं दिया जा सका।",
   "Could not save changes.": "बदलाव सेव नहीं किए जा सके।",
   "Could not save that edit.": "वह संपादन सेव नहीं किया जा सका।",
@@ -2059,7 +2044,6 @@ const catalogAC: Record<string, string> = {
   "Couldn't reach Frame, check your connection": "Frame से संपर्क नहीं हो सका, अपना कनेक्शन जाँचें",
   "Couldn't reach Frame. Showing this device only.":
     "Frame से संपर्क नहीं हो सका। केवल यह डिवाइस दिखाई जा रहा है।",
-  "Couldn't reach Letterboxd. Try refreshing.": "Letterboxd से संपर्क नहीं हो सका। रीफ़्रेश करके देखें।",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
     "MyAnimeList से संपर्क नहीं हो सका। कनेक्शन जाँचें और Big Picture फिर से खोलें।",
   "Couldn't reach MyAnimeList. Try refreshing.": "MyAnimeList से संपर्क नहीं हो सका। रीफ़्रेश करके देखें।",
@@ -2107,7 +2091,6 @@ const catalogAC: Record<string, string> = {
   "Couldn't save your layout. {error}": "आपका लेआउट सेव नहीं किया जा सका। {error}",
   "Couldn't save: the reordered list failed safety validation. Nothing was written.":
     "सेव नहीं किया जा सका: सूची का बदला हुआ क्रम सुरक्षा जाँच में विफल रहा। कोई बदलाव सेव नहीं किया गया।",
-  "Couldn't scan that folder.": "वह फ़ोल्डर स्कैन नहीं किया जा सका।",
   "Couldn't set up SVP: {err}": "SVP सेट अप नहीं किया जा सका: {err}",
   "Couldn't start SVP Manager: {err}": "SVP Manager शुरू नहीं किया जा सका: {err}",
   "Couldn't start on port {WEB_PORT}. Another app may be using it; toggle off and on to retry.":
@@ -2221,7 +2204,6 @@ const catalogAC: Record<string, string> = {
   "Custom image": "कस्टम इमेज",
   "Custom image loaded": "कस्टम इमेज लोड हो गई",
   "Custom length": "कस्टम अवधि",
-  "Custom lists": "कस्टम सूचियाँ",
   "Custom location": "कस्टम स्थान",
   "Custom model id": "कस्टम मॉडल id",
   "Custom model id (optional)": "कस्टम मॉडल id (वैकल्पिक)",

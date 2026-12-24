@@ -242,7 +242,6 @@ const catalog10: Record<string, string> = {
   "Rate on stremio-addons.net": "Oceń na stremio-addons.net",
   "Rate this": "Oceń",
   "Rate this build": "Oceń tę kompilację",
-  "Rate this film": "Oceń ten film",
   "Rate this pack": "Oceń ten pakiet",
   "Rate this theme": "Oceń ten motyw",
   "Rate {count} stars": "Oceń na {count} gwiazdek",
@@ -288,8 +287,6 @@ const catalog10: Record<string, string> = {
   "Read on this device": "Czytaj na tym urządzeniu",
   "Read the complete chapter with Edge TTS": "Przeczytaj cały rozdział za pomocą Edge TTS",
   "Read the rest": "Czytaj dalej",
-  "Read titles, ids, and any poster/logo/backdrop already saved next to your files. Missing images are filled from TMDB.":
-    "Odczytaj tytuły, identyfikatory oraz plakaty, logo i tła zapisane obok plików. Brakujące obrazy zostaną pobrane z TMDB.",
   "Read {label}": "Przeczytaj {label}",
   "Reader closed on your computer": "Czytnik został zamknięty na komputerze",
   "Reader review": "Recenzja czytelnika",
@@ -344,7 +341,6 @@ const catalog10: Record<string, string> = {
     "Zmień kolory wszystkiego, czcionki i rozmiar plakatów oraz ustaw tapetę.",
   "Recommendations are temporarily unavailable.": "Rekomendacje są tymczasowo niedostępne.",
   "Recommended": "Polecane",
-  "Recommended for You": "Polecane dla Ciebie",
   "Recommended for you": "Polecane dla Ciebie",
   "Reconfigure": "Skonfiguruj ponownie",
   "Reconnecting": "Ponowne łączenie",
@@ -499,7 +495,6 @@ const catalog10: Record<string, string> = {
   "Remove {query}": "Usuń {query}",
   "Remove?": "Usunąć?",
   "Removed": "Usunięto",
-  "Removed folder from your library": "Usunięto folder z biblioteki",
   'Removed from "{name}"': "Usunięto z „{name}”",
   "Removed from My List": "Usunięto z Mojej listy",
   "Removed from Shelf": "Usunięto z półki",
@@ -678,7 +673,6 @@ const catalog10: Record<string, string> = {
   "Return to full window": "Przywróć pełne okno",
   "Reveal": "Pokaż",
   "Reveal engine folder": "Pokaż folder silnika",
-  "Reveal reviews": "Pokaż recenzje",
   "Reveal the show or movie artwork.": "Pokaż grafikę serialu lub filmu.",
 };
 

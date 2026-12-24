@@ -79,8 +79,6 @@ const coverage: Record<string, string> = {
   "Control who can see your friends, activity, and stats.":
     "友達、アクティビティ、統計の公開範囲を管理します。",
   "Could not upload image.": "画像をアップロードできませんでした。",
-  "Couldn't reach Letterboxd. Try refreshing.":
-    "Letterboxdに接続できませんでした。再読み込みしてください。",
   "Country": "国",
   "Cover image": "カバー画像",
   "Created": "作成日",
@@ -405,7 +403,6 @@ const coverage: Record<string, string> = {
   "You can change your handle": "ハンドルネームは変更できます",
   "You will not be able to change it again for 14 days, and your old handle may be taken by someone else.":
     "今後14日間は再変更できず、以前のハンドルネームをほかの人に取得される可能性があります。",
-  "Your Letterboxd watchlist is empty.": "Letterboxdのウォッチリストは空です。",
   "Your avatar, banner, and how the whole profile is styled.":
     "アバター、バナー、プロフィール全体のスタイル。",
   "Your name and the details shown at the top of your profile.":
@@ -834,7 +831,6 @@ const coverage: Record<string, string> = {
   "Preparing narration audio": "朗読音声を準備中",
   "Refresh interval in days": "更新間隔（日数）",
   "Refresh policy": "更新ポリシー",
-  "Remove folder?": "フォルダーを削除しますか？",
   "Remove server": "サーバーを削除",
   "Remove {name}?": "{name}を削除しますか？",
   "Save and sync": "保存して同期",

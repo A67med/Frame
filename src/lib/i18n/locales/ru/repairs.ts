@@ -13,7 +13,6 @@ const repairs: Record<string, string> = {
     "{n} названия требуют проверки – помогите их определить.",
   "{n} titles need review — help us identify them.#one":
     "{n} название требует проверки – помогите его определить.",
-  "★ {rating} — Change": "★ {rating} – изменить",
   "1 title needs review — help us identify it.":
     "1 название требует проверки – помогите его определить.",
   "10s": "10 с",
@@ -99,8 +98,6 @@ const repairs: Record<string, string> = {
   "From your addons": "Из ваших дополнений",
   "Full mode — diary, friends & ratings enabled":
     "Полный режим – дневник, друзья и оценки включены",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Frame never stores it.":
-    "Полный режим выполняет вход с паролем Letterboxd и дополнительно открывает дневник, активность друзей и ваши оценки. Пароль отправляется только в Stremboxd для получения токена – Frame его не хранит.",
   "Genres are only recorded for files scanned after this feature was added — re-add a folder to pick them up.":
     "Жанры записываются только для файлов, просканированных после появления этой функции – добавьте папку заново, чтобы их подтянуть.",
   "Get your free TMDB key": "Получите бесплатный ключ TMDB",

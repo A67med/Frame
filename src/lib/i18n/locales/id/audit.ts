@@ -137,7 +137,6 @@ const audit: Record<string, string> = {
   "Automatically jump past recap segments.": "Lewati segmen rekap secara otomatis.",
   "Autoplay profile songs": "Putar lagu profil secara otomatis",
   "Autoplay trailer on detail pages": "Putar trailer secara otomatis di halaman detail",
-  "Average Letterboxd rating out of 5.": "Nilai rata-rata Letterboxd dari 5.",
   "Award Nominee": "Nomine Penghargaan",
   "Awards Contenders": "Kandidat Peraih Penghargaan",
   "Awards are not a fixed list. Add a custom award type, name it anything, and give it its own art. It shows up alongside the built-in trophies.":
@@ -1003,8 +1002,6 @@ const audit: Record<string, string> = {
   "Rotten Tomatoes Popcornmeter, the audience score (%).":
     "Rotten Tomatoes Popcornmeter, skor penonton (%).",
   "Rotten Tomatoes audience score": "Skor penonton Rotten Tomatoes",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "Skor Rotten Tomatoes, Metacritic, Letterboxd, Trakt, dan Simkl di TV memerlukan kunci MDBList yang dimasukkan di TV.",
   "Round": "Bulat",
   "Rounded": "Bersudut membulat",
   "Rounded background panel behind the text. Most readable.":

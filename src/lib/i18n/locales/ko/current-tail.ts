@@ -345,7 +345,6 @@ const currentTail: Record<string, string> = {
   "Preparing narration audio": "낭독 오디오 준비 중",
   "Refresh interval in days": "새로고침 간격(일)",
   "Refresh policy": "새로고침 정책",
-  "Remove folder?": "폴더를 삭제할까요?",
   "Remove server": "서버 삭제",
   "Remove {name}?": "{name}을(를) 삭제할까요?",
   "Save and sync": "저장 및 동기화",

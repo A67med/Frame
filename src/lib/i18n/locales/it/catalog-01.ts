@@ -24,7 +24,6 @@ const catalog01: Record<string, string> = {
     "nella pagina di configurazione nel browser integrato di Frame. Scegli le opzioni. Quando fai clic su Installa nella pagina, Frame rileva automaticamente il link e aggiorna l'Add-on.",
   "'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "nella pagina di configurazione. Scegli le opzioni, poi copia il link di installazione fornito e incollalo qui sotto per aggiornare l'Add-on.",
-  "+ Watchlist": "+ Lista",
   "+{count} more": "+{count} altri",
   "+{n} ep": "+{n} ep",
   "+{n} more": "+ altri {n}",
@@ -319,7 +318,6 @@ const catalog01: Record<string, string> = {
   "About AniList": "Informazioni su AniList",
   "About MyAnimeList": "Informazioni su MyAnimeList",
   "About Simkl": "Informazioni su Simkl",
-  "About Stremboxd": "Informazioni su Stremboxd",
   "About Trakt": "Informazioni su Trakt",
   "About a minute. Free for personal use.": "Circa un minuto. Gratis per uso personale.",
   "About avatar packs": "Informazioni sui pacchetti avatar",
@@ -427,7 +425,6 @@ const catalog01: Record<string, string> = {
     "Prima aggiungi un nome visualizzato. È il nome mostrato sul tuo profilo.",
   "Add a few friends and their watching, ratings, and favorites land here.":
     "Aggiungi qualche amico e qui vedrai cosa guarda, le sue valutazioni e i suoi preferiti.",
-  "Add a list": "Aggiungi una lista",
   "Add a local folder": "Aggiungi una cartella locale",
   "Add a movie or show to this list...": "Aggiungi un film o una serie a questa lista...",
   "Add a playlist": "Aggiungi una playlist",
@@ -666,7 +663,6 @@ const catalog01: Record<string, string> = {
     "All'inizio sono tutti attivi. Disattiva quelli per cui non hai un abbonamento.",
   "All packs": "Tutti i pacchetti",
   "All releases on GitHub": "Tutte le versioni su GitHub",
-  "All reviews": "Tutte le recensioni",
   "All selected": "Tutto selezionato",
   "All set. Everything below came over from your phone.":
     "Fatto. Tutto ciò che vedi qui sotto è stato importato dal telefono.",
@@ -986,9 +982,7 @@ const catalog01: Record<string, string> = {
     "Gli avatar sono visualizzati come quadrati, quindi le immagini quadrate riempiono perfettamente il riquadro. Le altre vengono ritagliate al centro.",
   "Average /10": "Media /10",
   "Average /5": "Media /5",
-  "Average Letterboxd rating out of 5.": "Valutazione media di Letterboxd su 5.",
   "Average time": "Tempo medio",
-  "Avg ★ {rating}": "Media ★ {rating}",
   "Award": "Premio",
   "Award Icons": "Icone dei premi",
   "Award Nominee": "Candidato a un premio",

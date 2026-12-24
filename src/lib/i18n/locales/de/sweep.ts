@@ -236,7 +236,6 @@ const sweep: Record<string, string> = {
   "Blur AniList comments by default": "AniList-Kommentare standardmäßig weichzeichnen",
   "Blur Trakt comments by default": "Trakt-Kommentare standardmäßig weichzeichnen",
   "Blur and actions": "Unschärfe und Aktionen",
-  "Blur comments and reviews by default": "Kommentare und Rezensionen standardmäßig weichzeichnen",
   "Bookmark corner": "Lesezeichenecke",
   "Border": "Rahmen",
   "Both devices need to be on the same Wi-Fi network, and some guest networks block devices from seeing each other.":
@@ -313,8 +312,6 @@ const sweep: Record<string, string> = {
   "Color & HDR tone-mapping": "Farb- und HDR-Tonemapping",
   "Colors, posters, fonts and wallpaper.": "Farben, Poster, Schriftarten und Hintergrundbild.",
   "Combo": "Kombination",
-  "Comments and reviews on detail pages stay blurred until you reveal them, even when they are not tagged as spoilers. This one switch covers Trakt and Letterboxd.":
-    "Kommentare und Rezensionen auf Detailseiten bleiben verschwommen, bis du sie einblendest, selbst wenn sie nicht als Spoiler markiert sind. Dieser eine Schalter gilt für Trakt und Letterboxd.",
   "Community collections are unavailable right now.":
     "Community-Sammlungen sind derzeit nicht verfügbar.",
   "Compare before and after": "Vorher und nachher vergleichen",
@@ -803,7 +800,6 @@ const sweep: Record<string, string> = {
   "Leave this blank to use Frame's own community server, or enter the address of a server you run yourself.":
     "Lass dieses Feld leer, um Frames eigenen Community-Server zu verwenden, oder gib die Adresse eines selbst betriebenen Servers ein.",
   "Let the TV keep its own theme": "Eigenes Design des Fernsehers beibehalten",
-  "Letterboxd connection": "Letterboxd-Verbindung",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
     "Letterboxd-, Trakt- und Metacritic-Bewertungen sowie Publikumswertungen.",
   "Library, watch progress, and addons are syncing.":
@@ -1209,8 +1205,6 @@ const sweep: Record<string, string> = {
   "Roles": "Rollen",
   "Rooms are created on demand and disappear when the last person leaves.":
     "Räume werden bei Bedarf erstellt und verschwinden, wenn die letzte Person sie verlässt.",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "Für Rotten Tomatoes-, Metacritic-, Letterboxd-, Trakt- und Simkl-Bewertungen auf dem Fernseher muss dort ein MDBList-Schlüssel eingegeben werden.",
   "Row & player title size": "Titelgröße in Reihen und im Player",
   "Rows": "Reihen",
   "Rows on Home": "Reihen auf der Startseite",

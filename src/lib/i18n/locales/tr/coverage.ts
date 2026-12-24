@@ -93,7 +93,6 @@ const coverage: Record<string, string> = {
   "Could not upload image.": "Görsel yüklenemedi.",
   "Couldn't load this title.": "Bu içerik yüklenemedi.",
   "Couldn't load your catalogs": "Kataloglarınız yüklenemedi",
-  "Couldn't reach Letterboxd. Try refreshing.": "Letterboxd'a ulaşılamadı. Yenilemeyi deneyin.",
   "Country": "Ülke",
   "Cover image": "Kapak görseli",
   "Created": "Oluşturulma tarihi",
@@ -569,7 +568,6 @@ const coverage: Record<string, string> = {
   "You can change your handle": "Kullanıcı adınızı değiştirebilirsiniz",
   "You will not be able to change it again for 14 days, and your old handle may be taken by someone else.":
     "14 gün boyunca tekrar değiştiremezsiniz ve eski kullanıcı adınızı başka biri alabilir.",
-  "Your Letterboxd watchlist is empty.": "Letterboxd izleme listeniz boş.",
   'Your addons answered for "{q}", but nothing in the results opens here.':
     'Eklentileriniz "{q}" için yanıt verdi ancak sonuçlardaki hiçbir şey burada açılamıyor.',
   "Your avatar, banner, and how the whole profile is styled.":
@@ -836,7 +834,6 @@ const coverage: Record<string, string> = {
   "Preparing narration audio": "Sesli okuma hazırlanıyor",
   "Refresh interval in days": "Gün cinsinden yenileme aralığı",
   "Refresh policy": "Yenileme ilkesi",
-  "Remove folder?": "Klasör kaldırılsın mı?",
   "Remove server": "Sunucuyu kaldır",
   "Remove {name}?": "{name} kaldırılsın mı?",
   "Save and sync": "Kaydet ve eşitle",
