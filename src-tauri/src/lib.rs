@@ -208,6 +208,7 @@ pub fn run() {
         .manage(multiview_state)
         .manage(modal_overlay_state)
         .manage(discord_rp::DiscordState::new())
+        .manage(features::library::commands::LibraryState::default())
         .manage(download::DownloadState::new());
 
     app_builder
@@ -580,7 +581,11 @@ pub fn run() {
             streams::streams_run_pipeline,
             streams::streams_parse,
             streams::streams_core_version,
-            features::library::scan::harbor_scan_folder,
+            features::library::commands::library_scan_folder,
+            features::library::commands::library_cancel_scan,
+            features::library::commands::library_probe_paths,
+            features::library::commands::library_describe_file,
+            features::library::commands::library_watch_folders,
             tray::tray_set_prefs,
             tray::tray_set_custom_themes,
             stremio_auth::stremio_auth_start,

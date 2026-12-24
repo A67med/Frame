@@ -365,8 +365,6 @@ const catalog05: Record<string, string> = {
   "Folder": "Folder",
   "Folder selection is available in the Frame app": "Wybór folderu jest dostępny w aplikacji Frame",
   "Folders": "Foldery",
-  "Folders Frame imported your movies and shows from. Rescan to pick up new files.":
-    "Foldery, z których Frame zaimportował filmy i seriale. Skanuj ponownie, aby wykryć nowe pliki.",
   "Follow them out?": "Wyjść razem z tą osobą?",
   "Following addon order": "Zgodnie z kolejnością dodatków",
   "Font": "Czcionka",
@@ -434,7 +432,6 @@ const catalog05: Record<string, string> = {
   "Found peers but no data yet. The torrent may be slow.":
     "Znaleziono peerów, ale nie ma jeszcze danych. Torrent może działać wolno.",
   "Found peers, no data yet": "Znaleziono peery, brak danych",
-  "Found {n} .nfo file in this folder.": "Znaleziono {n} plik .nfo w tym folderze.",
   "Found {n}: {names}. Saved under the wrong id by the 0.9.65 bug, which breaks Continue Watching and Trakt marking.":
     "Znaleziono {n}: {names}. Pozycje zapisano pod nieprawidłowym identyfikatorem z powodu błędu w wersji 0.9.65, co psuje Oglądaj dalej i oznaczanie w Trakt.",
   "Found {n}: {names}. These are saved under the wrong id, which breaks Continue Watching and Trakt marking.":
@@ -519,8 +516,6 @@ const catalog05: Record<string, string> = {
   "Full details": "Pełne informacje",
   "Full hero banner": "Pełnowymiarowy baner główny",
   "Full list": "Pełna lista",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Frame never stores it.":
-    "Tryb pełny loguje się przy użyciu hasła Letterboxd, zapewniając również dostęp do dziennika, aktywności znajomych i osobistych ocen. Hasło jest wysyłane wyłącznie do Stremboxd w celu uzyskania tokena. Frame nigdy go nie przechowuje.",
   "Full mode — diary, friends & ratings enabled": "Tryb pełny: dziennik, znajomi i oceny włączone",
   "Full quality frames": "Klatki w pełnej jakości",
   "Full quality hero image": "Obraz banera głównego w pełnej jakości",

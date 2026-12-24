@@ -142,7 +142,6 @@ const catalog: Record<string, string> = {
   "Remove {query}": "Hapus {query}",
   "Remove?": "Hapus?",
   "Removed": "Dihapus",
-  "Removed folder from your library": "Folder dihapus dari perpustakaan Anda",
   'Removed from "{name}"': 'Dihapus dari "{name}"',
   "Removed from My List": "Dihapus dari Daftar Saya",
   "Removed from Shelf": "Dihapus dari Rak",
@@ -327,7 +326,6 @@ const catalog: Record<string, string> = {
   "Reveal comments": "Tampilkan komentar",
   "Reveal engine folder": "Tampilkan folder mesin",
   "Reveal image": "Tampilkan gambar",
-  "Reveal reviews": "Tampilkan ulasan",
   "Reveal the show or movie artwork.": "Tampilkan gambar acara atau film.",
   "Reveal the show or movie artwork. Off keeps the title but hides the poster.":
     "Tampilkan gambar acara atau film. Jika nonaktif, judul tetap ditampilkan tetapi poster disembunyikan.",
@@ -338,8 +336,6 @@ const catalog: Record<string, string> = {
   "Review": "Ulasan",
   "Review request": "Permintaan ulasan",
   "Review saved": "Ulasan disimpan",
-  "Reviews are hidden": "Ulasan disembunyikan",
-  "Reviews couldn't be loaded right now.": "Ulasan tidak dapat dimuat saat ini.",
   "Reviews on film pages are blurred until you reveal them.":
     "Ulasan di halaman film diburamkan sampai Anda membukanya.",
   "Revisionist Westerns": "Western Revisionis",
@@ -388,8 +384,6 @@ const catalog: Record<string, string> = {
   "Rotten Tomatoes Popcornmeter, the audience score (%).": "Skor penonton Rotten Tomatoes",
   "Rotten Tomatoes audience score":
     "Skor Rotten Tomatoes, Metacritic, Letterboxd, Trakt, dan Simkl di TV memerlukan kunci MDBList yang dimasukkan di TV.",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "Bulat",
   "Round": "Membulat",
   "Rounded": "Panel latar bersudut membulat di belakang teks. Paling mudah dibaca.",
   "Rounded background panel behind the text. Most readable.":

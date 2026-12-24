@@ -6,8 +6,6 @@ const catalog11: Record<string, string> = {
   "Review": "Sprawdź",
   "Review request": "Prośba o recenzję",
   "Review saved": "Recenzja została zapisana",
-  "Reviews are hidden": "Recenzje są ukryte",
-  "Reviews couldn't be loaded right now.": "Nie udało się teraz wczytać recenzji.",
   "Reviews on film pages are blurred until you reveal them.":
     "Recenzje na stronach filmów są rozmyte, dopóki ich nie odsłonisz.",
   "Revisionist Westerns": "Westerny rewizjonistyczne",
@@ -49,8 +47,6 @@ const catalog11: Record<string, string> = {
   "Rotten Tomatoes Popcornmeter, the audience score (%).":
     "Rotten Tomatoes Popcornmeter, ocena widzów (%).",
   "Rotten Tomatoes audience score": "Ocena widzów w Rotten Tomatoes",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "Oceny Rotten Tomatoes, Metacritic, Letterboxd, Trakt i Simkl na telewizorze wymagają klucza MDBList wprowadzonego na telewizorze.",
   "Round": "Runda",
   "Rounded": "Zaokrąglona",
   "Rounded background panel behind the text. Most readable.":

@@ -455,7 +455,6 @@ const residualFinal: Record<string, string> = {
   "Preparing narration audio": "Đang chuẩn bị âm thanh thuyết minh",
   "Refresh interval in days": "Khoảng thời gian làm mới tính theo ngày",
   "Refresh policy": "Chính sách làm mới",
-  "Remove folder?": "Gỡ thư mục?",
   "Remove server": "Gỡ máy chủ",
   "Remove {name}?": "Gỡ {name}?",
   "Save and sync": "Lưu và đồng bộ",

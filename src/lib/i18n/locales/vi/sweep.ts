@@ -235,7 +235,6 @@ const sweep: Record<string, string> = {
   "Blur AniList comments by default": "Mặc định làm mờ bình luận trên AniList",
   "Blur Trakt comments by default": "Mặc định làm mờ bình luận trên Trakt",
   "Blur and actions": "Làm mờ và thao tác",
-  "Blur comments and reviews by default": "Mặc định làm mờ bình luận và bài đánh giá",
   "Bookmark corner": "Góc đánh dấu",
   "Border": "Viền",
   "Both devices need to be on the same Wi-Fi network, and some guest networks block devices from seeing each other.":
@@ -310,8 +309,6 @@ const sweep: Record<string, string> = {
   "Color & HDR tone-mapping": "Màu sắc & ánh xạ tông màu HDR",
   "Colors, posters, fonts and wallpaper.": "Màu sắc, áp phích, phông chữ và hình nền.",
   "Combo": "Tổ hợp",
-  "Comments and reviews on detail pages stay blurred until you reveal them, even when they are not tagged as spoilers. This one switch covers Trakt and Letterboxd.":
-    "Bình luận và bài đánh giá trên trang chi tiết sẽ bị làm mờ cho đến khi bạn hiển thị, ngay cả khi không được gắn nhãn tiết lộ nội dung. Công tắc này áp dụng cho cả Trakt và Letterboxd.",
   "Community collections are unavailable right now.": "Bộ sưu tập cộng đồng hiện không khả dụng.",
   "Compare before and after": "So sánh trước và sau",
   "Comparison by {credit}": "So sánh bởi {credit}",
@@ -792,7 +789,6 @@ const sweep: Record<string, string> = {
   "Leave this blank to use Frame's own community server, or enter the address of a server you run yourself.":
     "Để trống để dùng máy chủ cộng đồng của Frame hoặc nhập địa chỉ máy chủ do bạn tự vận hành.",
   "Let the TV keep its own theme": "Giữ nguyên giao diện riêng của TV",
-  "Letterboxd connection": "Kết nối Letterboxd",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
     "Điểm Letterboxd, Trakt, Metacritic và khán giả.",
   "Library, watch progress, and addons are syncing.":
@@ -1187,8 +1183,6 @@ const sweep: Record<string, string> = {
   "Roles": "Vai trò",
   "Rooms are created on demand and disappear when the last person leaves.":
     "Phòng được tạo khi cần và biến mất khi người cuối cùng rời đi.",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "Điểm Rotten Tomatoes, Metacritic, Letterboxd, Trakt và Simkl trên TV yêu cầu nhập khóa MDBList trên TV.",
   "Row & player title size": "Cỡ tiêu đề hàng & trình phát",
   "Rows": "Hàng",
   "Rows on Home": "Hàng trên Trang chủ",

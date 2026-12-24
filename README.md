@@ -20,7 +20,13 @@ Frame brings your folders, watch history and collections into a Windows desktop 
 
 ## Your library
 
-Open **My Library → Local** and add a folder of films or episodes. Watchlist keeps the titles you plan to see, History keeps the ones you started, and Collections lets you group titles yourself. Profiles keep viewing histories separate on a shared computer.
+Open **My Library → Local** and add a folder of films or episodes, or drop one onto the window. While Frame is open it follows those folders: new files appear, and files you rename or move keep their watch history and corrections. Unplug a drive and its titles stay in place until it is back.
+
+The **Scan Center** shows what each scan added, changed or left out and why. It also lists missing files, helps you reconnect them, and points out duplicate copies. Frame never deletes your video files.
+
+Titles come from `.nfo` files where you have them and from TMDB otherwise. If a match is wrong, correct it once and later scans leave it alone. Local files play without a connection.
+
+Watchlist keeps the titles you plan to see, History keeps the ones you started, and Collections lets you group titles yourself. Profiles keep viewing histories separate on a shared computer.
 
 [![My Library with Watchlist, History, Local and Lists](docs/media/showcase/library.jpg)](docs/media/showcase/library.jpg)
 
@@ -60,7 +66,7 @@ Start with a preset, then open **Settings → Appearance → Your themes** to ch
 
 ## Install
 
-1. On Windows 10 or 11 x64, open the [latest stable release](https://github.com/A67med/Frame/releases/latest) and download the x64 setup executable. See the [v0.6.0 changelog](docs/releases/v0.6.0.md) for the Radar redesign.
+1. On Windows 10 or 11 x64, open the [latest stable release](https://github.com/A67med/Frame/releases/latest) and download the x64 setup executable. See the [v0.7.0 changelog](docs/releases/v0.7.0.md) for what is new.
 2. Run the installer under the Windows account that will use Frame. The installer includes the native media engine and its sidecars. The interface runs in Microsoft Edge WebView2.
 3. Open Frame and choose a media folder. Enable online metadata or add-ons in Settings if you want them.
 

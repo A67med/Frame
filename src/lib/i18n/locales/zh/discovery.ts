@@ -174,13 +174,6 @@ const discovery: Record<string, string> = {
     "显示实时进度条，表明当前内容已播放到何处。",
   "Show Anime4K indicator": "显示 Anime4K 指示器",
   "Show P2P status overlay": "显示 P2P 状态浮层",
-  "Shows your Letterboxd catalogs on the home page and a Letterboxd panel on film pages.":
-    "在首页显示你的 Letterboxd 目录，并在电影页面显示 Letterboxd 面板。",
-  "Catalogs to show": "要显示的目录",
-  "Show my rating on movie posters": "在电影海报上显示我的评分",
-  "Overlays your Letterboxd rating on catalog posters (when available).":
-    "在目录海报上叠加显示你的 Letterboxd 评分（如有）。",
-  "Popular This Week": "本周热门",
   "Trending": "趋势",
   "Popular": "热门",
   "Trending · Cinemeta": "趋势 · Cinemeta",
@@ -453,7 +446,6 @@ const discovery: Record<string, string> = {
   "Service-specific browsing needs a TMDB key. Pick All / Movies / Shows to browse via Cinemeta.":
     "浏览特定服务的内容需要 TMDB 密钥。选择“全部”/“电影”/“剧集”可通过 Cinemeta 浏览。",
   "Show": "显示",
-  "Show {n} more reviews": "再显示 {n} 条评论",
   "Show a Skip Intro / Skip Credits button when Frame detects one. Turn this off to never show it. You can also tap the X on the button to dismiss a wrong one for the rest of the episode.":
     "Frame 检测到片头或片尾时，显示“跳过片头”或“跳过片尾”按钮。关闭后将不再显示。也可点按按钮上的 X，在本集剩余时间内忽略错误识别。",
   "Show audience score on cards": "在卡片上显示观众评分",
@@ -615,8 +607,6 @@ const discovery: Record<string, string> = {
   "Search {n} favorites#few": "搜索 {n} 个收藏项",
   "Show {n} more addons#one": "再显示 {n} 个插件",
   "Show {n} more addons#few": "再显示 {n} 个插件",
-  "Show {n} more reviews#one": "再显示 {n} 条评论",
-  "Show {n} more reviews#few": "再显示 {n} 条评论",
   "{n} genre#one": "{n} 个类型",
   "{n} genre#few": "{n} 个类型",
   "{n} title#one": "{n} 部作品#one",

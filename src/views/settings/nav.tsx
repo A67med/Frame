@@ -342,11 +342,7 @@ export function SettingsNav({
     anilist: null,
     mal: null,
     simkl: null,
-    letterboxd: settings.letterboxd.enabled
-      ? settings.letterboxd.mode === "full"
-        ? "FULL"
-        : "ON"
-      : null,
+    letterboxd: null,
     trackers: null,
     updates: null,
     streaming: debridChip,

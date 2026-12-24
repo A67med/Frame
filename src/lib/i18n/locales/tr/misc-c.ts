@@ -177,7 +177,6 @@ const miscC: Record<string, string> = {
   "Show your operating system's own title bar with its minimize, maximize, and close buttons. They stay reachable everywhere, including while a video is playing. Turn this off to use Frame's built-in window buttons.":
     "İşletim sisteminizin kendi başlık çubuğunu simge durumuna küçültme, ekranı kaplama ve kapatma düğmeleriyle birlikte gösterir. Video oynatılırken bile her yerden erişilebilirler. Frame'ın yerleşik pencere düğmelerini kullanmak için bunu kapatın.",
   "Show {label}": "{label} öğesini göster",
-  "Show {n} more reviews": "{n} inceleme daha göster",
   "Showing last synced ranking": "Son senkronize edilen sıralama gösteriliyor",
   "Showing {shown} of {total}.": "{total} öğeden {shown} tanesi gösteriliyor.",
   "Shown at the same time as your main subtitle.": "Ana altyazınızla aynı anda gösterilir.",
@@ -1005,7 +1004,6 @@ const miscC: Record<string, string> = {
   "Vietnamese": "Vietnamca",
   "View badges": "Rozetleri görüntüle",
   "View identifiers": "Görünüm tanımlayıcıları",
-  "View on Letterboxd": "Letterboxd'da görüntüle",
   "View profile": "Profili görüntüle",
   "View {name}": "Görüntüle: {name}",
   "View {type}": "{type} görüntüle",
@@ -1230,7 +1228,6 @@ const miscC: Record<string, string> = {
   "You were mentioned": "Sizden bahsedildi",
   "You will get a one-time recovery code right after this.":
     "Bundan hemen sonra tek kullanımlık bir kurtarma kodu alacaksınız.",
-  "You ★ {rating}": "Siz ★ {rating}",
   "You'll compete with peers for it": "Bunu almak için meslektaşlarınızla rekabet edeceğinizi",
   "You'll need this to access settings while controls are on.":
     "Denetimler açıkken ayarlara erişmek için bu PIN'e ihtiyacınız olacak.",
@@ -1642,12 +1639,6 @@ const miscC: Record<string, string> = {
   "دوري MLS": "MLS Ligi",
   "≈{count}m left": "≈{count} dk kaldı",
   "≈{count}s left": "≈{count} sn kaldı",
-  "○ Mark watched": "○ İzlendi olarak işaretle",
-  "★ Rate": "★ Puan ver",
-  "★ {rating} — Change": "★ {rating} · Değiştir",
-  "♡ Like": "♡ Beğen",
-  "♥ Liked": "♥ Beğenildi",
-  "✓ Watched": "✓ İzlendi",
 };
 
 export default miscC;

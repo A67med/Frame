@@ -67,8 +67,6 @@ const plurals: Record<string, string> = {
   "Searching {count} sources…#one": "جارٍ البحث في {count} مصدر…",
   "Show {n} more addons#few": "عرض {n} إضافات أخرى",
   "Show {n} more addons#one": "عرض {n} إضافات أخرى",
-  "Show {n} more reviews#few": "عرض {n} مراجعات إضافية",
-  "Show {n} more reviews#one": "عرض {n} مراجعات إضافية",
   "Up {n} spots this week#few": "صعد {n} مركزًا هذا الأسبوع",
   "Up {n} spots this week#one": "صعد {n} مركزًا هذا الأسبوع",
   "View all {n} winners#few": "عرض كل الفائزين الـ{n}",

@@ -99,7 +99,6 @@ const settings: Record<string, string> = {
     "Yaklaşık 200 satır JavaScript'ten oluşur ve bağımlılığı yoktur. Nelerin çalıştığını öğrenmek istiyorsanız dağıtmadan önce okuyun.",
   "About AniList": "AniList hakkında",
   "About Simkl": "Simkl hakkında",
-  "About Stremboxd": "Stremboxd Hakkında",
   "About Trakt": "Trakt hakkında",
   "About avatar packs": "Avatar paketleri hakkında",
   "About two minutes for the auto-deploy path.": "Otomatik dağıtım yolu için yaklaşık iki dakika.",
@@ -367,7 +366,6 @@ const settings: Record<string, string> = {
   "Blur episode artwork, titles, and descriptions for episodes you have not watched yet, on both shows and anime. Hover an episode to peek.":
     "Dizi ve animelerde henüz izlemediğiniz bölümlerin görsellerini, başlıklarını ve açıklamalarını bulanıklaştırır. Göz atmak için imleci bölümün üzerine getirin.",
   "Blur episode images on detail page": "Ayrıntılar sayfasındaki bölüm görsellerini bulanıklaştır",
-  "Blur reviews by default": "İncelemeleri varsayılan olarak bulanıklaştır",
   "Blur spoilers": "Spoilerları bulanıklaştır",
   "Blur thumbnails": "Küçük görselleri bulanıklaştır",
   "Blur titles": "Başlıkları bulanıklaştır",
@@ -391,8 +389,6 @@ const settings: Record<string, string> = {
   "Box color": "Kutu rengi",
   "Brighten dark movies": "Karanlık filmleri aydınlat",
   "Brightness": "Parlaklık",
-  "Bring your Letterboxd watchlist, diary, liked films and lists into Frame via the Stremboxd bridge.":
-    "Letterboxd İzleme Listenizi, günlüğünüzü, beğendiğiniz filmleri ve listelerinizi Stremboxd köprüsü üzerinden Frame'a aktarın.",
   "Bring your own avatars into the library.": "Kendi avatarlarınızı kütüphaneye ekleyin.",
   "Brings back the small in-app tips you've dismissed without redoing the welcome flow.":
     "Karşılama akışını yeniden başlatmadan, kapattığınız küçük uygulama içi ipuçlarını geri getirir.",
@@ -436,7 +432,6 @@ const settings: Record<string, string> = {
   "Cards": "Kartlar",
   "Cash straight to people living in extreme poverty, no strings.":
     "Hiçbir koşul olmadan, aşırı yoksulluk içinde yaşayan insanlara doğrudan nakit yardımı.",
-  "Catalogs to show": "Gösterilecek kataloglar",
   "Catch stremio:// install links inside Frame": "stremio:// yükleme bağlantılarını Frame'da aç",
   "Cause": "Neden",
   "Change": "Değiştir",
@@ -564,11 +559,9 @@ const settings: Record<string, string> = {
   "Confirm full reset": "Tam sıfırlamayı onayla",
   "Confirm remove from history": "Geçmişten kaldırmayı onayla",
   "Conflict": "Çakışma",
-  "Connect / Verify": "Bağlan / Doğrula",
   "Connect AniList": "AniList'i bağla",
   "Connect Discord or Telegram and Frame posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
     "Discord veya Telegram'ı bağlayın; takip ettiğiniz bir içerik yayınlanmak üzereyken Frame mesaj göndersin. Önce kendinize örnek göndermek için Test'e basın.",
-  "Connect Letterboxd": "Letterboxd'u bağla",
   "Connect Simkl": "Simkl'ı bağla",
   "Connect Trakt": "Trakt'ı bağla",
   "Connect Trakt first.": "Önce Trakt'ı bağlayın.",
@@ -655,7 +648,6 @@ const settings: Record<string, string> = {
   "Could not remove member.": "Üye kaldırılamadı.",
   "Could not remove photo.": "Fotoğraf kaldırılamadı.",
   "Could not remove your rating": "Puanınız kaldırılamadı",
-  "Could not resolve that Letterboxd list URL.": "Bu Letterboxd listesinin URL'si çözümlenemedi.",
   "Could not save changes.": "Değişiklikler kaydedilemedi.",
   "Could not save this server": "Bu sunucu kaydedilemedi",
   "Could not save your links.": "Bağlantılarınız kaydedilemedi.",
@@ -734,7 +726,6 @@ const settings: Record<string, string> = {
   "Custom code": "Özel kod",
   "Custom code is too large.": "Özel kod çok büyük.",
   "Custom image": "Özel görsel",
-  "Custom lists": "Özel listeler",
   "Custom location": "Özel konum",
   "Custom model id": "Özel model kimliği",
   "Custom model id (optional)": "Özel model kimliği (isteğe bağlı)",
@@ -844,7 +835,6 @@ const settings: Record<string, string> = {
   "Diagnostics, manual overrides, things most users never need.":
     "Tanılama, elle geçersiz kılma seçenekleri ve çoğu kullanıcının hiç ihtiyaç duymayacağı ayarlar.",
   "Diagonal stripes across the fill, retro vibe.": "Dolgu boyunca çapraz çizgiler, retro bir hava.",
-  "Diary": "Günlük",
   "Different subtitle version": "Farklı altyazı sürümü",
   "Dim overlay": "Karartma katmanı",
   "Direct P2P streaming": "Doğrudan P2P yayını",
@@ -961,7 +951,6 @@ const settings: Record<string, string> = {
   "Empty. The dials above cover what most people ever need.":
     "Boş. Yukarıdaki ayarlar çoğu kişinin ihtiyaç duyacağı her şeyi kapsar.",
   "Enable Anime4K": "Anime4K'yi etkinleştir",
-  "Enable Letterboxd integration": "Letterboxd entegrasyonunu etkinleştir",
   "Enable SVP": "SVP'yi etkinleştir",
   "Enable TV navigation above to use focus navigation in the player.":
     "Oynatıcıda odakla gezinmeyi kullanmak için yukarıdaki TV ile gezinme seçeneğini etkinleştirin.",
@@ -1106,8 +1095,6 @@ const settings: Record<string, string> = {
   "Focus GIF URL": "Odaklanınca Gösterilen GIF URL'si",
   "Focus search": "Aramaya odaklan",
   "Focused Card": "Odaklanılan Kart",
-  "Folders Frame imported your movies and shows from. Rescan to pick up new files.":
-    "Frame'ın film ve dizilerinizi içe aktardığı klasörler. Yeni dosyaları eklemek için yeniden tarayın.",
   "Following addon order": "Eklenti sırasına göre",
   "Font name can only use letters, numbers, and spaces.":
     "Yazı tipi adında yalnızca harf, rakam ve boşluk kullanılabilir.",
@@ -1156,8 +1143,6 @@ const settings: Record<string, string> = {
   "Full": "Tam",
   "Full details": "Tüm ayrıntılar",
   "Full hero banner": "Tam genişlikte öne çıkan afiş",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Frame never stores it.":
-    "Tam mod, günlüğünüze, arkadaş etkinliklerine ve kişisel puanlarınıza da erişmek için Letterboxd parolanızla oturum açar. Parolanız yalnızca token almak için Stremboxd'a gönderilir; Frame parolanızı asla saklamaz.",
   "Full mode — diary, friends & ratings enabled":
     "Tam mod, günlük, arkadaş etkinlikleri ve puanlar etkin",
   "Full quality hero image": "Öne çıkan görselde tam kalite",
@@ -1350,7 +1335,6 @@ const settings: Record<string, string> = {
   "Hero carousel, Top 10, Trending, In Theaters, per-service rails. Addon catalogs append underneath, deduped.":
     "Öne çıkanlar döngüsü, İlk 10, Trendler, Vizyondakiler ve hizmetlere özel sıralar. Eklenti katalogları yinelenenler kaldırılarak alta eklenir.",
   "Hero stats": "Öne çıkan istatistikler",
-  "Hidden catalogs": "Gizli kataloglar",
   "Hidden language": "Gizlenen dil",
   "Hidden sections": "Gizli bölümler",
   "Hide Live TV": "Canlı TV'yi gizle",
@@ -1630,7 +1614,6 @@ const settings: Record<string, string> = {
   "Let your graphics card do the heavy lifting of decoding video. It saves battery and keeps the CPU cool. Auto is right for almost everyone; only switch if playback looks wrong or won't start.":
     "Video kodunu çözme gibi ağır işleri ekran kartınıza bırakın. Pil tasarrufu sağlar ve CPU'nun serin kalmasına yardımcı olur. Otomatik, neredeyse herkes için uygundur. Yalnızca oynatma hatalı görünürse veya başlamazsa değiştirin.",
   "Letterboxd password": "Letterboxd parolası",
-  "Letterboxd username": "Letterboxd kullanıcı adı",
   "Library & metadata": "Kütüphane ve meta veriler",
   "Library is empty. Nothing to repair.": "Kitaplık boş. Onarılacak bir şey yok.",
   "Library is everything from Stremio, Trakt, and this device. Watchlist is only titles you haven't watched yet. History is what you've watched. Local is files on your computer.":
@@ -1642,11 +1625,8 @@ const settings: Record<string, string> = {
   "Lighter (w300)": "Daha hafif (w300)",
   "Like comment": "Yorumu beğen",
   "Like list": "Listeyi beğen",
-  "Liked Films": "Beğenilen Filmler",
   "Likely cam": "Muhtemelen kamera çekimi",
   "Line-free video mode": "Çizgisiz video modu",
-  "Link Letterboxd and the films and lists you keep there show up right here.":
-    "Letterboxd'u bağladığınızda orada tuttuğunuz filmler ve listeler tam burada görünür.",
   "Link Simkl and everything you watch shows up right here.":
     "Simkl'yi bağladığınızda izlediğiniz her şey burada görünür.",
   "Link and social": "Bağlantılar ve sosyal medya",
@@ -1848,7 +1828,6 @@ const settings: Record<string, string> = {
     "Docker yok, sunucu yok, yapılandırılacak hiçbir şey yok.",
   "No Integrations option? You need the Manage Webhooks permission. Ask whoever owns the server.":
     "Entegrasyonlar seçeneği yok mu? Webhook'ları Yönet iznine ihtiyacınız var. Sunucu sahibinden isteyin.",
-  "No Letterboxd lists shared yet": "Henüz paylaşılan Letterboxd listesi yok",
   "No Way Out": "Çıkış Yok",
   "No affiliation, no referral links, and Frame gets nothing from these. They are just places where money goes further than it does here.":
     "Herhangi bir bağımız veya yönlendirme bağlantımız yok ve Frame bunlardan hiçbir şey almıyor. Bunlar yalnızca paranızın buraya kıyasla daha fazla fayda sağlayacağı yerler.",

@@ -367,11 +367,7 @@ const catalog: Record<string, string> = {
     "Biarkan kartu grafis Anda menangani proses berat dekode video. Ini menghemat baterai dan menjaga CPU tetap dingin. Otomatis cocok untuk hampir semua orang; ubah hanya jika pemutaran tampak bermasalah atau tidak dapat dimulai.",
   "Letter spacing": "Jarak antarhuruf",
   "Letterboxd": "Letterboxd",
-  "Letterboxd Reviews": "Ulasan Letterboxd",
-  "Letterboxd connection": "Koneksi Letterboxd",
   "Letterboxd password": "Kata sandi Letterboxd",
-  "Letterboxd unavailable right now.": "Letterboxd sedang tidak tersedia.",
-  "Letterboxd username": "Nama pengguna Letterboxd",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
     "Skor Letterboxd, Trakt, Metacritic, dan penonton.",
   "Letters": "Huruf",
@@ -398,7 +394,6 @@ const catalog: Record<string, string> = {
   "Lights Out": "Matikan Lampu",
   "Like comment": "Sukai komentar",
   "Like list": "Sukai daftar",
-  "Liked Films": "Film yang Disukai",
   "Likely cam": "Kemungkinan rekaman kamera",
   "Likes": "Suka",
   "Limit reached": "Batas tercapai",
@@ -411,8 +406,6 @@ const catalog: Record<string, string> = {
   "Lineups not available yet.": "Susunan acara belum tersedia.",
   "Link": "Tautkan",
   "Link Discord": "Tautkan Discord",
-  "Link Letterboxd and the films and lists you keep there show up right here.":
-    "Tautkan Letterboxd dan film serta daftar yang Anda simpan di sana akan muncul di sini.",
   "Link Simkl and everything you watch shows up right here.":
     "Tautkan Simkl dan semua yang Anda tonton akan muncul di sini.",
   "Link a title": "Tautkan judul",
@@ -485,7 +478,6 @@ const catalog: Record<string, string> = {
   "Loaded {loaded} of {total} shows...": "Telah memuat {loaded} dari {total} acara...",
   "Loaded {name}": "{name} dimuat",
   "Loading": "Memuat",
-  "Loading Letterboxd…": "Memuat Letterboxd…",
   "Loading book collections…": "Memuat koleksi buku…",
   "Loading channels…": "Memuat channel…",
   "Loading chapter": "Memuat bab",
@@ -499,7 +491,6 @@ const catalog: Record<string, string> = {
   "Loading extensions…": "Memuat ekstensi…",
   "Loading favorites from other providers…": "Memuat favorit dari penyedia lain…",
   "Loading favorites…": "Memuat favorit…",
-  "Loading friends' reviews…": "Memuat ulasan teman…",
   "Loading groups": "Memuat grup",
   "Loading history": "Memuat riwayat",
   "Loading models…": "Memuat model…",
@@ -727,7 +718,6 @@ const catalog: Record<string, string> = {
   "Match the picture quality to your computer, smooth out weak connections, and fine-tune the mpv engine with plain-language controls.":
     "Sesuaikan kualitas gambar dengan komputer Anda, lancarkan koneksi yang lemah, dan optimalkan mesin mpv dengan kontrol yang mudah dipahami.",
   "Match this computer": "Sesuaikan dengan komputer ini",
-  "Match with TMDB": "Cocokkan dengan TMDB",
   "Matched": "Cocok",
   "Matching moments": "Momen yang cocok",
   "Matching the details": "Mencocokkan detail",

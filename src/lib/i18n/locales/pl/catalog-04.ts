@@ -1,7 +1,6 @@
 const catalog04: Record<string, string> = {
   "Couldn't save: the reordered list failed safety validation. Nothing was written.":
     "Nie udało się zapisać: lista ze zmienioną kolejnością nie przeszła kontroli bezpieczeństwa. Niczego nie zapisano.",
-  "Couldn't scan that folder.": "Nie udało się przeskanować tego folderu.",
   "Couldn't set up SVP: {err}": "Nie udało się skonfigurować SVP: {err}",
   "Couldn't start SVP Manager: {err}": "Nie udało się uruchomić SVP Manager: {err}",
   "Couldn't start on port {WEB_PORT}. Another app may be using it; toggle off and on to retry.":
@@ -108,7 +107,6 @@ const catalog04: Record<string, string> = {
   "Custom image": "Niestandardowy obraz",
   "Custom image loaded": "Wczytano własny obraz",
   "Custom length": "Niestandardowa długość",
-  "Custom lists": "Własne listy",
   "Custom location": "Niestandardowa lokalizacja",
   "Custom model id": "Identyfikator modelu niestandardowego",
   "Custom model id (optional)": "Niestandardowy identyfikator modelu (opcjonalnie)",
@@ -338,7 +336,6 @@ const catalog04: Record<string, string> = {
   "Diagnostics, manual overrides, things most users never need.":
     "Diagnostyka, ręczne ustawienia i funkcje, których większość użytkowników nigdy nie potrzebuje.",
   "Diagonal stripes across the fill, retro vibe.": "Ukośne paski na wypełnieniu, klimat retro.",
-  "Diary": "Dziennik",
   "Didn't answer": "Brak odpowiedzi",
   "Didn't catch that": "Nie udało się rozpoznać",
   "Died {date}": "Data śmierci: {date}",
@@ -637,7 +634,6 @@ const catalog04: Record<string, string> = {
   "Edit profile": "Edytuj profil",
   "Edit reminder": "Edytuj przypomnienie",
   "Edit review": "Edytuj recenzję",
-  "Edit row": "Edytuj wiersz",
   "Edit rule": "Edytuj regułę",
   "Edit the HTML and CSS by hand": "Edytuj HTML i CSS ręcznie",
   "Edit theme": "Edytuj motyw",
@@ -681,7 +677,6 @@ const catalog04: Record<string, string> = {
     "Pusto. Powyższe regulatory wystarczą do niemal wszystkich zastosowań.",
   "Enable": "Włącz",
   "Enable Anime4K": "Włącz Anime4K",
-  "Enable Letterboxd integration": "Włącz integrację z Letterboxd",
   "Enable Roku Network Access": "Włącz dostęp sieciowy Roku",
   "Enable SVP": "Włącz SVP",
   "Enable TV navigation above to use focus navigation in the player.":

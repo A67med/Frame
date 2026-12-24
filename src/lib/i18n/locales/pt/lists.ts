@@ -1,5 +1,4 @@
 const lists: Record<string, string> = {
-  "Add a list": "Adicionar uma lista",
   "Add list": "Adicionar lista",
   "List URL or ID": "URL ou ID da lista",
   "No lists yet": "Nenhuma lista ainda",
@@ -9,10 +8,6 @@ const lists: Record<string, string> = {
   "{source} list detected": "Lista de {source} detectada",
   "We'll name it from the URL.": "Vamos nomeá-lo com base na URL.",
   "Keep typing, or paste the full list URL.": "Continue digitando ou cole a URL completa da lista.",
-  "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
-    "Cole a URL de uma lista do Trakt, MDBList, TMDB, Letterboxd, IMDb ou MAL",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Frame pulls the titles in and keeps the artwork sharp.":
-    "Cole uma lista pública do Trakt, MDBList, TMDB, Letterboxd, IMDb ou MyAnimeList. O Frame importa os títulos e mantém as artes em alta qualidade.",
   "Every collection": "Toda coleção",
   "Every saga in one place. Search anything: if it exists, it's here.":
     "Toda saga em um só lugar. Busque qualquer coisa: se existir, está aqui.",

@@ -7,6 +7,7 @@ import { getUiLanguage } from "@/lib/i18n/store";
 import { ensureUiLocale } from "@/lib/i18n/load-locale";
 import { applyOsDataset } from "@/lib/platform";
 import { loadSecrets } from "@/lib/secret-store";
+import { purgeStremboxd } from "@/lib/removed-stremboxd";
 import { initSubtitleCache } from "@/features/subtitles/subtitle-cache";
 import { CaptionsApp } from "@/views/captions-app";
 import { ModalOverlayApp } from "@/views/modal-overlay-app";
@@ -175,6 +176,7 @@ function MainRoot() {
 }
 
 async function mount() {
+  purgeStremboxd();
   if (
     "__TAURI_INTERNALS__" in window &&
     !isHdrOverlay &&

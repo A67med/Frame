@@ -201,7 +201,6 @@ const catalog10: Record<string, string> = {
     "protagonista o coprotagonista di {n} titoli acclamati",
   "lead roles": "ruoli da protagonista",
   "left": "rimasto",
-  "letterboxd.com/username/list/slug": "letterboxd.com/username/list/slug",
   "libmpv did not load, so playback falls back to HTML5 and formats like MKV may refuse to play. On Linux, install your distribution's libmpv package, then restart Frame.":
     "libmpv non è stato caricato, quindi la riproduzione passa a HTML5 e formati come MKV potrebbero non essere riprodotti. Su Linux, installa il pacchetto libmpv della tua distribuzione, quindi riavvia Frame.",
   "like": "Mi piace",
@@ -935,12 +934,6 @@ const catalog10: Record<string, string> = {
     "“Nella cache” significa solo che, secondo il tuo Add-on, il file è già salvato sul tuo servizio debrid ed è pronto per essere riprodotto subito. L'indicazione non è sempre corretta: a volte il file non è ancora realmente disponibile. In tal caso, la fonte non si avvia oppure riproduce un breve filmato danneggiato. Non è un problema di Frame: scegli un'altra fonte oppure attendi un minuto che la memorizzazione nella cache termini e riprova.",
   "≈{count}m left": "≈{count} min rimanenti",
   "≈{count}s left": "≈{count} s rimanenti",
-  "○ Mark watched": "○ Segna come visto",
-  "★ Rate": "★ Valuta",
-  "★ {rating} — Change": "★ {rating} · Modifica",
-  "♡ Like": "♡ Mi piace",
-  "♥ Liked": "♥ Ti piace",
-  "✓ Watched": "✓ Visto",
 };
 
 export default catalog10;

@@ -262,7 +262,6 @@ const catalog06: Record<string, string> = {
     "Domyślnie ukryty. Ścieżki manifestów często zawierają klucze API (tokeny debrid, klucze OMDB itp.), których nie należy ujawniać osobom postronnym.",
   "Hidden by filter: {reason}": "Ukryto przez filtr: {reason}",
   "Hidden card": "Zakryta karta",
-  "Hidden catalogs": "Ukryte katalogi",
   "Hidden from visitors": "Ukryte przed odwiedzającymi",
   "Hidden gems": "Ukryte perełki",
   "Hidden language": "Ukryty język",
@@ -474,7 +473,6 @@ const catalog06: Record<string, string> = {
   "How sharp trailers play. Auto follows your connection speed, and the Watch Trailer button targets 1080p. Pick 1080p or Best (up to 4K when the source has it) to force higher. 1080p and Best merge separate video and audio with the bundled ffmpeg, so they take a beat longer to start.":
     "Jakość odtwarzania zwiastunów. Opcja Automatyczna dostosowuje ją do szybkości połączenia, a przycisk Obejrzyj zwiastun wybiera 1080p. Wybierz 1080p lub Najlepsza (do 4K, jeśli źródło ją oferuje), aby wymusić wyższą jakość. Opcje 1080p i Najlepsza łączą oddzielny obraz i dźwięk za pomocą dołączonego programu ffmpeg, więc uruchamianie trwa nieco dłużej.",
   "How should the home screen read?": "Jak ma być prezentowany ekran główny?",
-  "How should we import this folder?": "Jak zaimportować ten folder?",
   "How solid the enhanced glass looks.": "Stopień nieprzezroczystości ulepszonego szkła.",
   "How subtitles look during playback. Live preview below.":
     "Wygląd napisów podczas odtwarzania. Podgląd na żywo poniżej.",
@@ -523,8 +521,6 @@ const catalog06: Record<string, string> = {
   "Iconic Long-Runners": "Kultowe seriale wielosezonowe",
   "Identifies the song with Google Gemini (free tier, no usage cap). Get a key at":
     "Rozpoznaje utwór za pomocą Google Gemini (bezpłatny plan bez limitu użycia). Klucz uzyskasz na",
-  "Identify every file by its name and pull fresh titles and artwork from TMDB.":
-    "Rozpoznaj każdy plik na podstawie jego nazwy i pobierz z TMDB aktualne tytuły oraz grafiki.",
   "Identify song": "Rozpoznaj utwór",
   "Identify the current song": "Rozpoznaj odtwarzany utwór",
   "Identify this title before exporting.": "Rozpoznaj ten tytuł przed eksportem.",
@@ -607,7 +603,6 @@ const catalog06: Record<string, string> = {
   "Import failed, try again": "Import nie powiódł się, spróbuj ponownie",
   "Import folder": "Importuj folder",
   "Import font": "Importuj czcionkę",
-  "Import from .nfo files": "Importuj z plików .nfo",
   "Import from Trakt": "Importuj z Trakt",
   "Import from another source": "Importuj z innego źródła",
   "Import from file...": "Importuj z pliku...",

@@ -1,5 +1,4 @@
 const lists: Record<string, string> = {
-  "Add a list": "Liste hinzufügen",
   "Add list": "Liste hinzufügen",
   "Around {min} min": "Etwa {min} Min.",
   "Every saga in one place. Search anything: if it exists, it's here.":
@@ -15,10 +14,6 @@ const lists: Record<string, string> = {
   "Name (optional)": "Name (optional)",
   "No lists saved yet.": "Noch keine Listen gespeichert.",
   "No lists yet": "Noch keine Listen",
-  "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
-    "URL einer Trakt-, MDBList-, TMDB-, Letterboxd-, IMDb- oder MAL-Liste einfügen",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Frame pulls the titles in and keeps the artwork sharp.":
-    "Füge eine öffentliche Liste von Trakt, MDBList, TMDB, Letterboxd, IMDb oder MyAnimeList ein. Frame übernimmt die Titel und sorgt für scharfes Artwork.",
   'Remove list "{name}"?': "Liste „{name}“ entfernen?",
   "Search every collection on TMDB...": "Alle Sammlungen auf TMDB durchsuchen...",
   "Series from {name}: current hits, classics, and the deep cuts.":

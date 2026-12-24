@@ -89,8 +89,6 @@ const personalization: Record<string, string> = {
   "Off (use CPU)": "Kapalı (CPU'yu kullan)",
   "Off by default, so your controller only drives Frame while it is the focused window. Leave it off if you play games with the same controller.":
     "Varsayılan olarak kapalıdır; böylece kumandanız Frame'ı yalnızca odaktaki pencere olduğunda kontrol eder. Aynı kumandayla oyun oynuyorsanız kapalı bırakın.",
-  "Off by default. Shows your Letterboxd name, lists and film counts on your profile for anyone who visits. Manage the connection itself in Settings, Letterboxd.":
-    "Varsayılan olarak kapalıdır. Profilinizi ziyaret eden herkese Letterboxd adınızı, listelerinizi ve film sayılarınızı gösterir. Bağlantıyı Ayarlar'daki Letterboxd bölümünden yönetebilirsiniz.",
   "Off by default. Shows your Simkl avatar, name and watch stats on your profile for anyone who visits. Manage the connection itself in Settings, Simkl.":
     "Varsayılan olarak kapalıdır. Profilinizi ziyaret eden herkese Simkl avatarınızı, adınızı ve izleme istatistiklerinizi gösterir. Bağlantıyı Ayarlar'daki Simkl bölümünden yönetebilirsiniz.",
   "Off keeps your font, background, and canvas as a private preview.":
@@ -99,7 +97,6 @@ const personalization: Record<string, string> = {
     "Eski dizüstü bilgisayarlar · düşük donanım · pil · takılma yaşayan her sistem",
   "On Cloudflare, click {b1}, then find {b2} and click {b3}.":
     "Cloudflare'de {b1} seçeneğine tıklayın, ardından {b2} seçeneğini bulup {b3} seçeneğine tıklayın.",
-  "On Letterboxd": "Letterboxd'da",
   "On Simkl": "Simkl'de",
   "On a beta that's giving you trouble? Pick an earlier build below and run its installer over your current copy. Your library, settings, and downloads all stay put.":
     "Kullandığınız beta sürümü sorun mu çıkarıyor? Aşağıdan önceki bir derlemeyi seçip yükleyicisini mevcut kurulumunuzun üzerine çalıştırın. Kütüphaneniz, ayarlarınız ve indirmeleriniz olduğu gibi kalır.",
@@ -141,7 +138,6 @@ const personalization: Record<string, string> = {
   "Open Discord's webhook help": "Discord webhook yardımını aç",
   "Open Frame's settings outside playback.": "Oynatma dışında Frame ayarlarını açın.",
   "Open Languages": "Dilleri aç",
-  "Open Letterboxd profile": "Letterboxd profilini aç",
   "Open Library settings": "Kütüphane ayarlarını aç",
   "Open SVP": "SVP'yi aç",
   "Open Settings": "Ayarları Aç",
@@ -186,8 +182,6 @@ const personalization: Record<string, string> = {
   "Other": "Diğer",
   "Outline color": "Kontur rengi",
   "Outline thickness": "Kontur kalınlığı",
-  "Overlays your Letterboxd rating on catalog posters (when available).":
-    "Letterboxd puanınızı katalog afişlerinin üzerinde gösterir (varsa).",
   "Owner": "Grup sahibi",
   "PANELS": "PANELLER",
   "PDF (print)": "PDF (yazdırma)",
@@ -318,7 +312,6 @@ const personalization: Record<string, string> = {
   "Point Frame at your self-hosted library to browse and install sources":
     "Kaynaklara göz atmak ve yüklemek için Frame'ı kendi barındırdığınız kütüphaneye bağlayın",
   "Popular": "Popüler",
-  "Popular This Week": "Bu Haftanın Popülerleri",
   "Popular · AIO": "Popüler · AIO",
   "Poster": "Poster",
   "Poster dock magnification": "Poster şeridi büyütme efekti",
@@ -419,7 +412,6 @@ const personalization: Record<string, string> = {
   "Receive early builds with the newest fixes before they reach the stable release. Betas can be rough around the edges; switch this off to return to stable at the next update.":
     "En yeni düzeltmeleri kararlı sürüme ulaşmadan önce içeren erken derlemeleri alın. Beta sürümlerde bazı pürüzler olabilir. Bir sonraki güncellemede kararlı sürüme dönmek için bunu kapatın.",
   "Recent activity": "Son etkinlikler",
-  "Recommended for You": "Size Önerilenler",
   "Record GIF": "GIF kaydet",
   "Recovery": "Kurtarma",
   "Redeploy instructions": "Yeniden dağıtım talimatları",
@@ -488,7 +480,6 @@ const personalization: Record<string, string> = {
   "Remove {alias}": "{alias} adlı kişiyi kaldır",
   "Remove {label}": "{label} öğesini kaldır",
   "Remove {name}": "{name} öğesini kaldır",
-  "Removed folder from your library": "Klasör kütüphanenizden kaldırıldı",
   "Removed from My List": "Listem'den kaldırıldı",
   "Removed from showcase": "Vitrinden kaldırıldı",
   "Removes the Anime tab and any Trending/Popular/Upcoming/New anime rows from Home.":
@@ -813,7 +804,6 @@ const personalization: Record<string, string> = {
   "Show image": "Görseli göster",
   "Show logo": "Dizi logosu",
   "Show me 3 others": "3 tane daha göster",
-  "Show my rating on movie posters": "Film afişlerinde puanımı göster",
   "Show on Discord": "Discord'da göster",
   "Show what you are listening to": "Ne dinlediğinizi göster",
   "Share the track, artist and album art while music plays, with a Listen in Frame button.":
@@ -838,7 +828,6 @@ const personalization: Record<string, string> = {
   "Show while paused": "Duraklatıldığında göster",
   "Show your AniList profile picture as your Frame avatar.":
     "AniList profil resminizi Frame avatarınız olarak gösterin.",
-  "Show your Letterboxd card": "Letterboxd kartınızı gösterin",
   "Show your Simkl card": "Simkl kartınızı gösterin",
   "Show your favourite games, books and music on your profile":
     "Favori oyunlarınızı, kitaplarınızı ve müziklerinizi profilinizde gösterin",
@@ -852,8 +841,6 @@ const personalization: Record<string, string> = {
     "{total} diziden {shown} tanesi gösteriliyor. Daha fazlasını yüklemek için kaydırın.",
   "Shown badges": "Gösterilen rozetler",
   "Shown order": "Gösterim sırası",
-  "Shows your Letterboxd catalogs on the home page and a Letterboxd panel on film pages.":
-    "Letterboxd kataloglarınızı ana sayfada, Letterboxd panelini de film sayfalarında gösterir.",
   "Side rail": "Yan şerit",
   "Sidebar layout": "Kenar çubuğu düzeni",
   "Sign in to Frame": "Frame'da oturum aç",
@@ -1281,7 +1268,6 @@ const personalization: Record<string, string> = {
   "Tone-mapping curve": "Ton eşleme eğrisi",
   "Too new. Subtitles haven't been published yet.": "Çok yeni. Altyazıları henüz yayımlanmadı.",
   "Top 10 ribbon": "İlk 10 şeridi",
-  "Top 250": "İlk 250",
   "Top bar": "Üst çubuk",
   "Top dock": "Üst dock",
   "Top genres": "En çok izlenen türler",
@@ -1355,7 +1341,6 @@ const personalization: Record<string, string> = {
   "Two columns": "İki sütun",
   "Two paths: Frame handles the deploy for you, or you do it yourself with wrangler.":
     "İki yol vardır: Dağıtımı sizin için Frame yapar veya wrangler ile kendiniz yaparsınız.",
-  "Two-factor authentication code": "İki faktörlü kimlik doğrulama kodu",
   "Type a key on this TV": "Bu TV'de bir anahtar girin",
   "Type a name to find their photo.": "Fotoğrafını bulmak için bir sanatçı adı yazın.",
   "Type a title to find its cover art.": "Kapak görselini bulmak için bir oyun adı yazın.",
@@ -1441,7 +1426,6 @@ const personalization: Record<string, string> = {
   "VOLUME": "SES DÜZEYİ",
   "Variable timing corrected": "Değişken zamanlama düzeltildi",
   "Verified status": "Doğrulanma durumu",
-  "Verify & connect": "Doğrula ve bağlan",
   "Verify it works": "Çalıştığını doğrulayın",
   "View all": "Tümünü görüntüle",
   "View community award packs": "Topluluk ödül paketlerini görüntüle",
@@ -1617,7 +1601,6 @@ const personalization: Record<string, string> = {
   "You've sailed these waters dry.": "Bu sularda keşfedecek bir şey kalmadı.",
   "Your Frame account is separate from your Stremio sign in. Create one free or sign in from Settings.":
     "Frame hesabınız Stremio hesabınızdan ayrıdır. Ücretsiz bir hesap oluşturun veya Ayarlar'dan oturum açın.",
-  "Your Letterboxd password": "Letterboxd parolanız",
   "Your MyAnimeList is empty": "MyAnimeList'iniz boş",
   "Your Stremio library": "Stremio kütüphaneniz",
   "Your Stremio sign-in. Library, watch progress, and addons sync from here.":
@@ -1634,7 +1617,6 @@ const personalization: Record<string, string> = {
     "Debrid hizmetiniz yanıt vermiyor. Farklı bir kaynak deneyin.",
   "Your face in Watch Together rooms, sessions, and chat. Sits on top of your Stremio account.":
     "Birlikte İzle odalarında, oturumlarda ve sohbette görünen profil resminiz. Stremio hesabınızın üzerine eklenir.",
-  "Your folders": "Klasörleriniz",
   "Your friends have not shared anything yet. Activity sharing is off by default.":
     "Arkadaşlarınız henüz hiçbir şey paylaşmadı. Etkinlik paylaşımı varsayılan olarak kapalıdır.",
   "Your groups": "Gruplarınız",
@@ -1714,7 +1696,6 @@ const personalization: Record<string, string> = {
   "jina_...": "jina_...",
   "language. Home filters to it.": "dil. Ana sayfa buna göre filtrelenir.",
   "languages. Home filters to these.": "dil. Ana sayfa bunlara göre filtrelenir.",
-  "letterboxd.com/username/list/slug": "letterboxd.com/username/list/slug",
   "mdblist api key": "MDBList API anahtarı",
   "mpv": "mpv",
   "mpv on the desktop app, HTML5 in the browser. The right engine without thinking about it.":

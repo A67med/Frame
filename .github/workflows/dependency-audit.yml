@@ -1,8 +1,7 @@
 name: Dependency Audit
 
-# Fails on any known vulnerability that is not listed below. Each ignored
-# advisory needs a major-version upgrade that has not landed yet; remove its
-# line in the change that upgrades the crate.
+# Fails on any known vulnerability. Nothing is ignored; if an advisory ever has
+# to be, ignore that one id here with the reason and the upgrade that removes it.
 on:
   pull_request:
     paths:
@@ -41,15 +40,10 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-audit
-      - name: Audit frame-core and install recovery
+      - name: Audit the crates outside the app
         run: |
           cargo audit --file crates/frame-core/Cargo.lock
           cargo audit --file crates/frame-install-recovery/Cargo.lock
+          cargo audit --file crates/frame-library/Cargo.lock
       - name: Audit the Tauri application
-        # quick-xml < 0.41: RUSTSEC-2026-0194/0195 (transitive)
-        # libsqlite3-sys < 0.39 via rusqlite 0.32: RUSTSEC-2026-0459
-        # rsa 0.9 via vendored librespot-core: RUSTSEC-2023-0071 (no fixed 0.9 release)
-        run: >
-          cargo audit --file src-tauri/Cargo.lock
-          --ignore RUSTSEC-2026-0194 --ignore RUSTSEC-2026-0195
-          --ignore RUSTSEC-2026-0459 --ignore RUSTSEC-2023-0071
+        run: cargo audit --file src-tauri/Cargo.lock

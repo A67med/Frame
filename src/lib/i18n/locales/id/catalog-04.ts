@@ -20,8 +20,6 @@ const catalog: Record<string, string> = {
     "Jika batas terlampaui, file terlama akan dihapus terlebih dahulu.",
   "Overall Record": "Rekor Keseluruhan",
   "Overlay": "Lapisan",
-  "Overlays your Letterboxd rating on catalog posters (when available).":
-    "Menampilkan rating Letterboxd Anda di atas poster katalog (jika tersedia).",
   "Override embedded styles": "Abaikan gaya bawaan",
   "Override their existing will": "Kesampingkan wasiat mereka yang ada",
   "Override {name}": "Timpa {name}",
@@ -118,12 +116,8 @@ const catalog: Record<string, string> = {
   "Past Midnight": "Lewat Tengah Malam",
   "Paste": "Tempel",
   "Paste JSON": "Tempel JSON",
-  "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
-    "Tempel URL daftar Trakt, MDBList, TMDB, Letterboxd, IMDb, atau MAL",
   "Paste a direct image link.": "Tempel tautan langsung ke gambar.",
   "Paste a direct video file link.": "Tempel tautan langsung ke file video.",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Frame pulls the titles in and keeps the artwork sharp.":
-    "Tempel daftar publik dari Trakt, MDBList, TMDB, Letterboxd, IMDb, atau MyAnimeList. Frame akan mengambil judulnya dan menjaga gambar tetap tajam.",
   "Paste a stremio:// link or an https://…/manifest.json URL.":
     "Tempel tautan stremio:// atau URL https://…/manifest.json.",
   "Paste a track, album or playlist link.": "Tempel tautan trek, album, atau playlist.",
@@ -477,7 +471,6 @@ const catalog: Record<string, string> = {
   "Popular Manga": "Manga Populer",
   "Popular Movies": "Film Populer",
   "Popular Series": "Serial Populer",
-  "Popular This Week": "Populer Minggu Ini",
   "Popular community addons ranked by the public directory's stars. Install anything else by URL on the Browse tab.":
     "Addon komunitas populer yang diurutkan berdasarkan bintang di direktori publik. Instal addon lainnya melalui URL di tab Jelajahi.",
   "Popular on": "Populer di",
@@ -769,7 +762,6 @@ const catalog: Record<string, string> = {
   "Rate on stremio-addons.net": "Beri nilai di stremio-addons.net",
   "Rate this": "Beri nilai ini",
   "Rate this build": "Beri nilai build ini",
-  "Rate this film": "Beri nilai film ini",
   "Rate this pack": "Beri nilai paket ini",
   "Rate this theme": "Beri nilai tema ini",
   "Rate {count} stars": "Beri nilai {count} bintang",
@@ -815,8 +807,6 @@ const catalog: Record<string, string> = {
   "Read on this device": "Baca di perangkat ini",
   "Read the complete chapter with Edge TTS": "Bacakan bab lengkap dengan Edge TTS",
   "Read the rest": "Baca sisanya",
-  "Read titles, ids, and any poster/logo/backdrop already saved next to your files. Missing images are filled from TMDB.":
-    "Baca judul, ID, dan poster/logo/latar yang sudah disimpan di samping file Anda. Gambar yang tidak ada akan dilengkapi dari TMDB.",
   "Read {label}": "Baca {label}",
   "Reader closed on your computer": "Pembaca ditutup di komputer Anda",
   "Reader review": "Ulasan pembaca",
@@ -876,7 +866,6 @@ const catalog: Record<string, string> = {
     "Ubah warna semuanya, ganti font, ubah ukuran poster, dan pasang wallpaper.",
   "Recommendations are temporarily unavailable.": "Rekomendasi untuk sementara tidak tersedia.",
   "Recommended": "Direkomendasikan",
-  "Recommended for You": "Direkomendasikan untuk Anda",
   "Recommended for you": "Direkomendasikan untuk Anda",
   "Reconfigure": "Konfigurasi ulang",
   "Reconnecting": "Menghubungkan kembali",

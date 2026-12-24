@@ -4,6 +4,7 @@ import {
   useLocalLibrary,
   type LocalEntry,
 } from "@/features/library/local-library";
+import { isEntryAvailable } from "@/features/library/local-library/entry-state";
 import { localTitleKey } from "@/features/library/local-library/group-key";
 import { listLocalCw, subscribeLocalCw } from "@/lib/local-cw";
 import { localToLibraryItem } from "@/lib/continue-watching";
@@ -65,6 +66,7 @@ export function useLocalContinueWatching(): LocalCwCard[] {
     void cwVersion;
     const byPlayId = new Map<string, LocalEntry[]>();
     for (const entry of library) {
+      if (!isEntryAvailable(entry)) continue;
       for (const id of playIdsFor(entry)) {
         const arr = byPlayId.get(id);
         if (arr) arr.push(entry);

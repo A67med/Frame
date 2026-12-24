@@ -45,6 +45,31 @@ verify() {
   echo "  ok   $(basename "$file")"
 }
 
+# Git for Windows does not always bring unzip. The JDK this build needs anyway can read a
+# zip with its jar tool, so that is the fallback.
+unpack_jars() {
+  zip="$1"; inner="$2"; dest="$3"
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -j -o "$zip" "$inner/*.jar" -d "$dest" >/dev/null
+    return
+  fi
+  if command -v jar >/dev/null 2>&1; then
+    jar=jar
+  elif [ -n "$JAVA_HOME" ] && { [ -x "$JAVA_HOME/bin/jar" ] || [ -x "$JAVA_HOME/bin/jar.exe" ]; }; then
+    jar="$JAVA_HOME/bin/jar"
+  else
+    echo "FAILED unzip or a JDK's jar is needed to extract $(basename "$zip")"
+    exit 1
+  fi
+  tmp="$(dirname "$zip")/unpack"
+  rm -rf "$tmp"
+  mkdir -p "$tmp"
+  # Relative paths, since jar.exe does not understand /c/... ones.
+  (cd "$tmp" && "$jar" xf "../$(basename "$zip")" "$inner")
+  mv -f "$tmp/$inner"/*.jar "$dest/"
+  rm -rf "$tmp"
+}
+
 echo "libs/ (compiled against, and shipped inside the installer)"
 maven com/google/code/gson/gson/2.11.0/gson-2.11.0.jar "$R/libs"
 maven com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar "$R/libs"
@@ -82,10 +107,9 @@ mkdir -p "$DEXLIB"
 if [ -e "$DEXLIB/dex-tools-v2.4.jar" ]; then
   echo "  have dex-tools"
 else
-  command -v unzip >/dev/null 2>&1 || { echo "FAILED unzip is needed to extract dex-tools"; exit 1; }
   get dex-tools-v2.4.zip "$R/tools/dex-tools" "https://github.com/pxb1988/dex2jar/releases/download/v2.4/dex-tools-v2.4.zip"
   verify ee7c45eb3c1d2474a6145d8d447e651a736a22d9664b6d3d3be5a5a817dda23a "$R/tools/dex-tools/dex-tools-v2.4.zip"
-  unzip -j -o "$R/tools/dex-tools/dex-tools-v2.4.zip" 'dex-tools-v2.4/lib/*.jar' -d "$DEXLIB" >/dev/null
+  unpack_jars "$R/tools/dex-tools/dex-tools-v2.4.zip" dex-tools-v2.4/lib "$DEXLIB"
   rm -f "$R/tools/dex-tools/dex-tools-v2.4.zip"
 fi
 

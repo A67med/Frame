@@ -80,12 +80,8 @@ const catalogPR: Record<string, string> = {
   "Past Midnight": "आधी रात के बाद",
   "Paste": "पेस्ट करें",
   "Paste JSON": "JSON पेस्ट करें",
-  "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
-    "Trakt, MDBList, TMDB, Letterboxd, IMDb या MAL सूची का URL पेस्ट करें",
   "Paste a direct image link.": "इमेज का सीधा लिंक पेस्ट करें।",
   "Paste a direct video file link.": "वीडियो फ़ाइल का सीधा लिंक पेस्ट करें।",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Frame pulls the titles in and keeps the artwork sharp.":
-    "Trakt, MDBList, TMDB, Letterboxd, IMDb या MyAnimeList की सार्वजनिक सूची पेस्ट करें। Frame उसके शीर्षक इंपोर्ट करता है और आर्टवर्क को साफ़ रखता है।",
   "Paste a stremio:// link or an https://…/manifest.json URL.":
     "stremio:// लिंक या https://…/manifest.json URL पेस्ट करें।",
   "Paste a track, album or playlist link.": "ट्रैक, एल्बम या प्लेलिस्ट का लिंक पेस्ट करें।",
@@ -428,7 +424,6 @@ const catalogPR: Record<string, string> = {
   "Popular Manga": "लोकप्रिय मंगा",
   "Popular Movies": "लोकप्रिय फ़िल्में",
   "Popular Series": "लोकप्रिय सीरीज़",
-  "Popular This Week": "इस सप्ताह लोकप्रिय",
   "Popular community addons ranked by the public directory's stars. Install anything else by URL on the Browse tab.":
     "सार्वजनिक डायरेक्टरी में मिले स्टार के अनुसार रैंक किए गए लोकप्रिय कम्युनिटी ऐडऑन। कोई और ऐडऑन इंस्टॉल करने के लिए ब्राउज़ टैब में उसका URL डालें।",
   "Popular on": "इस पर लोकप्रिय",
@@ -716,7 +711,6 @@ const catalogPR: Record<string, string> = {
   "Rate on stremio-addons.net": "stremio-addons.net पर रेट करें",
   "Rate this": "इसे रेट करें",
   "Rate this build": "इस बिल्ड को रेट करें",
-  "Rate this film": "इस फ़िल्म को रेट करें",
   "Rate this pack": "इस पैक को रेटिंग दें",
   "Rate this theme": "इस थीम को रेटिंग दें",
   "Rate {count} stars": "{count} स्टार दें",
@@ -762,8 +756,6 @@ const catalogPR: Record<string, string> = {
   "Read on this device": "इस डिवाइस पर पढ़ें",
   "Read the complete chapter with Edge TTS": "Edge TTS से पूरा अध्याय पढ़वाएँ",
   "Read the rest": "बाकी पढ़ें",
-  "Read titles, ids, and any poster/logo/backdrop already saved next to your files. Missing images are filled from TMDB.":
-    "शीर्षक, ids और आपकी फ़ाइलों के साथ पहले से सेव किए गए किसी भी पोस्टर/लोगो/बैकड्रॉप को पढ़ें। जो इमेज मौजूद नहीं हैं, वे TMDB से जोड़ दी जाती हैं।",
   "Read {label}": "{label} पढ़ें",
   "Reader closed on your computer": "आपके कंप्यूटर पर रीडर बंद हो गया",
   "Reader review": "पाठक समीक्षा",
@@ -822,7 +814,6 @@ const catalogPR: Record<string, string> = {
     "हर चीज़ का रंग बदलें, फ़ॉन्ट बदलें, पोस्टर का आकार बदलें, वॉलपेपर सेट करें।",
   "Recommendations are temporarily unavailable.": "सुझाव फ़िलहाल उपलब्ध नहीं हैं।",
   "Recommended": "सुझाए गए",
-  "Recommended for You": "आपके लिए सुझाए गए",
   "Recommended for you": "आपके लिए सुझाए गए",
   "Reconfigure": "फिर से कॉन्फ़िगर करें",
   "Reconnecting": "फिर से कनेक्ट हो रहा है",
@@ -996,7 +987,6 @@ const catalogPR: Record<string, string> = {
   "Remove {query}": "{query} हटाएँ",
   "Remove?": "हटाएँ?",
   "Removed": "हटाया गया",
-  "Removed folder from your library": "फ़ोल्डर आपकी लाइब्रेरी से हटा दिया गया",
   'Removed from "{name}"': '"{name}" से हटाया गया',
   "Removed from My List": "मेरी सूची से हटाया गया",
   "Removed from Shelf": "शेल्फ़ से हटाया गया",
@@ -1181,7 +1171,6 @@ const catalogPR: Record<string, string> = {
   "Reveal comments": "टिप्पणियाँ दिखाएँ",
   "Reveal engine folder": "इंजन फ़ोल्डर दिखाएँ",
   "Reveal image": "इमेज दिखाएँ",
-  "Reveal reviews": "समीक्षाएँ दिखाएँ",
   "Reveal the show or movie artwork.": "शो या फ़िल्म का आर्टवर्क दिखाएँ।",
   "Reveal the show or movie artwork. Off keeps the title but hides the poster.":
     "शो या फ़िल्म का आर्टवर्क दिखाएँ। बंद करने पर शीर्षक रहता है, लेकिन पोस्टर छिप जाता है।",
@@ -1192,8 +1181,6 @@ const catalogPR: Record<string, string> = {
   "Review": "समीक्षा",
   "Review request": "समीक्षा अनुरोध",
   "Review saved": "समीक्षा सेव हो गई",
-  "Reviews are hidden": "समीक्षाएँ छिपी हुई हैं",
-  "Reviews couldn't be loaded right now.": "अभी समीक्षाएँ लोड नहीं हो सकीं।",
   "Reviews on film pages are blurred until you reveal them.":
     "फ़िल्म पेजों पर समीक्षाएँ तब तक धुँधली रहती हैं, जब तक आप उन्हें नहीं दिखाते।",
   "Revisionist Westerns": "पुनर्व्याख्यात्मक वेस्टर्न",
@@ -1243,8 +1230,6 @@ const catalogPR: Record<string, string> = {
   "Rotten Tomatoes Popcornmeter, the audience score (%).":
     "Rotten Tomatoes Popcornmeter, दर्शक स्कोर (%)।",
   "Rotten Tomatoes audience score": "Rotten Tomatoes दर्शक स्कोर",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "TV पर Rotten Tomatoes, Metacritic, Letterboxd, Trakt और Simkl स्कोर दिखाने के लिए TV में MDBList कुंजी दर्ज करनी होगी।",
   "Round": "गोल",
   "Rounded": "गोलाकार",
   "Rounded background panel behind the text. Most readable.":

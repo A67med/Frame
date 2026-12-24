@@ -76,7 +76,7 @@ export function LibraryTab() {
           <ToggleRow
             label={t("Keep folders up to date")}
             sub={t(
-              "Checks the folders already in your library when you open it and adds anything new it finds. Titles you already have are left alone, including any you corrected with Identify.",
+              "Follows your library folders while Frame is open and picks up new, moved and removed files. Titles you corrected stay as you set them.",
             )}
             value={settings.localAutoScan}
             onChange={(v) => update({ localAutoScan: v })}

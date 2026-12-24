@@ -8,6 +8,7 @@ import { clearThumbCache, getThumbCacheSize, type ThumbCacheSize } from "@/lib/r
 import { clearEpg } from "@/lib/iptv/epg-store";
 import { clearPlaylistCache } from "@/lib/iptv/store";
 import { clearSeriesInfoCache } from "@/lib/iptv/xtream-vod";
+import { clearOfflineAnswers, offlineAnswersUsage } from "@/lib/providers/tmdb/tmdb-offline-cache";
 import { clearDeadStreams } from "@/lib/dead-streams";
 import { clearResurfaceCache } from "@/lib/cw-resurface";
 import { Section } from "./shared";
@@ -231,6 +232,17 @@ export function StoragePanel() {
     };
   }, [tick]);
 
+  const [offline, setOffline] = useState<{ count: number; bytes: number } | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void offlineAnswersUsage().then((usage) => {
+      if (alive) setOffline(usage);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [tick]);
+
   const [thumbSize, setThumbSize] = useState<ThumbCacheSize | null>(null);
   useEffect(() => {
     let alive = true;
@@ -382,6 +394,20 @@ export function StoragePanel() {
               }
               onClear={() => {
                 void clearThumbCache().finally(() => refresh());
+              }}
+            />
+            <ClearRow
+              title={t("Title details for offline use")}
+              sub={t(
+                "Descriptions, cast and episode lists from TMDB, shown when you are offline. Your library and corrections are stored separately.",
+              )}
+              usage={
+                offline
+                  ? t("{size} for {n} pages", { size: fmtBytes(offline.bytes), n: offline.count })
+                  : undefined
+              }
+              onClear={() => {
+                void clearOfflineAnswers().finally(refresh);
               }}
             />
             <ClearRow

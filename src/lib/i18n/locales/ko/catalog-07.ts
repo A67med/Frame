@@ -75,7 +75,6 @@ const catalog07: Record<string, string> = {
     "데스크톱에서 Frame를 열어 브라우저에서 소유권을 확인하세요.",
   "Open Frame's settings outside playback.": "재생 화면 밖에서 Frame 설정을 엽니다.",
   "Open Languages": "언어 열기",
-  "Open Letterboxd profile": "Letterboxd 프로필 열기",
   "Open Library settings": "라이브러리 설정 열기",
   "Open MAL profile": "MAL 프로필 열기",
   "Open MyAnimeList again": "MyAnimeList 다시 열기",
@@ -120,7 +119,6 @@ const catalog07: Record<string, string> = {
     "일반 브라우저에서 열어 설정한 다음, 돌아와 아래에 설치 링크를 붙여넣으세요.",
   "Open library": "라이브러리 열기",
   "Open on IMDb": "IMDb에서 열기",
-  "Open on Letterboxd": "Letterboxd에서 열기",
   "Open on computer": "컴퓨터에서 열기",
   "Open or close the episode panel.": "에피소드 패널을 열거나 닫습니다.",
   "Open or close the in-player stream switcher.": "플레이어 내 스트림 전환기를 열거나 닫습니다.",
@@ -230,8 +228,6 @@ const catalog07: Record<string, string> = {
     "한도를 초과하면 가장 오래된 파일부터 삭제됩니다.",
   "Overall Record": "통산 전적",
   "Overlay": "오버레이",
-  "Overlays your Letterboxd rating on catalog posters (when available).":
-    "카탈로그 포스터에 Letterboxd 평점을 겹쳐 표시합니다(평점이 있는 경우).",
   "Override": "재정의",
   "Override embedded styles": "내장 스타일 덮어쓰기",
   "Override {name}": "{name} 재정의",
@@ -322,12 +318,8 @@ const catalog07: Record<string, string> = {
   "Password updated": "비밀번호가 업데이트되었습니다",
   "Past Midnight": "자정이 지나면",
   "Paste": "붙여넣기",
-  "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
-    "Trakt, MDBList, TMDB, Letterboxd, IMDb 또는 MAL 목록 URL 붙여넣기",
   "Paste a direct image link.": "이미지 직접 링크를 붙여 넣으세요.",
   "Paste a direct video file link.": "동영상 파일 직접 링크를 붙여 넣으세요.",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Frame pulls the titles in and keeps the artwork sharp.":
-    "Trakt, MDBList, TMDB, Letterboxd, IMDb 또는 MyAnimeList의 공개 목록을 붙여 넣으세요. Frame가 작품을 가져오고 선명한 이미지를 유지합니다.",
   "Paste a stremio:// link or an https://…/manifest.json URL.":
     "stremio:// 링크 또는 https://…/manifest.json URL을 붙여넣으세요.",
   "Paste a track, album or playlist link.": "트랙, 앨범 또는 재생목록 링크를 붙여 넣으세요.",
@@ -665,7 +657,6 @@ const catalog07: Record<string, string> = {
   "Popular Manga": "인기 만화",
   "Popular Movies": "인기 영화",
   "Popular Series": "인기 시리즈",
-  "Popular This Week": "이번 주 인기작",
   "Popular community addons ranked by the public directory's stars. Install anything else by URL on the Browse tab.":
     "공개 디렉터리의 별점순 인기 커뮤니티 애드온입니다. 그 밖의 애드온은 둘러보기 탭에서 URL로 설치하세요.",
   "Popular on": "인기 플랫폼",
@@ -942,7 +933,6 @@ const catalog07: Record<string, string> = {
   "Rate on stremio-addons.net": "stremio-addons.net에서 평가",
   "Rate this": "평가하기",
   "Rate this build": "이 빌드 평가",
-  "Rate this film": "이 영화 평가하기",
   "Rate this pack": "이 팩 평가",
   "Rate this theme": "이 테마 평가하기",
   "Rate {count} stars": "별 {count}개로 평가",

@@ -118,7 +118,6 @@ const catalog05: Record<string, string> = {
   "How sharp trailers play. Auto follows your connection speed, and the Watch Trailer button targets 1080p. Pick 1080p or Best (up to 4K when the source has it) to force higher. 1080p and Best merge separate video and audio with the bundled ffmpeg, so they take a beat longer to start.":
     "트레일러 재생 화질입니다. 자동은 연결 속도에 맞추며, 트레일러 보기 버튼은 1080p를 우선합니다. 더 높은 화질을 강제하려면 1080p 또는 최고 화질(소스가 지원하면 최대 4K)을 선택하세요. 1080p와 최고 화질은 내장 ffmpeg로 별도 영상과 오디오를 병합하므로 재생 시작이 조금 늦어집니다.",
   "How should the home screen read?": "홈 화면을 어떤 구성으로 표시할까요?",
-  "How should we import this folder?": "이 폴더를 어떻게 가져올까요?",
   "How solid the enhanced glass looks.": "향상된 글래스 효과의 불투명도를 설정합니다.",
   "How subtitles look during playback. Live preview below.":
     "재생 중 자막이 표시되는 방식을 설정합니다. 아래에서 실시간으로 미리 볼 수 있습니다.",
@@ -164,8 +163,6 @@ const catalog05: Record<string, string> = {
   "Iconic Long-Runners": "상징적인 장수 시리즈",
   "Identifies the song with Google Gemini (free tier, no usage cap). Get a key at":
     "Google Gemini로 노래를 식별합니다(무료 요금제, 사용량 제한 없음). 다음에서 키 받기",
-  "Identify every file by its name and pull fresh titles and artwork from TMDB.":
-    "파일 이름으로 각 파일을 식별하고 TMDB에서 최신 제목과 아트워크를 가져옵니다.",
   "Identify song": "노래 찾기",
   "Identify the current song": "현재 노래 찾기",
   "Identify this title before exporting.": "내보내기 전에 이 작품을 식별하세요.",
@@ -248,7 +245,6 @@ const catalog05: Record<string, string> = {
   "Import failed, try again": "가져오지 못했습니다. 다시 시도하세요",
   "Import folder": "폴더 가져오기",
   "Import font": "글꼴 가져오기",
-  "Import from .nfo files": ".nfo 파일에서 가져오기",
   "Import from Trakt": "Trakt에서 가져오기",
   "Import from another source": "다른 소스에서 가져오기",
   "Import from file...": "파일에서 가져오기...",
@@ -660,11 +656,7 @@ const catalog05: Record<string, string> = {
     "그래픽 카드가 영상 디코딩을 처리하게 합니다. 배터리를 절약하고 CPU 발열을 줄여 줍니다. 대부분은 자동이 적합하며, 화면이 비정상적이거나 재생이 시작되지 않을 때만 변경하세요.",
   "Letter spacing": "자간",
   "Letterboxd": "Letterboxd",
-  "Letterboxd Reviews": "Letterboxd 리뷰",
-  "Letterboxd connection": "Letterboxd 연결",
   "Letterboxd password": "Letterboxd 비밀번호",
-  "Letterboxd unavailable right now.": "현재 Letterboxd를 사용할 수 없습니다.",
-  "Letterboxd username": "Letterboxd 사용자 이름",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
     "Letterboxd, Trakt, Metacritic 및 관객 평점입니다.",
   "Letters": "문자",
@@ -690,7 +682,6 @@ const catalog05: Record<string, string> = {
   "Lights Out": "불을 끄고",
   "Like comment": "댓글 좋아요",
   "Like list": "목록 좋아요",
-  "Liked Films": "좋아요 표시한 영화",
   "Likely cam": "캠 버전 가능성",
   "Limit reached": "한도에 도달했습니다.",
   "Limited Series & Miniseries": "리미티드 시리즈 및 미니시리즈",
@@ -702,8 +693,6 @@ const catalog05: Record<string, string> = {
   "Lineups not available yet.": "아직 라인업 정보가 없습니다.",
   "Link": "링크",
   "Link Discord": "Discord 연결",
-  "Link Letterboxd and the films and lists you keep there show up right here.":
-    "Letterboxd를 연결하면 그곳에 모아 둔 영화와 목록이 바로 여기에 표시됩니다.",
   "Link Simkl and everything you watch shows up right here.":
     "Simkl을 연결하면 시청한 모든 항목이 여기에 표시됩니다.",
   "Link a title": "제목 연결",
@@ -775,7 +764,6 @@ const catalog05: Record<string, string> = {
   "Loaded {loaded} of {total} shows...": "시리즈 {total}개 중 {loaded}개 불러오는 중...",
   "Loaded {name}": "{name} 불러옴",
   "Loading": "로딩 중",
-  "Loading Letterboxd…": "Letterboxd 불러오는 중…",
   "Loading book collections…": "도서 컬렉션 불러오는 중…",
   "Loading channels…": "채널 로드 중…",
   "Loading chapter": "챕터 불러오는 중",
@@ -788,7 +776,6 @@ const catalog05: Record<string, string> = {
   "Loading extensions…": "확장 프로그램 불러오는 중…",
   "Loading favorites from other providers…": "다른 제공업체에서 즐겨찾기 불러오는 중…",
   "Loading favorites…": "즐겨찾기 불러오는 중…",
-  "Loading friends' reviews…": "친구의 리뷰 불러오는 중…",
   "Loading groups": "그룹 불러오는 중",
   "Loading history": "기록 불러오는 중",
   "Loading models…": "모델 불러오는 중…",

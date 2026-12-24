@@ -7,8 +7,6 @@ import { buildTraktHomeRows } from "@/lib/trakt/home-rails";
 import { useTrakt } from "@/lib/trakt/provider";
 import { buildSimklHomeRows } from "@/lib/simkl/home-rails";
 import { useSimkl } from "@/lib/simkl/provider";
-import { buildLetterboxdHomeRows } from "@/lib/stremboxd/home-rails";
-import { useLetterboxd } from "@/lib/stremboxd/provider";
 import { useCustomLists } from "@/lib/custom-lists";
 import { useCollectionRowsForPage } from "@/lib/page-collection-rows";
 import { useMediaFavorites, type MediaEntry } from "@/lib/media-favorites";
@@ -55,7 +53,6 @@ export function useBpExtraRows(): BpExtraRows {
   const uiLang = useUiLanguage();
   const { isConnected: traktConnected } = useTrakt();
   const { isConnected: simklConnected } = useSimkl();
-  const letterboxd = useLetterboxd();
   const classic = settings.homeMode === "classic";
 
   const animeRows = useAsyncRows(
@@ -83,33 +80,6 @@ export function useBpExtraRows(): BpExtraRows {
     settings.simklTrendingRailEnabled,
     settings.simklGranularFilters,
   ]);
-
-  const lbReady =
-    letterboxd.isActive &&
-    !(letterboxd.mode === "full" && !letterboxd.session) &&
-    !(letterboxd.mode === "public" && !letterboxd.configSegment);
-  const letterboxdRows = useAsyncRows(
-    lbReady
-      ? () =>
-          buildLetterboxdHomeRows({
-            configSegment: letterboxd.configSegment,
-            selectedCatalogs: letterboxd.selectedCatalogs,
-            hiddenCatalogs: letterboxd.hiddenCatalogs,
-            catalogOrder: letterboxd.catalogOrder,
-            session: letterboxd.session,
-            listRefs: letterboxd.listRefs,
-          })
-      : null,
-    [
-      lbReady,
-      letterboxd.configSegment,
-      letterboxd.selectedCatalogs,
-      letterboxd.hiddenCatalogs,
-      letterboxd.catalogOrder,
-      letterboxd.session,
-      letterboxd.listRefs,
-    ],
-  );
 
   const { items: favItems } = useMediaFavorites();
   const { items: localItems } = useLocalWatchlist();
@@ -165,7 +135,7 @@ export function useBpExtraRows(): BpExtraRows {
   return useMemo(
     () => ({
       before: [...listHomeRows, ...collectionHomeRows, ...pinnedRows, ...russianRows],
-      after: [...personalRows, ...traktRows, ...simklRows, ...letterboxdRows, ...animeRows],
+      after: [...personalRows, ...traktRows, ...simklRows, ...animeRows],
     }),
     [
       listHomeRows,
@@ -175,7 +145,6 @@ export function useBpExtraRows(): BpExtraRows {
       personalRows,
       traktRows,
       simklRows,
-      letterboxdRows,
       animeRows,
     ],
   );

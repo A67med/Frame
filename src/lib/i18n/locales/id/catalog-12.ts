@@ -21,8 +21,6 @@ const catalog: Record<string, string> = {
   "Your Frame account is signed in on the TV.": "Akun Frame Anda sudah masuk di TV.",
   "Your IP or device is blocked. Some providers geo restrict or limit how many devices can connect at once.":
     "IP atau perangkat Anda diblokir. Beberapa penyedia membatasi wilayah atau jumlah perangkat yang dapat terhubung sekaligus.",
-  "Your Letterboxd password": "Kata sandi Letterboxd Anda",
-  "Your Letterboxd watchlist is empty.": "Daftar tontonan Letterboxd Anda kosong.",
   "Your Lists": "Daftar Anda",
   "Your MAL Lists": "Daftar MAL Anda",
   "Your MAL: {name}": "MAL Anda: {name}",
@@ -94,7 +92,6 @@ const catalog: Record<string, string> = {
     "Wajah Anda di ruang, sesi, dan obrolan Watch Together. Ditampilkan di atas akun Stremio Anda.",
   "Your favorites": "Favorit Anda",
   "Your filters": "Filter Anda",
-  "Your folders": "Folder Anda",
   "Your friends have not shared anything yet. Activity sharing is off by default.":
     "Teman Anda belum membagikan apa pun. Berbagi aktivitas dinonaktifkan secara default.",
   "Your groups": "Grup Anda",
@@ -372,7 +369,6 @@ const catalog: Record<string, string> = {
     "pemeran utama atau pendamping utama dalam {n} judul terkenal",
   "lead roles": "peran utama",
   "left": "kiri",
-  "letterboxd.com/username/list/slug": "letterboxd.com/username/list/slug",
   "libmpv did not load, so playback falls back to HTML5 and formats like MKV may refuse to play. On Linux, install your distribution's libmpv package, then restart Frame.":
     "libmpv gagal dimuat, jadi pemutaran beralih ke HTML5 dan format seperti MKV mungkin tidak dapat diputar. Di Linux, instal paket libmpv distribusi Anda, lalu mulai ulang Frame.",
   "like": "seperti",

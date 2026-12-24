@@ -47,7 +47,6 @@ const catalog06: Record<string, string> = {
   "Match the picture quality to your computer, smooth out weak connections, and fine-tune the mpv engine with plain-language controls.":
     "컴퓨터 성능에 맞춰 화질을 조절하고, 불안정한 연결에서도 끊김을 줄이며, 알기 쉬운 설정으로 mpv 엔진을 세밀하게 조정하세요.",
   "Match this computer": "이 컴퓨터에 맞추기",
-  "Match with TMDB": "TMDB와 일치시키기",
   "Matched": "일치함",
   "Matching moments": "장면을 대조하는 중",
   "Matching the details": "세부 정보 일치 여부 확인 중",
@@ -406,9 +405,6 @@ const catalog06: Record<string, string> = {
   "Night mode gently compresses loud moments for late-night watching. Profiles take effect when the next track loads and stack with the normalizer.":
     "야간 모드는 심야 시청을 위해 큰 소리를 부드럽게 압축합니다. 프로필은 다음 트랙이 로드될 때 적용되며 음량 평준화와 함께 사용할 수 있습니다.",
   "Nightmare Maker": "악몽의 창조자",
-  "No .nfo files detected. TMDB matching is recommended.":
-    ".nfo 파일이 감지되지 않았습니다. TMDB 일치를 권장합니다.",
-  "No .nfo files here": "여기에 .nfo 파일이 없습니다",
   "No Chromecast, DLNA, or Roku devices found. Make sure your TV is on, awake, and on the same Wi-Fi.":
     "Chromecast, DLNA 또는 Roku 기기를 찾을 수 없습니다. TV가 켜져 있고 절전 모드가 아니며 동일한 Wi-Fi에 연결되어 있는지 확인하세요.",
   "No Chromecast, DLNA, or Roku devices found. Make sure your TV is on, woken up, and on the same Wi-Fi.":
@@ -425,7 +421,6 @@ const catalog06: Record<string, string> = {
   "No JavaScript. Scripts, inline handlers, and javascript: URLs are removed.":
     "JavaScript는 사용할 수 없습니다. 스크립트, 인라인 핸들러 및 javascript: URL은 삭제됩니다.",
   "No Label": "레이블 없음",
-  "No Letterboxd lists shared yet": "아직 공개된 Letterboxd 목록이 없습니다",
   "No Live TV playlists yet": "아직 Live TV 재생목록이 없습니다",
   "No PIN set.": "설정된 PIN이 없습니다.",
   "No Simkl history yet.": "아직 Simkl 시청 기록이 없습니다.",
@@ -618,8 +613,6 @@ const catalog06: Record<string, string> = {
     "아직 알림이 없습니다. 프로그램 페이지에서 시계 아이콘을 눌러 새 에피소드와 시즌 알림을 받으세요.",
   "No response": "응답 없음",
   "No results found.": "검색 결과가 없습니다.",
-  "No reviews from your friends for this film.": "이 영화에 대한 친구의 리뷰가 없습니다.",
-  "No reviews yet.": "아직 리뷰가 없습니다.",
   "No rules match your search.": "검색과 일치하는 규칙이 없습니다.",
   "No saved filters yet. Hit New filter to build one.":
     "저장된 필터가 없습니다. 새 필터를 눌러 만드세요.",
@@ -730,7 +723,6 @@ const catalog06: Record<string, string> = {
   "Not on this source": "이 소스에 없음",
   "Not out yet": "아직 공개 전",
   "Not provided": "제공되지 않음",
-  "Not rated": "평가 없음",
   "Not right?": "맞지 않나요?",
   "Not running": "실행 중이 아님",
   "Not set": "설정되지 않음",
@@ -866,8 +858,6 @@ const catalog06: Record<string, string> = {
     "기본적으로 꺼져 있습니다. 방문자가 내가 시청한 콘텐츠를 볼 수 있게 합니다",
   "Off by default. Show what you are watching right now, or your watch party, on your profile. Applies instantly":
     "기본적으로 꺼져 있습니다. 지금 시청 중인 콘텐츠나 시청 파티를 프로필에 표시합니다. 즉시 적용됩니다",
-  "Off by default. Shows your Letterboxd name, lists and film counts on your profile for anyone who visits. Manage the connection itself in Settings, Letterboxd.":
-    "기본적으로 꺼져 있습니다. 프로필을 방문하는 누구에게나 Letterboxd 이름, 목록, 영화 편수를 표시합니다. 연결 자체는 설정 → Letterboxd에서 관리하세요.",
   "Off by default. Shows your Simkl avatar, name and watch stats on your profile for anyone who visits. Manage the connection itself in Settings, Simkl.":
     "기본적으로 꺼져 있습니다. 방문자 누구나 볼 수 있도록 프로필에 Simkl 아바타, 이름 및 시청 통계를 표시합니다. 연결 자체는 설정의 Simkl에서 관리하세요.",
   "Off keeps your font, background, and canvas as a private preview.":
@@ -888,7 +878,6 @@ const catalog06: Record<string, string> = {
     "Cloudflare에서 {b1}을(를) 클릭한 다음 {b2}을(를) 찾아 {b3}을(를) 클릭합니다.",
   "On Edge": "벼랑 끝 긴장감",
   "On Hold": "보류 중",
-  "On Letterboxd": "Letterboxd 프로필",
   "On Shelf": "서재에 있음",
   "On Simkl": "Simkl에서 보기",
   "On Stremio-Addons": "Stremio-Addons에서 보기",

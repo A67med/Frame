@@ -28,7 +28,6 @@ const coverage: Record<string, string> = {
     " membuka halaman penyiapannya di browser bawaan Frame. Pilih opsi yang Anda inginkan. Saat Anda mengeklik Instal di halaman tersebut, Frame otomatis menangkap tautannya dan memperbarui addon.",
   "'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     " membuka halaman penyiapannya. Pilih opsi yang Anda inginkan, lalu salin tautan instalasi yang diberikan dan tempel di bawah untuk memperbarui addon.",
-  "+ Watchlist": "+ Daftar tontonan",
   "+{n} ep": "+{n} ep",
   "+{n} more": "+{n} lainnya",
   "+{n} more, search to find yours": "+{n} lainnya, cari untuk menemukan pilihan Anda",
@@ -314,7 +313,6 @@ const coverage: Record<string, string> = {
   "About AniList": "Tentang AniList",
   "About MyAnimeList": "Tentang MyAnimeList",
   "About Simkl": "Tentang Simkl",
-  "About Stremboxd": "Tentang Stremboxd",
   "About Trakt": "Tentang Trakt",
   "About avatar packs": "Tentang paket avatar",
   "About the same": "Kurang lebih sama",
@@ -413,7 +411,6 @@ const coverage: Record<string, string> = {
   "Add a TMDB key to load rankings": "Tambahkan kunci TMDB untuk memuat peringkat",
   "Add a few friends and their watching, ratings, and favorites land here.":
     "Tambahkan beberapa teman agar tontonan, penilaian, dan favorit mereka muncul di sini.",
-  "Add a list": "Tambah daftar",
   "Add a local folder": "Tambah folder lokal",
   "Add a movie or show to this list...": "Tambahkan film atau acara ke daftar ini...",
   "Add a playlist": "Tambah playlist",
@@ -631,7 +628,6 @@ const coverage: Record<string, string> = {
   "All of them start on. Take off the ones you do not pay for.":
     "Semuanya aktif secara default. Nonaktifkan yang tidak Anda bayar.",
   "All releases on GitHub": "Semua rilis di GitHub",
-  "All reviews": "Semua ulasan",
   "All selected": "Semua dipilih",
   "All set. Everything below came over from your phone.":
     "Semua siap. Semua yang ada di bawah ini telah dipindahkan dari ponsel Anda.",

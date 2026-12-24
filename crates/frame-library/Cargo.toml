@@ -1,0 +1,15 @@
+[package]
+name = "frame-library"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Local library scanning, sidecar matching, path probing and folder watching for Frame."
+
+[dependencies]
+notify = "8"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+walkdir = "2"
+
+[dev-dependencies]
+tempfile = "3"

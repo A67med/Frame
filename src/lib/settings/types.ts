@@ -59,18 +59,6 @@ export type ContentCategory = "anime" | "sports" | "adult";
 
 export type ContentFilters = Record<ContentCategory, boolean>;
 
-export type LetterboxdSettings = {
-  enabled: boolean;
-  mode: "public" | "full";
-  username: string;
-  encodedConfig: string;
-  selectedCatalogs: string[];
-  hiddenCatalogs: string[];
-  catalogOrder: string[];
-  showRatingsOnPosters: boolean;
-  listRefs: Array<{ id: string; name: string; owner?: string; filmCount?: number }>;
-};
-
 export interface SimklGranularFilters {
   movies: {
     plantowatch: boolean;
@@ -745,7 +733,6 @@ export type Settings = {
   pauseListStatusOnPause: boolean;
   translateTitles: boolean;
   translateDescriptions: boolean;
-  letterboxd: LetterboxdSettings;
   adSkipEnabled: boolean;
   adReportAlwaysShow: boolean;
   adReportFirstSeen: boolean;

@@ -305,8 +305,6 @@ const catalog03: Record<string, string> = {
     "Słowa rozdzielone przecinkami. Ścieżki dźwiękowe lub napisów, których nazwa zawiera którekolwiek z tych słów, są pomijane podczas automatycznego wyboru. Nadal można wybrać je ręcznie w odtwarzaczu.",
   "Commanding Range": "Imponująca wszechstronność",
   "Comments": "Komentarze",
-  "Comments and reviews on detail pages stay blurred until you reveal them, even when they are not tagged as spoilers. This one switch covers Trakt and Letterboxd.":
-    "Komentarze i recenzje na stronach szczegółów pozostają rozmyte, dopóki ich nie odsłonisz, nawet jeśli nie są oznaczone jako spoilery. Ten przełącznik obejmuje Trakt i Letterboxd.",
   "Comments are blurred until you reveal them, even if they are not tagged as spoilers.":
     "Komentarze są rozmyte, dopóki ich nie odsłonisz, nawet jeśli nie oznaczono ich jako spoilery.",
   "Common picks for a fresh setup.": "Popularne propozycje do nowej konfiguracji.",
@@ -359,12 +357,10 @@ const catalog03: Record<string, string> = {
   "Conflict": "Konflikt",
   "Congrats! Tap to view your badges.": "Gratulacje! Dotknij, aby wyświetlić swoje odznaki.",
   "Connect": "Połącz",
-  "Connect / Verify": "Połącz / zweryfikuj",
   "Connect AniList in Frame on your computer to see your lists here.":
     "Połącz AniList w Frame na komputerze, aby zobaczyć tutaj swoje listy.",
   "Connect Discord or Telegram and Frame posts a message when something you follow is about to drop. Hit Test to send yourself a sample first.":
     "Połącz konto Discord lub Telegram, a Frame wyśle wiadomość, gdy będzie zbliżać się premiera obserwowanej pozycji. Najpierw wybierz Testuj, aby wysłać sobie przykładową wiadomość.",
-  "Connect Letterboxd": "Połącz z Letterboxd",
   "Connect MyAnimeList": "Połącz z MyAnimeList",
   "Connect MyAnimeList in Frame on your computer to see your lists here.":
     "Połącz MyAnimeList w Frame na komputerze, aby zobaczyć tutaj swoje listy.",
@@ -581,8 +577,6 @@ const catalog03: Record<string, string> = {
   "Could not remove photo.": "Nie udało się usunąć zdjęcia.",
   "Could not remove your rating": "Nie udało się usunąć Twojej oceny",
   "Could not resolve hostname": "Nie udało się rozpoznać nazwy hosta",
-  "Could not resolve that Letterboxd list URL.":
-    "Nie udało się rozpoznać adresu URL tej listy Letterboxd.",
   "Could not respond to that invite.": "Nie udało się odpowiedzieć na to zaproszenie.",
   "Could not save changes.": "Nie udało się zapisać zmian.",
   "Could not save that edit.": "Nie udało się zapisać tej zmiany.",
@@ -672,8 +666,6 @@ const catalog03: Record<string, string> = {
     "Nie udało się połączyć z Frame. Sprawdź połączenie.",
   "Couldn't reach Frame. Showing this device only.":
     "Nie udało się połączyć z Frame. Wyświetlane jest tylko to urządzenie.",
-  "Couldn't reach Letterboxd. Try refreshing.":
-    "Nie udało się połączyć z Letterboxd. Spróbuj odświeżyć.",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
     "Nie udało się połączyć z MyAnimeList. Sprawdź połączenie i ponownie otwórz Big Picture.",
   "Couldn't reach MyAnimeList. Try refreshing.":

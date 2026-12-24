@@ -135,7 +135,6 @@ const catalog03: Record<string, string> = {
     "Diagnostica, correzioni manuali e opzioni che la maggior parte degli utenti non userà mai.",
   "Diagonal stripes across the fill, retro vibe.":
     "Strisce diagonali sul riempimento, atmosfera rétro.",
-  "Diary": "Diario",
   "Didn't answer": "Nessuna risposta",
   "Didn't get it? Send another code": "Non hai ricevuto il codice? Invia un altro codice",
   "Died {date}": "Data di morte: {date}",
@@ -433,7 +432,6 @@ const catalog03: Record<string, string> = {
   "Edit profile": "Modifica profilo",
   "Edit reminder": "Modifica promemoria",
   "Edit review": "Modifica recensione",
-  "Edit row": "Modifica riga",
   "Edit rule": "Modifica regola",
   "Edit the HTML and CSS by hand": "Generazione Edge TTS non riuscita",
   "Edit your profile and reorder it your way: pick a font, a background, and drag your cards into the order you like.":
@@ -476,7 +474,6 @@ const catalog03: Record<string, string> = {
   "Empty. The dials above cover what most people ever need.":
     "Vuoto. I controlli qui sopra coprono quasi tutte le esigenze.",
   "Enable Anime4K": "Abilita Anime4K",
-  "Enable Letterboxd integration": "Abilita l'integrazione con Letterboxd",
   "Enable Roku Network Access": "Abilita l'accesso alla rete su Roku",
   "Enable SVP": "Abilita SVP",
   "Enable TV navigation above to use focus navigation in the player.":
@@ -917,8 +914,6 @@ const catalog03: Record<string, string> = {
   "Folder selection is available in the Frame app":
     "La selezione delle cartelle è disponibile nell'app Frame",
   "Folders": "Cartelle",
-  "Folders Frame imported your movies and shows from. Rescan to pick up new files.":
-    "Cartelle da cui Frame ha importato film e serie. Esegui una nuova scansione per rilevare i nuovi file.",
   "Follow them out?": "Vuoi seguirli fuori?",
   "Following addon order": "Secondo l'ordine degli Add-on",
   "Font": "Carattere",
@@ -989,7 +984,6 @@ const catalog03: Record<string, string> = {
   "Found peers but no data yet. The torrent may be slow.":
     "Peer trovati, ma ancora nessun dato. Il torrent potrebbe essere lento.",
   "Found peers, no data yet": "Peer trovati, ancora nessun dato",
-  "Found {n} .nfo file in this folder.": "Trovato {n} file .nfo in questa cartella.",
   "Found {n}: {names}. Saved under the wrong id by the 0.9.65 bug, which breaks Continue Watching and Trakt marking.":
     "Trovati {n}: {names}. Sono stati salvati con l'ID errato a causa del bug della versione 0.9.65, compromettendo Continua a guardare e i contrassegni di Trakt.",
   "Found {n}: {names}. These are saved under the wrong id, which breaks Continue Watching and Trakt marking.":
@@ -1075,8 +1069,6 @@ const catalog03: Record<string, string> = {
   "Full details": "Dettagli completi",
   "Full hero banner": "Banner principale completo",
   "Full list": "Lista completa",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Frame never stores it.":
-    "La modalità completa accede con la tua password Letterboxd e sblocca anche il diario, l'attività degli amici e le tue valutazioni personali. La password viene inviata solo a Stremboxd per ottenere un token; Frame non la memorizza mai.",
   "Full mode — diary, friends & ratings enabled":
     "Modalità completa: diario, amici e valutazioni abilitati",
   "Full quality frames": "Fotogrammi a qualità piena",

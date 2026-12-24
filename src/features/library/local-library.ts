@@ -12,6 +12,12 @@ import {
   removedLocalPaths,
   restoreLocalPaths,
 } from "@/features/library/local-library/removals";
+import {
+  isEntryAvailable,
+  mergeRebuilt,
+  setUnavailableFolders,
+  uniqueId,
+} from "@/features/library/local-library/entry-state";
 
 const KEY = "harbor.library.local.v1";
 const subs = new Set<() => void>();
@@ -44,6 +50,20 @@ export type LocalEntry = {
   localArt?: { poster?: string; logo?: string; backdrop?: string };
   /** External subtitle sidecars found beside this exact video file. */
   subtitlePaths?: string[];
+  /** Last change of the file in milliseconds; absent before v0.7. */
+  modified?: number | null;
+  /** Size and sampled content, which survive a rename or a move. */
+  fingerprint?: string | null;
+  /** Newest change of the .nfo files this entry was built from. */
+  nfoModified?: number | null;
+  /** The user chose this title; scans never replace it. */
+  matchLocked?: boolean;
+  /** The user set the season and episode; the filename no longer decides. */
+  episodeLocked?: boolean;
+  /** When a scan found the file gone. The entry and its history stay. */
+  missingSince?: number | null;
+  /** TMDB could not be asked yet, for example because the PC was offline. */
+  pendingMatch?: boolean;
 };
 
 // Parsing the whole library out of localStorage on every read is O(n) per call,
@@ -59,6 +79,7 @@ let persistQueue = Promise.resolve();
 
 function normalizeEntries(entries: LocalEntry[]): LocalEntry[] {
   return entries.map((entry) => {
+    if (entry.episodeLocked || entry.matchLocked) return entry;
     const parsed = parseFilename(entry.filename);
     if (parsed.type !== "show" || parsed.season == null || parsed.episode == null) return entry;
     if (
@@ -190,6 +211,7 @@ export function localShowEpisodes(show: {
   const wantTitle = (show.title ?? "").trim().toLowerCase();
   return read()
     .filter((e) => {
+      if (!isEntryAvailable(e)) return false;
       if (e.type !== "show" || e.season == null || e.episode == null) return false;
       if (wantImdb) return e.imdbId === wantImdb;
       return !!wantTitle && e.title.trim().toLowerCase() === wantTitle;
@@ -213,18 +235,23 @@ export function findLocalEpisode(
   );
 }
 
-export function addLocalEntries(entries: LocalEntry[], restoreRemoved = false): number {
+export function addLocalEntries(entries: LocalEntry[]): number {
   if (entries.length === 0) return 0;
   let added = 0;
   write((existing) => {
-    // Only an explicit Add folder import restores removals, never a refresh.
-    if (restoreRemoved) restoreLocalPaths(entries.map((entry) => entry.path));
     const removed = removedLocalPaths();
     const accepted = entries.filter((entry) => !removed.has(localPathKey(entry.path)));
     added = accepted.length;
     if (!added) return existing;
-    const byPath = new Map(existing.map((e) => [e.path, e]));
-    for (const e of accepted) byPath.set(e.path, e);
+    const byPath = new Map(existing.map((e) => [localPathKey(e.path), e]));
+    const ids = new Set(existing.map((e) => e.id));
+    for (const e of accepted) {
+      const key = localPathKey(e.path);
+      const known = byPath.get(key);
+      const next = known ? mergeRebuilt(known, e) : { ...e, id: uniqueId(e.id, ids) };
+      ids.add(next.id);
+      byPath.set(key, next);
+    }
     return Array.from(byPath.values()).sort((a, b) => b.addedAt - a.addedAt);
   });
   return added;
@@ -244,6 +271,35 @@ export function removeLocalFolder(folder: string): void {
     );
     return entries.filter((entry) => entry.folder !== folder);
   });
+}
+
+/** Takes entries out without remembering their paths, so a later scan may add them again. */
+export function dropLocalEntries(ids: ReadonlySet<string>): void {
+  if (ids.size === 0) return;
+  write((entries) => entries.filter((entry) => !ids.has(entry.id)));
+}
+
+/** Applies one change per entry in a single write. */
+export function patchLocalEntries(patches: ReadonlyMap<string, Partial<LocalEntry>>): void {
+  if (patches.size === 0) return;
+  write((entries) => {
+    let changed = false;
+    const next = entries.map((entry) => {
+      const patch = patches.get(entry.id);
+      if (!patch) return entry;
+      changed = true;
+      return { ...entry, ...patch };
+    });
+    return changed ? next : entries;
+  });
+}
+
+/** Folders whose drive is not connected; their titles stay listed but cannot be played. */
+export function setUnavailableLibraryFolders(folders: readonly string[]): void {
+  if (!setUnavailableFolders(folders)) return;
+  if (cache) cache = [...cache];
+  generation += 1;
+  notify();
 }
 
 export function updateLocalEntry(id: string, patch: Partial<LocalEntry>): void {
@@ -276,6 +332,7 @@ export function findLocalMovie(tmdbId?: number | null, imdbId?: string | null): 
     read().find(
       (e) =>
         e.type === "movie" &&
+        isEntryAvailable(e) &&
         ((tmdbId != null && e.tmdbId === tmdbId) || (imdbId != null && e.imdbId === imdbId)),
     ) ?? null
   );
@@ -291,6 +348,7 @@ export function findLocalEpisodeByIds(
     read().find(
       (e) =>
         e.type === "show" &&
+        isEntryAvailable(e) &&
         episodeSpanContains(
           { ...e, episodeEnd: e.episodeEnd ?? parseEpisodeSpan(e.filename)?.episodeEnd },
           season,
@@ -310,6 +368,7 @@ export function findLocalSeriesEpisodes(
     .filter(
       (e) =>
         e.type === "show" &&
+        isEntryAvailable(e) &&
         ((tmdbId != null && e.tmdbId === tmdbId) || (imdbId != null && e.imdbId === imdbId)),
     )
     .sort((a, b) => (a.season ?? 0) - (b.season ?? 0) || (a.episode ?? 0) - (b.episode ?? 0));
@@ -421,6 +480,10 @@ export function isVideoFile(name: string): boolean {
   return VIDEO_EXTS.has(ext);
 }
 
+/** Any of the types a folder can be told to include, not only the default ones. */
+const VIDEO_EXT_RX =
+  /\.(mkv|mp4|m4v|mov|avi|wmv|webm|ts|m2ts|mts|mpg|mpeg|m2v|flv|ogv|ogm|vob|3gp|divx|asf|rmvb|rm|iso|wtv|dvr-ms|f4v|mxf)$/i;
+
 const NOISE = [
   "1080p",
   "720p",
@@ -475,7 +538,7 @@ export type ParsedFilename = {
 };
 
 export function parseFilename(filename: string): ParsedFilename {
-  const stem = filename.replace(/\.(mkv|mp4|m4v|mov|avi|wmv|webm|ts|m2ts|mpg|mpeg|flv|ogv)$/i, "");
+  const stem = filename.replace(VIDEO_EXT_RX, "");
   const span = parseEpisodeSpan(stem);
   const tv = stem.match(TV_RX);
   const extras = !span && !tv ? stem.match(EXTRAS_RX) : null;

@@ -36,7 +36,11 @@ for (const dir of forbiddenDirs) {
 }
 
 // 2. Required modern crate directories
-const requiredCrates = ["crates/frame-core/Cargo.toml", "crates/frame-install-recovery/Cargo.toml"];
+const requiredCrates = [
+  "crates/frame-core/Cargo.toml",
+  "crates/frame-install-recovery/Cargo.toml",
+  "crates/frame-library/Cargo.toml",
+];
 
 for (const crate of requiredCrates) {
   if (!fs.existsSync(path.join(rootDir, crate))) {

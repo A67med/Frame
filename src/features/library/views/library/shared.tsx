@@ -24,7 +24,6 @@ export type Tab =
   | "trakt"
   | "anilist"
   | "simkl"
-  | "letterboxd"
   | "mal";
 
 export type TypeKey = "all" | "movie" | "series";

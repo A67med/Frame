@@ -421,7 +421,6 @@ const pluralForms: Record<string, readonly [string, string]> = {
   "Search {n} favorites": ["Pesquisar {n} favorito", "Pesquisar {n} favoritos"],
   "Searching {count} sources…": ["Buscando {count} fonte…", "Buscando {count} fontes…"],
   "Show {n} more addons": ["Mostrar mais {n} addon", "Mostrar mais {n} addons"],
-  "Show {n} more reviews": ["Mostrar mais {n} avaliação", "Mostrar mais {n} avaliações"],
   "Up {n} spots this week": ["Subiu {n} posição nesta semana", "Subiu {n} posições nesta semana"],
   "View all {n} winners": ["Ver {n} vencedor", "Ver todos os {n} vencedores"],
   "You've reached the end · {count} titles": [

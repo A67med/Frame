@@ -353,7 +353,6 @@ const catalog09: Record<string, string> = {
   "Show me more like this": "비슷한 작품 더 보기",
   "Show more": "더 보기",
   "Show more chapters": "챕터 더 보기",
-  "Show my rating on movie posters": "영화 포스터에 내 평점 표시",
   "Show off your taste": "취향 뽐내기",
   "Show off. [b]bold[/b], [color=gold]color[/color], [youtube]link[/youtube], [img]https://...[/img] and more.":
     "마음껏 꾸며 보세요. [b]굵게[/b], [color=gold]색상[/color], [youtube]링크[/youtube], [img]https://...[/img] 등을 사용할 수 있습니다.",
@@ -428,7 +427,6 @@ const catalog09: Record<string, string> = {
   "Show your AniList profile picture as your Frame avatar.":
     "AniList 프로필 사진을 Frame 아바타로 표시합니다.",
   "Show your Frame profile picture on the community": "커뮤니티에 Frame 프로필 사진 표시",
-  "Show your Letterboxd card": "Letterboxd 카드 표시",
   "Show your Simkl card": "Simkl 카드 표시",
   "Show your favourite games, books and music on your profile":
     "프로필에 좋아하는 게임, 책, 음악을 표시하세요",
@@ -441,9 +439,6 @@ const catalog09: Record<string, string> = {
   "Show {n} more addons": "애드온 {n}개 더 표시",
   "Show {n} more addons#few": "애드온 {n}개 더 보기#few",
   "Show {n} more addons#one": "애드온 {n}개 더 보기#one",
-  "Show {n} more reviews": "리뷰 {n}개 더 보기",
-  "Show {n} more reviews#few": "리뷰 {n}개 더 보기#few",
-  "Show {n} more reviews#one": "리뷰 {n}개 더 보기#one",
   "Showcase": "쇼케이스",
   "Showing all sources.": "모든 소스를 표시합니다.",
   "Showing first {n1} of {n2} channels. Use search or a category to narrow down.":
@@ -481,8 +476,6 @@ const catalog09: Record<string, string> = {
     "카드에 에피소드 줄거리를 표시합니다. 숨기려면 이 옵션을 끄세요.",
   "Shows the stream list every time.": "항상 스트림 목록을 표시합니다.",
   "Shows titles suitable up to age {age}.": "{age}세 이하에게 적합한 콘텐츠를 표시합니다.",
-  "Shows your Letterboxd catalogs on the home page and a Letterboxd panel on film pages.":
-    "홈 페이지에 Letterboxd 카탈로그를, 영화 페이지에 Letterboxd 패널을 표시합니다.",
   "Showtime": "상영 시간",
   "Shrink": "축소",
   "Shudder": "Shudder",

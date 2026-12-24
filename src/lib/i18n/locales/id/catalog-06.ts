@@ -188,9 +188,6 @@ const catalog: Record<string, string> = {
     "Mode malam mengurangi momen bersuara keras secara halus agar nyaman ditonton larut malam. Profil mulai berlaku saat trek berikutnya dimuat dan digunakan bersama normalizer.",
   "Nightmare Maker": "Pembuat Mimpi Buruk",
   "No": "Tidak",
-  "No .nfo files detected. TMDB matching is recommended.":
-    "Tidak ada file .nfo yang terdeteksi. Pencocokan TMDB disarankan.",
-  "No .nfo files here": "Tidak ada file .nfo di sini",
   "No Chromecast, DLNA, or Roku devices found. Make sure your TV is on, awake, and on the same Wi-Fi.":
     "Tidak ada perangkat Chromecast, DLNA, atau Roku yang ditemukan. Pastikan TV Anda menyala, tidak dalam mode tidur, dan terhubung ke Wi-Fi yang sama.",
   "No Chromecast, DLNA, or Roku devices found. Make sure your TV is on, woken up, and on the same Wi-Fi.":
@@ -208,7 +205,6 @@ const catalog: Record<string, string> = {
   "No JavaScript. Scripts, inline handlers, and javascript: URLs are removed.":
     "Tanpa JavaScript. Skrip, pengendali inline, dan URL javascript: akan dihapus.",
   "No Label": "Tanpa Label",
-  "No Letterboxd lists shared yet": "Belum ada daftar Letterboxd yang dibagikan",
   "No Live TV playlists yet": "Belum ada playlist TV Langsung",
   "No PIN set.": "Belum ada PIN yang ditetapkan.",
   "No PiP session. Closing.": "Tidak ada sesi PiP. Menutup.",
@@ -409,8 +405,6 @@ const catalog: Record<string, string> = {
     "Belum ada pengingat. Gunakan ikon jam di halaman acara untuk mendapat pemberitahuan tentang episode dan musim baru.",
   "No response": "Tidak ada respons",
   "No results found.": "Hasil tidak ditemukan.",
-  "No reviews from your friends for this film.": "Tidak ada ulasan dari teman Anda untuk film ini.",
-  "No reviews yet.": "Belum ada ulasan.",
   "No rules match your search.": "Tidak ada aturan yang cocok dengan pencarian Anda.",
   "No saved filters yet. Hit New filter to build one.":
     "Belum ada filter tersimpan. Klik Filter baru untuk membuatnya.",
@@ -527,7 +521,6 @@ const catalog: Record<string, string> = {
   "Not out yet": "Belum dirilis",
   "Not provided": "Tidak diberikan",
   "Not quit without long notice": "Tidak berhenti tanpa pemberitahuan jauh-jauh hari",
-  "Not rated": "Belum dinilai",
   "Not right?": "Bukan?",
   "Not running": "Tidak berjalan",
   "Not set": "Belum diatur",
@@ -667,8 +660,6 @@ const catalog: Record<string, string> = {
     "Nonaktif secara default. Izinkan pengunjung melihat apa yang telah Anda tonton",
   "Off by default. Show what you are watching right now, or your watch party, on your profile. Applies instantly":
     "Nonaktif secara default. Tampilkan apa yang sedang Anda tonton atau pesta menonton Anda di profil. Berlaku seketika",
-  "Off by default. Shows your Letterboxd name, lists and film counts on your profile for anyone who visits. Manage the connection itself in Settings, Letterboxd.":
-    "Nonaktif secara default. Menampilkan nama, daftar, dan jumlah film Letterboxd Anda di profil kepada semua pengunjung. Kelola koneksinya di Pengaturan, Letterboxd.",
   "Off by default. Shows your Simkl avatar, name and watch stats on your profile for anyone who visits. Manage the connection itself in Settings, Simkl.":
     "Nonaktif secara default. Menampilkan avatar, nama, dan statistik tontonan Simkl Anda di profil kepada semua pengunjung. Kelola koneksinya di Pengaturan, Simkl.",
   "Off keeps your font, background, and canvas as a private preview.":
@@ -690,7 +681,6 @@ const catalog: Record<string, string> = {
     "Di Cloudflare, klik {b1}, lalu cari {b2} dan klik {b3}.",
   "On Edge": "Di Edge",
   "On Hold": "Ditunda",
-  "On Letterboxd": "Di Letterboxd",
   "On Shelf": "Di Rak",
   "On Simkl": "Di Simkl",
   "On Stremio-Addons": "Di Stremio-Addons",
@@ -820,7 +810,6 @@ const catalog: Record<string, string> = {
     "Buka Frame di desktop untuk memverifikasi kepemilikan melalui browser Anda.",
   "Open Frame's settings outside playback.": "Buka Pengaturan Frame di luar Pemutaran.",
   "Open Languages": "Buka Bahasa",
-  "Open Letterboxd profile": "Buka profil Letterboxd",
   "Open Library settings": "Buka Pengaturan perpustakaan",
   "Open MAL profile": "Buka profil MAL",
   "Open MyAnimeList again": "Buka MyAnimeList lagi",
@@ -865,7 +854,6 @@ const catalog: Record<string, string> = {
   "Open library": "Buka perpustakaan",
   "Open on AniList": "Buka di AniList",
   "Open on IMDb": "Buka di IMDb",
-  "Open on Letterboxd": "Buka di Letterboxd",
   "Open on Trakt": "Buka di Trakt",
   "Open on computer": "Buka di komputer",
   "Open or close the episode panel.": "Buka atau tutup panel episode.",

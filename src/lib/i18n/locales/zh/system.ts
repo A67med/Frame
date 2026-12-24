@@ -270,9 +270,6 @@ const system: Record<string, string> = {
   "Default app cache folder": "默认应用缓存文件夹",
   "Export failed: {reason}": "导出失败：{reason}",
   "Exported {ok}, {fail} failed": "已导出 {ok} 个，{fail} 个失败",
-  "Found {n} .nfo file in this folder.": "在此文件夹中找到 {n} 个 .nfo 文件。",
-  "Identify every file by its name and pull fresh titles and artwork from TMDB.":
-    "根据文件名识别每个文件，并从 TMDB 获取最新标题和图片。",
   "Lock to season server": "锁定到本季服务器",
   "Network": "电视网",
   "OpenRouter API key (sk-or-...)": "OpenRouter API 密钥（sk-or-...）",
@@ -338,7 +335,6 @@ const system: Record<string, string> = {
     "连接到电视所在的同一网络，而不是访客网络。",
   "Leave setup": "退出设置流程",
   "Leave setup?": "退出设置流程？",
-  "Letterboxd connection": "Letterboxd 连接",
   "Loads a backup file and restores exactly what it contains, without touching the rest of your setup. Your Stremio sign-in on this device stays as is.":
     "加载备份文件，并完全按其内容恢复，不影响其他设置。此设备上的 Stremio 登录状态保持不变。",
   "Lost the connection to your TV. Reconnecting.": "与电视的连接已断开，正在重新连接。",

@@ -968,7 +968,6 @@ const coverage: Record<string, string> = {
   "Preparing narration audio": "Przygotowywanie dźwięku narracji",
   "Refresh interval in days": "Częstotliwość odświeżania w dniach",
   "Refresh policy": "Zasady odświeżania",
-  "Remove folder?": "Usunąć folder?",
   "Remove server": "Usuń serwer",
   "Remove {name}?": "Usunąć {name}?",
   "Save and sync": "Zapisz i synchronizuj",

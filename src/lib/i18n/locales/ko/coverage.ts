@@ -483,7 +483,6 @@ const coverage: Record<string, string> = {
     "의 설정 페이지를 Frame 내장 브라우저에서 엽니다. 옵션을 선택하세요. 해당 페이지에서 설치를 클릭하면 Frame가 링크를 자동으로 감지하여 애드온을 업데이트합니다.",
   "'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     "의 설정 페이지입니다. 옵션을 선택한 다음, 제공되는 설치 링크를 복사하여 아래에 붙여 넣으면 애드온이 업데이트됩니다.",
-  "+ Watchlist": "+ 관심 목록",
   "+{count} more": "외 {count}개",
   "+{n} ep": "에피소드 +{n}개",
   "+{n} more": "외 {n}개",

@@ -1,1 +1,1 @@
-pub(crate) mod scan;
+pub mod commands;

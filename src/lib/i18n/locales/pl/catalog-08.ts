@@ -228,9 +228,6 @@ const catalog08: Record<string, string> = {
   "Night mode gently compresses loud moments for late-night watching. Profiles take effect when the next track loads and stack with the normalizer.":
     "Tryb nocny łagodnie kompresuje głośne momenty podczas oglądania późną porą. Profile zaczynają działać po wczytaniu następnej ścieżki i łączą się z normalizatorem.",
   "Nightmare Maker": "Twórca koszmarów",
-  "No .nfo files detected. TMDB matching is recommended.":
-    "Nie wykryto plików .nfo. Zalecane jest dopasowanie przez TMDB.",
-  "No .nfo files here": "Brak plików .nfo",
   "No Chromecast, DLNA, or Roku devices found. Make sure your TV is on, awake, and on the same Wi-Fi.":
     "Nie znaleziono urządzeń Chromecast, DLNA ani Roku. Upewnij się, że telewizor jest włączony, aktywny i połączony z tą samą siecią Wi-Fi.",
   "No Chromecast, DLNA, or Roku devices found. Make sure your TV is on, woken up, and on the same Wi-Fi.":
@@ -246,7 +243,6 @@ const catalog08: Record<string, string> = {
   "No JavaScript. Scripts, inline handlers, and javascript: URLs are removed.":
     "Bez JavaScriptu. Skrypty, procedury obsługi zdarzeń w kodzie i adresy URL javascript: są usuwane.",
   "No Label": "Bez etykiety",
-  "No Letterboxd lists shared yet": "Nie udostępniono jeszcze żadnych list Letterboxd",
   "No Live TV playlists yet": "Brak playlist telewizji na żywo",
   "No PIN set.": "Nie ustawiono PIN-u.",
   "No PiP session. Closing.": "Brak sesji PiP. Zamykanie.",
@@ -447,8 +443,6 @@ const catalog08: Record<string, string> = {
     "Nie masz jeszcze przypomnień. Użyj ikony zegara na stronie serialu, aby otrzymywać powiadomienia o nowych odcinkach i sezonach.",
   "No response": "Brak odpowiedzi",
   "No results found.": "Nie znaleziono wyników.",
-  "No reviews from your friends for this film.": "Żaden ze znajomych nie zrecenzował tego filmu.",
-  "No reviews yet.": "Nie ma jeszcze żadnych recenzji.",
   "No rules match your search.": "Żadne reguły nie pasują do wyszukiwania.",
   "No saved filters yet. Hit New filter to build one.":
     "Nie ma jeszcze zapisanych filtrów. Kliknij Nowy filtr, aby utworzyć pierwszy.",
@@ -557,7 +551,6 @@ const catalog08: Record<string, string> = {
   "Not on this source": "Niedostępne w tym źródle",
   "Not out yet": "Jeszcze bez premiery",
   "Not provided": "Nie podano",
-  "Not rated": "Brak oceny",
   "Not right?": "Coś się nie zgadza?",
   "Not running": "Nie działa",
   "Not set": "Nie ustawiono",
@@ -688,8 +681,6 @@ const catalog08: Record<string, string> = {
     "Domyślnie wyłączone. Pozwól odwiedzającym zobaczyć, co ostatnio oglądasz",
   "Off by default. Show what you are watching right now, or your watch party, on your profile. Applies instantly":
     "Domyślnie wyłączone. Pokazuj w profilu, co oglądasz w tej chwili lub w jakim wspólnym seansie uczestniczysz. Zmiana obowiązuje natychmiast",
-  "Off by default. Shows your Letterboxd name, lists and film counts on your profile for anyone who visits. Manage the connection itself in Settings, Letterboxd.":
-    "Domyślnie wyłączone. Pokazuje nazwę, listy i liczbę filmów z Letterboxd na Twoim profilu każdej odwiedzającej go osobie. Samym połączeniem możesz zarządzać w Ustawieniach, w sekcji Letterboxd.",
   "Off by default. Shows your Simkl avatar, name and watch stats on your profile for anyone who visits. Manage the connection itself in Settings, Simkl.":
     "Domyślnie wyłączone. Pokazuje awatar, nazwę i statystyki oglądania z Simkl na Twoim profilu każdej odwiedzającej go osobie. Samym połączeniem możesz zarządzać w Ustawieniach, w sekcji Simkl.",
   "Off keeps your font, background, and canvas as a private preview.":
@@ -710,7 +701,6 @@ const catalog08: Record<string, string> = {
     "W Cloudflare kliknij {b1}, następnie znajdź {b2} i kliknij {b3}.",
   "On Edge": "Na krawędzi",
   "On Hold": "Wstrzymane",
-  "On Letterboxd": "Na Letterboxd",
   "On Shelf": "Na półce",
   "On Simkl": "W Simkl",
   "On Stremio-Addons": "W Stremio-Addons",

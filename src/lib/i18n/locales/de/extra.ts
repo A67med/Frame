@@ -7,7 +7,6 @@ const extra: Record<string, string> = {
   "Anchor Selection": "Ankerauswahl",
   "Any source": "Beliebige Quelle",
   "Asking AI…": "KI wird gefragt…",
-  "Average Letterboxd rating out of 5.": "Durchschnittliche Letterboxd-Bewertung von 5 Punkten.",
   "Backdrop size": "Hintergrundbildgröße",
   "Build a named filter once, then apply it in the source picker to hide everything that doesn't match. Each filter ANDs its dimensions and ignores any you leave blank.":
     "Erstelle einmal einen benannten Filter und wende ihn dann in der Quellenauswahl an, um alles auszublenden, was nicht passt. Jeder Filter verknüpft seine Kriterien mit UND und ignoriert alle leer gelassenen Kriterien.",
@@ -21,7 +20,7 @@ const extra: Record<string, string> = {
   "Detail pages show every available rating regardless of the card score toggles below. Turn this off to hide ratings on detail pages too.":
     "Detailseiten zeigen unabhängig von den unten stehenden Schaltern für Kartenbewertungen alle verfügbaren Bewertungen. Deaktiviere dies, um Bewertungen auch auf Detailseiten auszublenden.",
   "Download anime diagnostics": "Anime-Diagnosedaten herunterladen",
-  Easy: "Einfach",
+  "Easy": "Einfach",
   "Exit sync mode": "Synchronisierungsmodus beenden",
   "Falls back to the TMDB rating only when a title has no IMDb score yet (mostly brand-new or unreleased). Off by default so cards prefer IMDb.":
     "Verwendet die TMDB-Bewertung nur dann ersatzweise, wenn ein Titel noch keine IMDb-Wertung hat (meist ganz neue oder unveröffentlichte Titel). Standardmäßig deaktiviert, damit Karten IMDb bevorzugen.",
@@ -41,7 +40,7 @@ const extra: Record<string, string> = {
     "Metascore (0-100), farblich grün / gelb / rot.",
   "Mirror plays + ratings to Trakt.tv. Uses Trakt's device flow: enter a short code in your browser.":
     "Wiedergaben und Bewertungen mit Trakt.tv synchronisieren. Verwendet den Geräteablauf von Trakt: Gib einen kurzen Code in deinem Browser ein.",
-  Next: "Weiter",
+  "Next": "Weiter",
   "No corrupted anime found. You're clean.": "Kein beschädigter Anime gefunden. Alles sauber.",
   "Pick a list to view it.": "Wähle eine Liste aus, um sie anzusehen.",
   "Pick a source once and Frame keeps playing the rest of that season from the same release, no re-picking. Works best with a debrid season pack. Skipped for anime.":
@@ -50,7 +49,7 @@ const extra: Record<string, string> = {
     "Starte die Wiedergabe und tippe dann an zwei Stellen auf die gehörte Zeile (einmal früh, einmal spät), um die Abweichung zu korrigieren.",
   "Plays + ratings sync from Frame to Trakt.tv.":
     "Wiedergaben und Bewertungen werden von Frame zu Trakt.tv synchronisiert.",
-  Previous: "Zurück",
+  "Previous": "Zurück",
   "Refresh list": "Liste aktualisieren",
   "Reset offset": "Versatz zurücksetzen",
   "Reset offset to 0": "Versatz auf 0 zurücksetzen",
@@ -82,7 +81,7 @@ const extra: Record<string, string> = {
   "Sign in to Stremio first. This reads the active profile's library.":
     "Melde dich zuerst bei Stremio an. Dadurch wird die Mediathek des aktiven Profils gelesen.",
   "TMDB Rating": "TMDB-Bewertung",
-  TVDB: "TVDB",
+  "TVDB": "TVDB",
   "TVDB order": "TVDB-Reihenfolge",
   "Tap a line to jump there, then nudge until the subtitles match what you hear.":
     "Tippe auf eine Zeile, um dorthin zu springen, und verschiebe die Untertitel dann, bis sie zum Gehörten passen.",
@@ -103,7 +102,7 @@ const extra: Record<string, string> = {
   "Undo last anchor": "Letzten Anker rückgängig machen",
   "Used to lift Time's Up and to leave the kids space.":
     "Wird verwendet, um Time's Up aufzuheben und den Kinderbereich zu verlassen.",
-  Votes: "Stimmen",
+  "Votes": "Stimmen",
   "Waiting for Trakt…": "Warten auf Trakt…",
   "Watchlist badge": "Merklisten-Abzeichen",
   "We opened {url} in your browser. Enter the code below.":

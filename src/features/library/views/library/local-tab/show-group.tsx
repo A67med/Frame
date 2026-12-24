@@ -16,7 +16,8 @@ import { localGroupKey, sortVersions } from "@/features/library/local-library/ve
 import { useView } from "@/app/navigation/view";
 import { useT } from "@/lib/i18n";
 import { LocalBadge } from "@/components/local-badge";
-import { CardIconButton, type LocalCardProps } from "./card-actions";
+import { isEntryAvailable } from "@/features/library/local-library/entry-state";
+import { CardIconButton, UnavailableBadge, type LocalCardProps } from "./card-actions";
 import { episodeLabel, localPlayerSrc } from "@/features/library/local-library/player-src";
 import { openLocalEpisodes } from "@/features/player/engine/local-episodes-modal";
 import { useLocalPoster } from "./use-local-poster";
@@ -80,6 +81,7 @@ function ShowGroupCardImpl({
   onFixMatch,
   onExport,
   onOpenDetail,
+  onUnavailable,
 }: { head: LocalEntry; episodes: LocalEntry[]; isSelected: boolean } & LocalCardProps) {
   const t = useT();
   const { openPlayer } = useView();
@@ -87,11 +89,16 @@ function ShowGroupCardImpl({
   const poster = useLocalPoster(head);
   const episodeIds = useMemo(() => episodes.map((e) => e.id), [episodes]);
   const needsReview = episodes.some((e) => e.needsReview);
+  const playable = episodes.some(isEntryAvailable);
   const countLabel =
     episodes.length === 1 ? t("1 episode") : t("{n} episodes", { n: episodes.length });
   const onActivate = (range = false) => {
     if (selectMode) {
       onToggleSelect(episodeIds, range);
+      return;
+    }
+    if (!playable) {
+      onUnavailable(head);
       return;
     }
     openLocalEpisodes({
@@ -133,7 +140,8 @@ function ShowGroupCardImpl({
           <ListVideo size={11} strokeWidth={2.2} />
           {episodes.length}
         </span>
-        {needsReview && !selectMode && (
+        {!playable && !selectMode && <UnavailableBadge entry={head} />}
+        {needsReview && playable && !selectMode && (
           <span className="absolute bottom-2 start-2 inline-flex items-center gap-1 rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-black">
             <AlertTriangle size={9} strokeWidth={2.6} />
             {t("review")}

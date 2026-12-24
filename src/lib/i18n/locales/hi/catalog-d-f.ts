@@ -157,7 +157,6 @@ const catalogDF: Record<string, string> = {
   "Diagnostics, manual overrides, things most users never need.":
     "डायग्नोस्टिक्स, मैन्युअल ओवरराइड और ऐसी चीज़ें जिनकी ज़्यादातर उपयोगकर्ताओं को कभी ज़रूरत नहीं पड़ती।",
   "Diagonal stripes across the fill, retro vibe.": "भराव पर तिरछी धारियाँ, रेट्रो अंदाज़।",
-  "Diary": "डायरी",
   "Didn't answer": "जवाब नहीं दिया",
   "Didn't catch that": "समझ नहीं आया",
   "Didn't get it? Send another code": "कोड नहीं मिला? दूसरा कोड भेजें",
@@ -468,7 +467,6 @@ const catalogDF: Record<string, string> = {
   "Edit profile": "प्रोफ़ाइल संपादित करें",
   "Edit reminder": "रिमाइंडर संपादित करें",
   "Edit review": "समीक्षा संपादित करें",
-  "Edit row": "पंक्ति संपादित करें",
   "Edit rule": "नियम संपादित करें",
   "Edit the HTML and CSS by hand": "HTML और CSS को हाथ से एडिट करें",
   "Edit theme": "थीम एडिट करें",
@@ -513,7 +511,6 @@ const catalogDF: Record<string, string> = {
     "खाली। ऊपर दिए गए डायल अधिकतर लोगों की सभी ज़रूरतें पूरी करते हैं।",
   "Enable": "चालू करें",
   "Enable Anime4K": "Anime4K सक्षम करें",
-  "Enable Letterboxd integration": "Letterboxd इंटीग्रेशन सक्षम करें",
   "Enable Roku Network Access": "Roku नेटवर्क एक्सेस चालू करें",
   "Enable SVP": "SVP सक्षम करें",
   "Enable TV navigation above to use focus navigation in the player.":
@@ -965,8 +962,6 @@ const catalogDF: Record<string, string> = {
   "Folder": "फ़ोल्डर",
   "Folder selection is available in the Frame app": "फ़ोल्डर चुनने की सुविधा Frame ऐप में उपलब्ध है",
   "Folders": "फ़ोल्डर",
-  "Folders Frame imported your movies and shows from. Rescan to pick up new files.":
-    "वे फ़ोल्डर जिनसे Frame ने आपकी फ़िल्में और शो इंपोर्ट किए हैं। नई फ़ाइलें शामिल करने के लिए फिर से स्कैन करें।",
   "Follow them out?": "उनकी साइट पर जाएँ?",
   "Following addon order": "ऐडऑन क्रम के अनुसार",
   "Font": "फ़ॉन्ट",
@@ -1036,7 +1031,6 @@ const catalogDF: Record<string, string> = {
   "Found peers but no data yet. The torrent may be slow.":
     "पीयर मिले, लेकिन अभी कोई डेटा नहीं। टोरेंट धीमा हो सकता है।",
   "Found peers, no data yet": "पीयर मिले, अभी कोई डेटा नहीं",
-  "Found {n} .nfo file in this folder.": "इस फ़ोल्डर में {n} .nfo फ़ाइल मिली।",
   "Found {n}: {names}. Saved under the wrong id by the 0.9.65 bug, which breaks Continue Watching and Trakt marking.":
     "{n} मिले: {names}। 0.9.65 बग के कारण गलत id के तहत सहेजे गए, जिससे देखना जारी रखें और Trakt मार्किंग काम नहीं करते।",
   "Found {n}: {names}. These are saved under the wrong id, which breaks Continue Watching and Trakt marking.":
@@ -1124,8 +1118,6 @@ const catalogDF: Record<string, string> = {
   "Full details": "पूरी जानकारी",
   "Full hero banner": "पूरा हीरो बैनर",
   "Full list": "पूरी सूची",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Frame never stores it.":
-    "फ़ुल मोड में अपने Letterboxd पासवर्ड से साइन इन करने पर आपकी डायरी, दोस्तों की गतिविधि और निजी रेटिंग भी अनलॉक हो जाती हैं। टोकन पाने के लिए आपका पासवर्ड केवल Stremboxd को भेजा जाता है; Frame इसे कभी स्टोर नहीं करता।",
   "Full mode — diary, friends & ratings enabled": "फ़ुल मोड - डायरी, दोस्त और रेटिंग चालू",
   "Full quality frames": "पूरी क्वालिटी वाले फ़्रेम",
   "Full quality hero image": "पूरी क्वालिटी वाली हीरो इमेज",

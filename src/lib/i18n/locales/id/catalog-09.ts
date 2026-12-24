@@ -243,7 +243,6 @@ const catalog: Record<string, string> = {
   "Show me more like this": "Tampilkan lebih banyak yang seperti ini",
   "Show more": "Tampilkan lebih banyak",
   "Show more chapters": "Tampilkan lebih banyak bab",
-  "Show my rating on movie posters": "Tampilkan rating saya di poster film",
   "Show off your taste": "Pamerkan selera Anda",
   "Show off. [b]bold[/b], [color=gold]color[/color], [youtube]link[/youtube], [img]https://...[/img] and more.":
     "Pamerkan. [b]tebal[/b], [color=gold]warna[/color], [youtube]tautan[/youtube], [img]https://...[/img] dan lainnya.",
@@ -321,7 +320,6 @@ const catalog: Record<string, string> = {
     "Tampilkan foto profil AniList Anda sebagai avatar Frame.",
   "Show your Frame profile picture on the community":
     "Tampilkan foto profil Frame Anda di komunitas",
-  "Show your Letterboxd card": "Tampilkan kartu Letterboxd Anda",
   "Show your Simkl card": "Tampilkan kartu Simkl Anda",
   "Show your favourite games, books and music on your profile":
     "Tampilkan game, buku, dan musik favorit Anda di profil",
@@ -335,9 +333,6 @@ const catalog: Record<string, string> = {
   "Show {n} more addons": "Tampilkan {n} addon lainnya",
   "Show {n} more addons#few": "Tampilkan {n} addon lainnya#few",
   "Show {n} more addons#one": "Tampilkan {n} addon lainnya#one",
-  "Show {n} more reviews": "Tampilkan {n} ulasan lainnya",
-  "Show {n} more reviews#few": "Tampilkan {n} ulasan lainnya#few",
-  "Show {n} more reviews#one": "Tampilkan {n} ulasan lainnya#one",
   "Showcase": "Etalase",
   "Showing all sources.": "Menampilkan semua sumber.",
   "Showing first {n1} of {n2} channels. Use search or a category to narrow down.":
@@ -378,8 +373,6 @@ const catalog: Record<string, string> = {
     "Menampilkan sinopsis episode pada kartu. Nonaktifkan untuk menyembunyikannya.",
   "Shows the stream list every time.": "Selalu menampilkan daftar stream.",
   "Shows titles suitable up to age {age}.": "Menampilkan judul yang sesuai hingga usia {age}.",
-  "Shows your Letterboxd catalogs on the home page and a Letterboxd panel on film pages.":
-    "Menampilkan katalog Letterboxd Anda di halaman beranda dan panel Letterboxd di halaman film.",
   "Showtime": "Waktu tayang",
   "Shrink": "Ciutkan",
   "Shudder": "Shudder",

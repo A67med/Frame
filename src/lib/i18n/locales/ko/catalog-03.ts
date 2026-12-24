@@ -3,7 +3,6 @@ const catalog03: Record<string, string> = {
   "Could not remove photo.": "사진을 삭제할 수 없습니다.",
   "Could not remove your rating": "평점을 삭제할 수 없습니다",
   "Could not resolve hostname": "호스트 이름을 확인할 수 없습니다",
-  "Could not resolve that Letterboxd list URL.": "해당 Letterboxd 리스트 URL을 확인할 수 없습니다.",
   "Could not respond to that invite.": "해당 초대에 응답하지 못했습니다.",
   "Could not save changes.": "변경 사항을 저장할 수 없습니다.",
   "Could not save that edit.": "해당 편집 내용을 저장하지 못했습니다.",
@@ -89,8 +88,6 @@ const catalog03: Record<string, string> = {
     "Frame에 연결할 수 없습니다. 연결 상태를 확인하세요",
   "Couldn't reach Frame. Showing this device only.":
     "Frame에 연결할 수 없습니다. 이 기기의 항목만 표시합니다.",
-  "Couldn't reach Letterboxd. Try refreshing.":
-    "Letterboxd에 연결하지 못했습니다. 새로고침해 보세요.",
   "Couldn't reach MyAnimeList. Check the connection and reopen Big Picture.":
     "MyAnimeList에 연결할 수 없습니다. 연결을 확인하고 Big Picture를 다시 여세요.",
   "Couldn't reach MyAnimeList. Try refreshing.":
@@ -140,7 +137,6 @@ const catalog03: Record<string, string> = {
   "Couldn't save your layout. {error}": "레이아웃을 저장하지 못했습니다. {error}",
   "Couldn't save: the reordered list failed safety validation. Nothing was written.":
     "저장하지 못했습니다. 순서를 바꾼 목록이 안전성 검증을 통과하지 못했습니다. 변경 사항은 저장되지 않았습니다.",
-  "Couldn't scan that folder.": "해당 폴더를 스캔할 수 없습니다.",
   "Couldn't set up SVP: {err}": "SVP를 설정할 수 없습니다: {err}",
   "Couldn't start SVP Manager: {err}": "SVP Manager를 시작할 수 없습니다: {err}",
   "Couldn't start on port {WEB_PORT}. Another app may be using it; toggle off and on to retry.":
@@ -249,7 +245,6 @@ const catalog03: Record<string, string> = {
   "Custom image": "사용자 지정 이미지",
   "Custom image loaded": "사용자 지정 이미지 불러옴",
   "Custom length": "사용자 지정 길이",
-  "Custom lists": "사용자 지정 리스트",
   "Custom location": "사용자 지정 위치",
   "Custom model id": "사용자 지정 모델 ID",
   "Custom model id (optional)": "사용자 지정 모델 id(선택 사항)",
@@ -476,7 +471,6 @@ const catalog03: Record<string, string> = {
     "진단, 수동 재정의 등 대부분의 사용자에게 필요하지 않은 항목입니다.",
   "Diagonal stripes across the fill, retro vibe.":
     "채워진 부분을 가로지르는 대각선 줄무늬로 복고풍 느낌을 줍니다.",
-  "Diary": "다이어리",
   "Didn't answer": "응답 없음",
   "Didn't catch that": "음성을 인식하지 못했습니다",
   "Didn't get it? Send another code": "코드를 받지 못했나요? 새 코드 보내기",
@@ -774,7 +768,6 @@ const catalog03: Record<string, string> = {
   "Edit profile": "프로필 편집",
   "Edit reminder": "알림 편집",
   "Edit review": "리뷰 수정",
-  "Edit row": "행 편집",
   "Edit rule": "규칙 편집",
   "Edit the HTML and CSS by hand": "HTML 및 CSS 직접 편집",
   "Edit your profile and reorder it your way: pick a font, a background, and drag your cards into the order you like.":
@@ -817,7 +810,6 @@ const catalog03: Record<string, string> = {
     "비어 있습니다. 대부분의 사용자에게 필요한 설정은 위의 다이얼로 충분합니다.",
   "Enable": "사용",
   "Enable Anime4K": "Anime4K 사용",
-  "Enable Letterboxd integration": "Letterboxd 연동 사용",
   "Enable Roku Network Access": "Roku 네트워크 액세스 허용",
   "Enable SVP": "SVP 사용",
   "Enable TV navigation above to use focus navigation in the player.":

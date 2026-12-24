@@ -7,6 +7,7 @@ import { parseStream } from "@/lib/streams/parser";
 import { tierOf } from "@/lib/streams/scoring/scoring-resolution";
 import type { ParsedStream, Stream, Tier } from "@/lib/streams/types";
 import { episodeSpanContains, parseEpisodeSpan } from "@/lib/episode-span";
+import { isEntryAvailable } from "@/features/library/local-library/entry-state";
 
 export { localGroupKey, localTitleKey } from "./group-key";
 
@@ -109,6 +110,7 @@ export function findLocalMovieVersions(
     readLocalLibrary().filter(
       (e) =>
         e.type === "movie" &&
+        isEntryAvailable(e) &&
         ((tmdbId != null && e.tmdbId === tmdbId) || (imdbId != null && e.imdbId === imdbId)),
     ),
   );
@@ -126,6 +128,7 @@ export function findLocalEpisodeVersions(
     readLocalLibrary().filter(
       (e) =>
         e.type === "show" &&
+        isEntryAvailable(e) &&
         episodeSpanContains(
           { ...e, episodeEnd: e.episodeEnd ?? parseEpisodeSpan(e.filename)?.episodeEnd },
           season,

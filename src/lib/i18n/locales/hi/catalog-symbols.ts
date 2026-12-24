@@ -29,7 +29,6 @@ const catalogSymbols: Record<string, string> = {
   "'s setup page. Pick your options, then copy the install link it gives you and paste it below to update the addon.":
     " का सेटअप पेज खोलें। अपने विकल्प चुनें, फिर उससे मिला इंस्टॉल लिंक कॉपी करके ऐडऑन अपडेट करने के लिए नीचे पेस्ट करें।",
   "(empty body)": "(खाली सामग्री)",
-  "+ Watchlist": "+ वॉचलिस्ट",
   "+15s": "+15s",
   "+{count} more": "+{count} और",
   "+{n} ep": "+{n} एपिसोड",
@@ -753,12 +752,6 @@ const catalogSymbols: Record<string, string> = {
   "−15s": "−15 सेकंड",
   "≈{count}m left": "≈{count} मिनट बाकी",
   "≈{count}s left": "≈{count} सेकंड बाकी",
-  "○ Mark watched": "○ देखा हुआ मार्क करें",
-  "★ Rate": "★ रेटिंग दें",
-  "★ {rating} — Change": "★ {rating} - बदलें",
-  "♡ Like": "♡ पसंद करें",
-  "♥ Liked": "♥ पसंद है",
-  "✓ Watched": "✓ देखा हुआ",
 };
 
 export default catalogSymbols;

@@ -108,7 +108,6 @@ const miscB: Record<string, string> = {
   "How sharp trailers play, and when they start on their own.":
     "Fragmanların hangi netlikte oynatılacağı ve ne zaman otomatik başlayacağı.",
   "How should the home screen read?": "Ana ekran nasıl görünmeli?",
-  "How should we import this folder?": "Bu klasör nasıl içe aktarılsın?",
   "How solid the enhanced glass looks.": "Gelişmiş camın ne kadar opak görüneceği.",
   "How the 4K and HDR tags beside the title look. Bar draws a vertical accent line and reveals each line as it appears; Chips shows small outlined pills that slide in.":
     "Başlığın yanındaki 4K ve HDR etiketlerinin görünümü. Çubuk, dikey bir vurgu çizgisi çizer ve her satırı göründükçe ortaya çıkarır; Rozetler ise kayarak gelen, ince çerçeveli küçük kapsüller gösterir.",
@@ -134,8 +133,6 @@ const miscB: Record<string, string> = {
   "Icon locked": "Simge kilitli",
   "Icon must be under {max} KB. Yours is {size} KB.":
     "Simge {max} KB'tan küçük olmalıdır. Sizinki {size} KB.",
-  "Identify every file by its name and pull fresh titles and artwork from TMDB.":
-    "Her dosyayı adına göre tanımlayıp güncel başlıkları ve görselleri TMDB'den alın.",
   "Identify song": "Şarkıyı tanımla",
   "Identify the current song": "Çalan şarkıyı tanımla",
   "Identify this title before exporting.": "Dışa aktarmadan önce bu içeriği tanımlayın.",
@@ -165,7 +162,6 @@ const miscB: Record<string, string> = {
   "Import badge packs (Nuvio)": "Rozet paketlerini içe aktar (Nuvio)",
   "Import cancelled": "İçe aktarma iptal edildi",
   "Import data from {name}": "{name} kaynağından verileri içe aktar",
-  "Import from .nfo files": ".nfo dosyalarından içe aktar",
   "Import from Trakt": "Trakt'tan içe aktar",
   "Import from another source": "Başka bir kaynaktan içe aktar",
   "Import from file...": "Dosyadan içe aktar...",
@@ -349,9 +345,6 @@ const miscB: Record<string, string> = {
   "Let the TV keep its own theme": "TV kendi temasını korusun",
   "Let your full page background show without the top cover.":
     "Üst kapak olmadan sayfa arka planınızın tamamını gösterin.",
-  "Letterboxd Reviews": "Letterboxd Yorumları",
-  "Letterboxd connection": "Letterboxd bağlantısı",
-  "Letterboxd unavailable right now.": "Letterboxd şu anda kullanılamıyor.",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
     "Letterboxd, Trakt, Metacritic ve izleyici puanları.",
   "Library and addons will sync in once you're past setup.":
@@ -392,12 +385,10 @@ const miscB: Record<string, string> = {
   "Load effect": "Yükleme efekti",
   "Load more comments": "Daha fazla yorum yükle",
   "Load more threads": "Daha fazla konu yükle",
-  "Loading Letterboxd…": "Letterboxd yükleniyor…",
   "Loading book collections…": "Kitap koleksiyonları yükleniyor…",
   "Loading chapter": "Bölüm yükleniyor",
   "Loading chapter list…": "Bölüm listesi yükleniyor…",
   "Loading extensions…": "Eklentiler yükleniyor…",
-  "Loading friends' reviews…": "Arkadaşların yorumları yükleniyor…",
   "Loading models…": "Modeller yükleniyor…",
   "Loading more": "Daha fazlası yükleniyor",
   "Loading more collections...": "Daha fazla koleksiyon yükleniyor...",
@@ -489,7 +480,6 @@ const miscB: Record<string, string> = {
     "Yerel kütüphanenizde eşleşen bir dosya zaten varsa Ana Sayfa'da, kataloglarda ve ayrıntı sayfalarında film ve dizileri işaretler.",
   "Marquee": "Kayan yazı",
   "Match this computer": "Bu bilgisayarla aynı yap",
-  "Match with TMDB": "TMDB ile eşleştir",
   "Matching titles to Frame": "Yapımlar Frame ile eşleştiriliyor",
   "Max": "Maks.",
   "Max badges per card": "Kart başına en fazla rozet",
@@ -632,9 +622,6 @@ const miscB: Record<string, string> = {
   "Next-up episodes tab": "Sıradaki bölümler sekmesi",
   "Next:": "Sırada:",
   "No": "Hayır",
-  "No .nfo files detected. TMDB matching is recommended.":
-    ".nfo dosyası algılanmadı. TMDB eşleştirmesi önerilir.",
-  "No .nfo files here": "Burada .nfo dosyası yok",
   "No Frame account yet": "Henüz Frame hesabınız yok",
   "No Label": "Etiket Yok",
   "No adaptations found.": "Uyarlama bulunamadı.",
@@ -686,9 +673,6 @@ const miscB: Record<string, string> = {
   "No profile": "Profil yok",
   "No program info": "Program bilgisi yok",
   "No quality label": "Kalite etiketi yok",
-  "No reviews from your friends for this film.":
-    "Arkadaşlarınız bu film için henüz yorum yapmamış.",
-  "No reviews yet.": "Henüz yorum yok.",
   "No saved filters yet. Hit New filter to build one.":
     "Henüz kayıtlı filtre yok. Bir tane oluşturmak için Yeni filtre'ye tıklayın.",
   "No saved passages yet.": "Henüz kaydedilmiş pasaj yok.",
@@ -728,7 +712,6 @@ const miscB: Record<string, string> = {
   "Not in this source": "Bu kaynakta yok",
   "Not out yet": "Henüz yayımlanmadı",
   "Not quit without long notice": "Uzun bir ihbar süresi vermeden işten ayrılmamayı",
-  "Not rated": "Puanlanmamış",
   "Not set": "Ayarlanmadı",
   "Not share their confidential info": "Şirketin gizli bilgilerini paylaşmamayı",
   "Not signed in to Stremio. Your library stays local.":
@@ -863,7 +846,6 @@ const miscB: Record<string, string> = {
     "Normal bir tarayıcıda açıp kurulumu orada tamamlayın, ardından geri dönerek yükleme bağlantısını aşağıya yapıştırın.",
   "Open on AniList": "AniList'te aç",
   "Open on IMDb": "IMDb'de aç",
-  "Open on Letterboxd": "Letterboxd'da aç",
   "Open on Trakt": "Trakt'ta aç",
   "Open preview": "Önizlemeyi aç",
   "Open review source": "İncelemenin kaynağını aç",
@@ -1239,7 +1221,6 @@ const miscB: Record<string, string> = {
   "Rate": "Puan ver",
   "Rate on SIMKL": "SIMKL'de puanla",
   "Rate this build": "Bu sürümü değerlendirin",
-  "Rate this film": "Bu filme puan ver",
   "Rate this pack": "Bu paketi puanla",
   "Rate this theme": "Bu temayı puanla",
   "Rate {count} stars": "{count} yıldız ver",
@@ -1259,8 +1240,6 @@ const miscB: Record<string, string> = {
   "Read on this device": "Bu cihazda oku",
   "Read the complete chapter with Edge TTS": "Bölümün tamamını Edge TTS ile oku",
   "Read the rest": "Kalanını oku",
-  "Read titles, ids, and any poster/logo/backdrop already saved next to your files. Missing images are filled from TMDB.":
-    "Dosyalarınızın yanına kaydedilmiş başlıkları, kimlikleri ve poster/logo/arka plan görsellerini okuyun. Eksik görseller TMDB'den tamamlanır.",
   "Reader closed on your computer": "Okuyucu bilgisayarınızda kapatıldı",
   "Reader review": "Okur incelemesi",
   "Reading": "Okunuyor",
@@ -1413,13 +1392,10 @@ const miscB: Record<string, string> = {
   "Reveal comments": "Yorumları göster",
   "Reveal engine folder": "Motor klasörünü göster",
   "Reveal image": "Görseli göster",
-  "Reveal reviews": "İncelemeleri göster",
   "Reverse old transactions": "Eski işlemleri geri almak",
   "Reversing it back to you": "Ödemeyi size iade ediyor",
   "Revert": "Geri al",
   "Review request": "İsteği incele",
-  "Reviews are hidden": "İncelemeler gizli",
-  "Reviews couldn't be loaded right now.": "İncelemeler şu anda yüklenemedi.",
   "Rewatching": "Yeniden izleniyor",
   "Rewind": "Geri sar",
   "Right": "Sağ",
@@ -1442,8 +1418,6 @@ const miscB: Record<string, string> = {
   "Rotten Tomatoes Popcornmeter, the audience score (%).":
     "Rotten Tomatoes Popcornmeter, izleyici puanı (%).",
   "Rotten Tomatoes audience score": "Rotten Tomatoes izleyici puanı",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "TV'de Rotten Tomatoes, Metacritic, Letterboxd, Trakt ve Simkl puanlarını görmek için TV'ye bir MDBList anahtarı girilmelidir.",
   "Rounded": "Yuvarlak",
   "Row & player title size": "Satır ve oynatıcı başlığı boyutu",
   "Rows": "Satırlar",

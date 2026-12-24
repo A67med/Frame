@@ -451,7 +451,6 @@ const wiringSweep4: Record<string, string> = {
   "Preparing narration audio": "Preparando o áudio da narração",
   "Refresh interval in days": "Intervalo de atualização em dias",
   "Refresh policy": "Política de atualização",
-  "Remove folder?": "Remover pasta?",
   "Remove server": "Remover servidor",
   "Remove {name}?": "Remover {name}?",
   "Save and sync": "Salvar e sincronizar",

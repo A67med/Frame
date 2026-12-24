@@ -42,7 +42,6 @@ const catalog06: Record<string, string> = {
   "Open library": "Apri raccolta",
   "Open on AniList": "Apri su AniList",
   "Open on IMDb": "Apri su IMDb",
-  "Open on Letterboxd": "Apri su Letterboxd",
   "Open on Trakt": "Apri su Trakt",
   "Open on computer": "Apri sul computer",
   "Open or close the episode panel.": "Apri o chiudi il pannello dell'episodio.",
@@ -147,8 +146,6 @@ const catalog06: Record<string, string> = {
     "Superato il limite, vengono eliminati prima i file meno recenti.",
   "Overall Record": "Bilancio complessivo",
   "Overlay": "Sovrimpressione",
-  "Overlays your Letterboxd rating on catalog posters (when available).":
-    "Mostra la tua valutazione Letterboxd sulle locandine del catalogo, quando disponibile.",
   "Override embedded styles": "Ignora gli stili incorporati",
   "Override their existing will": "Modificare le sue disposizioni testamentarie",
   "Override {name}": "Sostituisci {name}",
@@ -240,12 +237,8 @@ const catalog06: Record<string, string> = {
   "Past Midnight": "Dopo mezzanotte",
   "Paste": "Incolla",
   "Paste JSON": "Incolla JSON",
-  "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
-    "Incolla l'URL di una Lista Trakt, MDBList, TMDB, Letterboxd, IMDb o MAL",
   "Paste a direct image link.": "Incolla un link diretto a un'immagine.",
   "Paste a direct video file link.": "Incolla un link diretto a un file video.",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Frame pulls the titles in and keeps the artwork sharp.":
-    "Incolla una Lista pubblica da Trakt, MDBList, TMDB, Letterboxd, IMDb o MyAnimeList. Frame importa i titoli e mantiene nitide le immagini.",
   "Paste a stremio:// link or an https://…/manifest.json URL.":
     "Incolla un link stremio:// o un URL https://…/manifest.json.",
   "Paste a track, album or playlist link.": "Incolla il link di un brano, un album o una playlist.",
@@ -590,7 +583,6 @@ const catalog06: Record<string, string> = {
   "Popular Manga": "Manga popolari",
   "Popular Movies": "Film popolari",
   "Popular Series": "Serie popolari",
-  "Popular This Week": "Popolari questa settimana",
   "Popular community addons ranked by the public directory's stars. Install anything else by URL on the Browse tab.":
     "Add-on della community più popolari, ordinati in base alle stelle della directory pubblica. Installa qualsiasi altro Add-on tramite URL nella scheda Esplora.",
   "Popular on": "Popolari su",
@@ -866,7 +858,6 @@ const catalog06: Record<string, string> = {
   "Rate on stremio-addons.net": "Valuta su stremio-addons.net",
   "Rate this": "Valuta questo contenuto",
   "Rate this build": "Valuta questa build",
-  "Rate this film": "Valuta questo film",
   "Rate this pack": "Valuta questo pacchetto",
   "Rate this theme": "Valuta questo tema",
   "Rate {count} stars": "Assegna {count} stelle",
@@ -908,8 +899,6 @@ const catalog06: Record<string, string> = {
   "Read on this device": "Leggi su questo dispositivo",
   "Read the complete chapter with Edge TTS": "Leggi il capitolo completo con Edge TTS",
   "Read the rest": "Leggi il resto",
-  "Read titles, ids, and any poster/logo/backdrop already saved next to your files. Missing images are filled from TMDB.":
-    "Leggi titoli, ID e qualsiasi poster, logo o sfondo già salvato accanto ai file. Le immagini mancanti vengono recuperate da TMDB.",
   "Read {label}": "Leggi {label}",
   "Reader closed on your computer": "Lettore chiuso sul computer",
   "Reader review": "Recensione del lettore",
@@ -968,7 +957,6 @@ const catalog06: Record<string, string> = {
   "Recommendations are temporarily unavailable.":
     "I consigli sono temporaneamente non disponibili.",
   "Recommended": "Consigliati",
-  "Recommended for You": "Consigliati per te",
   "Recommended for you": "Consigliati per te",
   "Reconfigure": "Riconfigura",
   "Reconnecting": "Riconnessione",
@@ -1137,7 +1125,6 @@ const catalog06: Record<string, string> = {
   "Remove {query}": "Rimuovi {query}",
   "Remove?": "Rimuovere?",
   "Removed": "Rimosso",
-  "Removed folder from your library": "Cartella rimossa dalla raccolta",
   'Removed from "{name}"': 'Rimosso da "{name}"',
   "Removed from My List": "Rimosso da La mia Lista",
   "Removed from Shelf": "Rimosso dallo scaffale",

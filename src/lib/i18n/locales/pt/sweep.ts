@@ -258,7 +258,6 @@ const sweep: Record<string, string> = {
   "Blur AniList comments by default": "Desfocar comentários do AniList por padrão",
   "Blur Trakt comments by default": "Desfocar comentários do Trakt por padrão",
   "Blur and actions": "Desfoque e ações",
-  "Blur comments and reviews by default": "Desfocar comentários e avaliações por padrão",
   "Book": "Livro",
   "Bookmark corner": "Canto do marcador",
   "Bookmarks": "Marcadores",
@@ -348,8 +347,6 @@ const sweep: Record<string, string> = {
   "Color & HDR tone-mapping": "Cor e mapeamento de tons HDR",
   "Colors, posters, fonts and wallpaper.": "Cores, pôsteres, fontes e papel de parede.",
   "Combo": "Combo",
-  "Comments and reviews on detail pages stay blurred until you reveal them, even when they are not tagged as spoilers. This one switch covers Trakt and Letterboxd.":
-    "Comentários e avaliações nas páginas de detalhes ficam borrados até você revelá-los, mesmo quando não estão marcados como spoilers. Esta única opção vale para Trakt e Letterboxd.",
   "Community collections are unavailable right now.":
     "As coleções da comunidade estão indisponíveis no momento.",
   "Compare before and after": "Comparar antes e depois",
@@ -470,7 +467,6 @@ const sweep: Record<string, string> = {
   "Detail recovery": "Recuperação de detalhes",
   "Devices": "Dispositivos",
   "Diagnostics": "Diagnóstico",
-  "Diary": "Diário",
   "Didn't get it? Send another code": "Não recebeu? Enviar outro código",
   "Direction": "Direção",
   "Disconnect": "Desconectar",
@@ -884,7 +880,6 @@ const sweep: Record<string, string> = {
     "Deixe em branco para usar o servidor da comunidade do Frame ou informe o endereço de um servidor seu.",
   "Let the TV keep its own theme": "Deixar a TV com o tema dela",
   "Letterboxd": "Letterboxd",
-  "Letterboxd connection": "Conexão com o Letterboxd",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
     "Notas do Letterboxd, Trakt, Metacritic e do público.",
   "Library, watch progress, and addons are syncing.":
@@ -1337,8 +1332,6 @@ const sweep: Record<string, string> = {
   "Roles": "Papéis",
   "Rooms are created on demand and disappear when the last person leaves.":
     "As salas são criadas sob demanda e somem quando a última pessoa sai.",
-  "Rotten Tomatoes, Metacritic, Letterboxd, Trakt and Simkl scores on the TV need an MDBList key entered on the TV.":
-    "As notas de Rotten Tomatoes, Metacritic, Letterboxd, Trakt e Simkl na TV exigem uma chave MDBList inserida na TV.",
   "Row & player title size": "Tamanho do título nas linhas e no player",
   "Rows": "Linhas",
   "Rows on Home": "Linhas no Início",

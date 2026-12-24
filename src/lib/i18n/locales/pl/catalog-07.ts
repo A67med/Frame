@@ -222,11 +222,7 @@ const catalog07: Record<string, string> = {
     "Pozwól karcie graficznej przejąć wymagające zadanie dekodowania wideo. Oszczędza to baterię i zmniejsza obciążenie procesora. Tryb automatyczny jest odpowiedni dla niemal wszystkich, zmień go tylko wtedy, gdy obraz jest nieprawidłowy lub odtwarzanie się nie rozpoczyna.",
   "Letter spacing": "Odstępy między literami",
   "Letterboxd": "Letterboxd",
-  "Letterboxd Reviews": "Recenzje z Letterboxd",
-  "Letterboxd connection": "Połączenie z Letterboxd",
   "Letterboxd password": "Hasło do Letterboxd",
-  "Letterboxd unavailable right now.": "Letterboxd jest obecnie niedostępny.",
-  "Letterboxd username": "Nazwa użytkownika Letterboxd",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
     "Oceny z Letterboxd, Trakt, Metacritic i od widzów.",
   "Letters": "Litery",
@@ -251,7 +247,6 @@ const catalog07: Record<string, string> = {
   "Lights Out": "Światła zgaszone",
   "Like comment": "Polub komentarz",
   "Like list": "Polub listę",
-  "Liked Films": "Polubione filmy",
   "Likely cam": "Prawdopodobnie nagranie z kina",
   "Limit reached": "Osiągnięto limit",
   "Limited Series & Miniseries": "Seriale limitowane i miniseriale",
@@ -262,8 +257,6 @@ const catalog07: Record<string, string> = {
   "Line-free video mode": "Tryb obrazu bez linii",
   "Lineups not available yet.": "Składy nie są jeszcze dostępne.",
   "Link": "Link",
-  "Link Letterboxd and the films and lists you keep there show up right here.":
-    "Połącz konto Letterboxd, a filmy i listy, które tam prowadzisz, pojawią się właśnie tutaj.",
   "Link Simkl and everything you watch shows up right here.":
     "Połącz konto Simkl, a wszystko, co oglądasz, pojawi się właśnie tutaj.",
   "Link a title": "Połącz tytuł",
@@ -332,7 +325,6 @@ const catalog07: Record<string, string> = {
   "Loaded {loaded} of {total} shows...": "Wczytano {loaded} z {total} seriali...",
   "Loaded {name}": "Wczytano {name}",
   "Loading": "Wczytywanie",
-  "Loading Letterboxd…": "Wczytywanie Letterboxd…",
   "Loading book collections…": "Wczytywanie kolekcji książek…",
   "Loading channels…": "Ładowanie kanałów…",
   "Loading chapter": "Wczytywanie rozdziału",
@@ -345,7 +337,6 @@ const catalog07: Record<string, string> = {
   "Loading extensions…": "Wczytywanie rozszerzeń…",
   "Loading favorites from other providers…": "Wczytywanie ulubionych od innych dostawców…",
   "Loading favorites…": "Wczytywanie ulubionych…",
-  "Loading friends' reviews…": "Wczytywanie recenzji znajomych…",
   "Loading groups": "Wczytywanie grup",
   "Loading history": "Wczytywanie historii",
   "Loading models…": "Wczytywanie modeli…",
@@ -564,7 +555,6 @@ const catalog07: Record<string, string> = {
   "Match the picture quality to your computer, smooth out weak connections, and fine-tune the mpv engine with plain-language controls.":
     "Dostosuj jakość obrazu do swojego komputera, popraw płynność przy słabym połączeniu i precyzyjnie skonfiguruj silnik mpv za pomocą prostych ustawień.",
   "Match this computer": "Dopasuj do tego komputera",
-  "Match with TMDB": "Dopasuj przez TMDB",
   "Matched": "Dopasowane",
   "Matching moments": "Dopasowywanie momentów",
   "Matching the details": "Dopasowywanie szczegółów",

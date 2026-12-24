@@ -105,7 +105,6 @@ const catalogMO: Record<string, string> = {
   "Match the picture quality to your computer, smooth out weak connections, and fine-tune the mpv engine with plain-language controls.":
     "पिक्चर क्वालिटी को अपने कंप्यूटर के अनुसार ढालें, कमज़ोर कनेक्शन पर प्लेबैक को सहज बनाएँ और आसान भाषा वाले कंट्रोल से mpv इंजन को बारीकी से ट्यून करें।",
   "Match this computer": "इस कंप्यूटर के अनुसार ढालें",
-  "Match with TMDB": "TMDB से मिलान करें",
   "Matched": "मिलान हुआ",
   "Matching moments": "मेल खाते पल",
   "Matching the details": "विवरणों का मिलान हो रहा है",
@@ -477,9 +476,6 @@ const catalogMO: Record<string, string> = {
     "नाइट मोड देर रात देखने के लिए तेज़ आवाज़ वाले हिस्सों की तीव्रता हल्की कर देता है। अगला ट्रैक लोड होने पर प्रोफ़ाइल लागू होती हैं और नॉर्मलाइज़र के साथ मिलकर काम करती हैं।",
   "Nightmare Maker": "दुःस्वप्न निर्माता",
   "No": "नहीं",
-  "No .nfo files detected. TMDB matching is recommended.":
-    "कोई .nfo फ़ाइल नहीं मिली। TMDB मिलान की सलाह दी जाती है।",
-  "No .nfo files here": "यहाँ कोई .nfo फ़ाइल नहीं है",
   "No Chromecast, DLNA, or Roku devices found. Make sure your TV is on, awake, and on the same Wi-Fi.":
     "कोई Chromecast, DLNA या Roku डिवाइस नहीं मिला। पक्का करें कि आपका TV चालू है, स्लीप मोड में नहीं है और उसी Wi-Fi पर है।",
   "No Chromecast, DLNA, or Roku devices found. Make sure your TV is on, woken up, and on the same Wi-Fi.":
@@ -495,7 +491,6 @@ const catalogMO: Record<string, string> = {
   "No JavaScript. Scripts, inline handlers, and javascript: URLs are removed.":
     "JavaScript की अनुमति नहीं है। स्क्रिप्ट, इनलाइन हैंडलर और javascript: URLs हटा दिए जाते हैं।",
   "No Label": "कोई लेबल नहीं",
-  "No Letterboxd lists shared yet": "अभी तक कोई Letterboxd सूची शेयर नहीं की गई",
   "No Live TV playlists yet": "अभी कोई लाइव TV प्लेलिस्ट नहीं है",
   "No PIN set.": "कोई PIN सेट नहीं है।",
   "No PiP session. Closing.": "कोई PiP सेशन नहीं है। बंद किया जा रहा है।",
@@ -687,8 +682,6 @@ const catalogMO: Record<string, string> = {
     "अभी कोई रिमाइंडर नहीं। नए एपिसोड और सीज़न की सूचना पाने के लिए शो के पेज पर घड़ी का उपयोग करें।",
   "No response": "कोई जवाब नहीं",
   "No results found.": "कोई नतीजा नहीं मिला।",
-  "No reviews from your friends for this film.": "इस फ़िल्म के लिए आपके दोस्तों की कोई समीक्षा नहीं है।",
-  "No reviews yet.": "अभी कोई समीक्षा नहीं।",
   "No rules match your search.": "आपकी खोज से मेल खाने वाला कोई नियम नहीं।",
   "No saved filters yet. Hit New filter to build one.":
     "अभी कोई सेव किया हुआ फ़िल्टर नहीं है। फ़िल्टर बनाने के लिए नया फ़िल्टर दबाएँ।",
@@ -804,7 +797,6 @@ const catalogMO: Record<string, string> = {
   "Not out yet": "अभी रिलीज़ नहीं हुआ",
   "Not provided": "दिया नहीं गया",
   "Not quit without long notice": "लंबा नोटिस दिए बिना नौकरी न छोड़ें",
-  "Not rated": "रेटिंग नहीं दी गई",
   "Not right?": "सही नहीं है?",
   "Not running": "चल नहीं रहा है",
   "Not set": "सेट नहीं है",
@@ -941,8 +933,6 @@ const catalogMO: Record<string, string> = {
     "डिफ़ॉल्ट रूप से बंद। विज़िटर को देखने दें कि आप क्या देखते रहे हैं",
   "Off by default. Show what you are watching right now, or your watch party, on your profile. Applies instantly":
     "डिफ़ॉल्ट रूप से बंद। आप अभी जो देख रहे हैं या अपनी वॉच पार्टी को अपनी प्रोफ़ाइल पर दिखाएँ। तुरंत लागू होता है",
-  "Off by default. Shows your Letterboxd name, lists and film counts on your profile for anyone who visits. Manage the connection itself in Settings, Letterboxd.":
-    "डिफ़ॉल्ट रूप से बंद। चालू करने पर आपके प्रोफ़ाइल पर आने वाला कोई भी व्यक्ति आपका Letterboxd नाम, सूचियाँ और फ़िल्मों की गिनती देख सकता है। कनेक्शन को सेटिंग्स में Letterboxd के तहत प्रबंधित करें।",
   "Off by default. Shows your Simkl avatar, name and watch stats on your profile for anyone who visits. Manage the connection itself in Settings, Simkl.":
     "डिफ़ॉल्ट रूप से बंद। चालू करने पर आपके प्रोफ़ाइल पर आने वाला कोई भी व्यक्ति आपका Simkl अवतार, नाम और देखने के आँकड़े देख सकता है। कनेक्शन को सेटिंग्स में Simkl के तहत प्रबंधित करें।",
   "Off keeps your font, background, and canvas as a private preview.":
@@ -964,7 +954,6 @@ const catalogMO: Record<string, string> = {
     "Cloudflare में {b1} पर क्लिक करें, फिर {b2} ढूँढें और {b3} पर क्लिक करें।",
   "On Edge": "Edge पर",
   "On Hold": "होल्ड पर",
-  "On Letterboxd": "Letterboxd पर",
   "On Shelf": "शेल्फ़ पर",
   "On Simkl": "Simkl पर",
   "On Stremio-Addons": "Stremio-Addons पर",
@@ -1090,7 +1079,6 @@ const catalogMO: Record<string, string> = {
     "अपने ब्राउज़र में स्वामित्व सत्यापित करने के लिए डेस्कटॉप पर Frame खोलें।",
   "Open Frame's settings outside playback.": "प्लेबैक के बाहर Frame की सेटिंग्स खोलें।",
   "Open Languages": "भाषाएँ खोलें",
-  "Open Letterboxd profile": "Letterboxd प्रोफ़ाइल खोलें",
   "Open Library settings": "लाइब्रेरी सेटिंग्स खोलें",
   "Open MAL profile": "MAL प्रोफ़ाइल खोलें",
   "Open MyAnimeList again": "MyAnimeList फिर से खोलें",
@@ -1135,7 +1123,6 @@ const catalogMO: Record<string, string> = {
   "Open library": "लाइब्रेरी खोलें",
   "Open on AniList": "AniList पर खोलें",
   "Open on IMDb": "IMDb पर खोलें",
-  "Open on Letterboxd": "Letterboxd पर खोलें",
   "Open on Trakt": "Trakt पर खोलें",
   "Open on computer": "कंप्यूटर पर खोलें",
   "Open or close the episode panel.": "एपिसोड पैनल खोलें या बंद करें।",
@@ -1251,8 +1238,6 @@ const catalogMO: Record<string, string> = {
     "सीमा पार होने पर सबसे पुरानी फ़ाइलें पहले मिटाई जाती हैं।",
   "Overall Record": "कुल रिकॉर्ड",
   "Overlay": "ओवरले",
-  "Overlays your Letterboxd rating on catalog posters (when available).":
-    "कैटलॉग पोस्टर पर आपकी Letterboxd रेटिंग दिखाता है (उपलब्ध होने पर)।",
   "Override embedded styles": "एम्बेडेड स्टाइल ओवरराइड करें",
   "Override their existing will": "उनकी मौजूदा वसीयत को निष्प्रभावी करें",
   "Override {name}": "{name} को ओवरराइड करें",

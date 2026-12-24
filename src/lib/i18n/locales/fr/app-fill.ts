@@ -200,8 +200,6 @@ const appFill: Record<string, string> = {
   "Finding the one": "Recherche du bon résultat",
   "Fix a section": "Corriger une section",
   "Fix one section": "Corriger une seule section",
-  "Folders Frame imported your movies and shows from. Rescan to pick up new files.":
-    "Dossiers depuis lesquels Frame a importé vos films et séries. Relancez l’analyse pour détecter les nouveaux fichiers.",
   "Font name can only use letters, numbers, and spaces.":
     "Le nom de la police ne peut contenir que des lettres, des chiffres et des espaces.",
   "For reliable HDR on this display, switch to True HDR, separate window in Settings.":
@@ -448,7 +446,6 @@ const appFill: Record<string, string> = {
   "Remove reminder": "Supprimer le rappel",
   "Remove this folder and its {n} items? Files on your disk are not deleted.":
     "Supprimer ce dossier et ses {n} éléments ? Les fichiers sur votre disque ne seront pas supprimés.",
-  "Removed folder from your library": "Dossier supprimé de votre bibliothèque",
   "Removed from My List": "Supprimé de Ma liste",
   "Removed from showcase": "Retiré de la sélection",
   "Rename list": "Renommer la liste",
@@ -671,7 +668,6 @@ const appFill: Record<string, string> = {
   "You've sailed these waters dry.": "Vous avez écumé toutes ces eaux.",
   "Your canvas runs in a sandbox with no scripts, so use HTML and CSS for layout and art.":
     "Votre canevas s’exécute dans un bac à sable sans scripts, utilisez donc HTML et CSS pour la mise en page et les créations graphiques.",
-  "Your folders": "Vos dossiers",
   "Your friends have not shared anything yet. Activity sharing is off by default.":
     "Vos amis n’ont encore rien partagé. Le partage d’activité est désactivé par défaut.",
   "Your groups": "Vos groupes",

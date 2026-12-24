@@ -106,7 +106,6 @@ const catalog09: Record<string, string> = {
     "Otwórz Frame na komputerze, aby potwierdzić własność w przeglądarce.",
   "Open Frame's settings outside playback.": "Otwórz ustawienia Frame poza odtwarzaniem.",
   "Open Languages": "Otwórz Języki",
-  "Open Letterboxd profile": "Otwórz profil Letterboxd",
   "Open Library settings": "Otwórz ustawienia biblioteki",
   "Open MAL profile": "Otwórz profil MAL",
   "Open MyAnimeList again": "Otwórz MyAnimeList ponownie",
@@ -149,7 +148,6 @@ const catalog09: Record<string, string> = {
     "Otwórz go w zwykłej przeglądarce, skonfiguruj tam, a następnie wróć i wklej poniżej link instalacyjny.",
   "Open library": "Otwórz bibliotekę",
   "Open on IMDb": "Otwórz w IMDb",
-  "Open on Letterboxd": "Otwórz w Letterboxd",
   "Open on computer": "Otwórz na komputerze",
   "Open or close the episode panel.": "Otwórz lub zamknij panel odcinków.",
   "Open or close the in-player stream switcher.":
@@ -260,8 +258,6 @@ const catalog09: Record<string, string> = {
     "Po przekroczeniu limitu najstarsze pliki są usuwane jako pierwsze.",
   "Overall Record": "Bilans ogólny",
   "Overlay": "Nakładka",
-  "Overlays your Letterboxd rating on catalog posters (when available).":
-    "Nakłada Twoją ocenę z Letterboxd na plakaty w katalogu, jeśli jest dostępna.",
   "Override": "Zastąp",
   "Override embedded styles": "Zastąp osadzone style",
   "Override {name}": "Zastąp {name}",
@@ -354,12 +350,8 @@ const catalog09: Record<string, string> = {
   "Password updated": "Hasło zostało zaktualizowane",
   "Past Midnight": "Po północy",
   "Paste": "Wklej",
-  "Paste a Trakt, MDBList, TMDB, Letterboxd, IMDb, or MAL list URL":
-    "Wklej adres URL listy Trakt, MDBList, TMDB, Letterboxd, IMDb lub MAL",
   "Paste a direct image link.": "Wklej bezpośrednie łącze do obrazu.",
   "Paste a direct video file link.": "Wklej bezpośrednie łącze do pliku wideo.",
-  "Paste a public list from Trakt, MDBList, TMDB, Letterboxd, IMDb, or MyAnimeList. Frame pulls the titles in and keeps the artwork sharp.":
-    "Wklej publiczną listę z Trakt, MDBList, TMDB, Letterboxd, IMDb lub MyAnimeList. Frame zaimportuje tytuły i zachowa wysoką jakość grafik.",
   "Paste a stremio:// link or an https://…/manifest.json URL.":
     "Wklej link stremio:// lub adres URL https://…/manifest.json.",
   "Paste a track, album or playlist link.": "Wklej łącze do utworu, albumu lub playlisty.",
@@ -696,7 +688,6 @@ const catalog09: Record<string, string> = {
   "Popular Manga": "Popularne mangi",
   "Popular Movies": "Popularne filmy",
   "Popular Series": "Popularne seriale",
-  "Popular This Week": "Popularne w tym tygodniu",
   "Popular community addons ranked by the public directory's stars. Install anything else by URL on the Browse tab.":
     "Popularne dodatki społeczności uporządkowane według liczby gwiazdek w publicznym katalogu. Inne dodatki możesz zainstalować przez adres URL na karcie Przeglądaj.",
   "Popular on": "Popularne w serwisie",

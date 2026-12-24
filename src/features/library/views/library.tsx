@@ -15,7 +15,6 @@ import { useCinematicDesktop } from "@/lib/use-cinematic-desktop";
 import traktLogo from "@/assets/trakt.svg";
 import anilistLogo from "@/assets/anilist.png";
 import simklLogo from "@/assets/simkl.png";
-import letterboxdLogo from "@/assets/addon-logos/letterboxd.png";
 import { MalLogo } from "@/components/icons/mal-logo";
 import { useAnilist } from "@/lib/anilist/provider";
 import { useMal } from "@/lib/mal/provider";
@@ -27,7 +26,6 @@ import { useSettings } from "@/lib/settings";
 import { useContentDrag } from "@/lib/window-drag";
 import { useT } from "@/lib/i18n";
 import { watchlistHas } from "@/features/watchlist/watchlist";
-import { useLetterboxd } from "@/lib/stremboxd/provider";
 import { AnilistTab } from "./library/anilist-tab";
 import { HistoryTab } from "./library/history-tab";
 import { LocalTab } from "./library/local-tab";
@@ -38,7 +36,6 @@ import { TabBtn, type Tab } from "./library/shared";
 import { SimklTab } from "./library/simkl-tab";
 import { TraktTab } from "./library/trakt-tab";
 import { WatchlistTab } from "./library/watchlist-tab";
-import { LetterboxdTab } from "./library/letterboxd-tab";
 import { MediaServersTab } from "./library/media-servers-tab";
 import { pushActivityHint } from "@/lib/discord/activity-hint";
 import { HeroCarousel } from "@/components/hero-carousel";
@@ -69,7 +66,6 @@ function readSavedTab(): Tab {
       v === "trakt" ||
       v === "anilist" ||
       v === "simkl" ||
-      v === "letterboxd" ||
       v === "mal"
     )
       return v;
@@ -85,7 +81,6 @@ export function LibraryView({ active }: { active: boolean }) {
   const { isConnected: anilistConnected } = useAnilist();
   const { isConnected: malConnected } = useMal();
   const { isConnected: simklConnected } = useSimkl();
-  const lb = useLetterboxd();
   const scrollRef = useRef<HTMLElement>(null);
   useScrollMemory("library", scrollRef, active);
   const contentDrag = useContentDrag();
@@ -109,10 +104,6 @@ export function LibraryView({ active }: { active: boolean }) {
   }, [tab, simklConnected]);
 
   useEffect(() => {
-    if (tab === "letterboxd" && !lb.isActive) setTab("library");
-  }, [tab, lb.isActive]);
-
-  useEffect(() => {
     if (tab === "mal" && !malConnected) setTab("library");
   }, [tab, malConnected]);
 
@@ -129,11 +120,9 @@ export function LibraryView({ active }: { active: boolean }) {
               ? "Browsing their Trakt library"
               : tab === "simkl"
                 ? "Browsing their Simkl library"
-                : tab === "letterboxd"
-                  ? "Browsing their Letterboxd library"
-                  : tab === "mal"
-                    ? "Browsing their MyAnimeList library"
-                    : "Browsing their Stremio library";
+                : tab === "mal"
+                  ? "Browsing their MyAnimeList library"
+                  : "Browsing their Stremio library";
     return pushActivityHint({ details: label, state: "Library" });
   }, [active, tab]);
 
@@ -153,7 +142,6 @@ export function LibraryView({ active }: { active: boolean }) {
             anilistConnected={anilistConnected}
             malConnected={malConnected}
             simklConnected={simklConnected}
-            lbConnected={lb.isActive}
           >
             {cinematic && settings.libraryHero && (
               <div className="frame-library-feature">
@@ -170,7 +158,6 @@ export function LibraryView({ active }: { active: boolean }) {
             {tab === "trakt" && traktConnected && <TraktTab />}
             {tab === "anilist" && anilistConnected && <AnilistTab />}
             {tab === "simkl" && simklConnected && <SimklTab />}
-            {tab === "letterboxd" && lb.isActive && <LetterboxdTab />}
             {tab === "mal" && malConnected && <MalTab />}
           </Header>
         </div>
@@ -201,7 +188,6 @@ function Header({
   anilistConnected,
   malConnected,
   simklConnected,
-  lbConnected,
   children,
 }: {
   tab: Tab;
@@ -210,7 +196,6 @@ function Header({
   anilistConnected: boolean;
   malConnected: boolean;
   simklConnected: boolean;
-  lbConnected: boolean;
   children: ReactNode;
 }) {
   const t = useT();
@@ -315,16 +300,6 @@ function Header({
             <TabBtn active={tab === "simkl"} onClick={() => onTab("simkl")}>
               <img src={simklLogo} alt="" className="h-3.5 w-3.5 object-contain" />
               Simkl
-            </TabBtn>
-          )}
-          {lbConnected && (
-            <TabBtn active={tab === "letterboxd"} onClick={() => onTab("letterboxd")}>
-              <img
-                src={letterboxdLogo}
-                alt=""
-                className="h-3.5 w-3.5 rounded-[3px] object-contain"
-              />
-              Letterboxd
             </TabBtn>
           )}
         </nav>

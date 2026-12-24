@@ -236,11 +236,7 @@ const catalogJL: Record<string, string> = {
     "वीडियो डिकोड करने का भारी काम अपने ग्राफ़िक्स कार्ड को करने दें। इससे बैटरी बचती है और CPU ठंडा रहता है। लगभग सभी के लिए ऑटो सही है; इसे तभी बदलें जब प्लेबैक ठीक न दिखे या शुरू न हो।",
   "Letter spacing": "अक्षरों के बीच की दूरी",
   "Letterboxd": "Letterboxd",
-  "Letterboxd Reviews": "Letterboxd समीक्षाएँ",
-  "Letterboxd connection": "Letterboxd कनेक्शन",
   "Letterboxd password": "Letterboxd पासवर्ड",
-  "Letterboxd unavailable right now.": "Letterboxd अभी उपलब्ध नहीं है।",
-  "Letterboxd username": "Letterboxd यूज़रनेम",
   "Letterboxd, Trakt, Metacritic, and audience scores.":
     "Letterboxd, Trakt, Metacritic और दर्शकों के स्कोर।",
   "Letters": "अक्षर",
@@ -266,7 +262,6 @@ const catalogJL: Record<string, string> = {
   "Lights Out": "बत्तियाँ बंद",
   "Like comment": "टिप्पणी पसंद करें",
   "Like list": "सूची पसंद करें",
-  "Liked Films": "पसंद की गई फ़िल्में",
   "Likely cam": "संभवतः कैम रिकॉर्डिंग",
   "Likes": "लाइक",
   "Limit reached": "सीमा पूरी हो गई है",
@@ -279,8 +274,6 @@ const catalogJL: Record<string, string> = {
   "Lineups not available yet.": "लाइनअप अभी उपलब्ध नहीं हैं।",
   "Link": "लिंक",
   "Link Discord": "Discord लिंक करें",
-  "Link Letterboxd and the films and lists you keep there show up right here.":
-    "Letterboxd कनेक्ट करें और वहाँ रखी आपकी फ़िल्में व सूचियाँ यहीं दिखने लगेंगी।",
   "Link Simkl and everything you watch shows up right here.":
     "Simkl लिंक करें और आप जो कुछ भी देखते हैं, वह यहीं दिखाई देगा।",
   "Link a title": "कोई शीर्षक लिंक करें",
@@ -354,7 +347,6 @@ const catalogJL: Record<string, string> = {
   "Loaded {loaded} of {total} shows...": "{total} में से {loaded} शो लोड हुए...",
   "Loaded {name}": "{name} लोड हुआ",
   "Loading": "लोड हो रहा है",
-  "Loading Letterboxd…": "Letterboxd लोड हो रहा है…",
   "Loading book collections…": "किताबों के कलेक्शन लोड हो रहे हैं…",
   "Loading channels…": "चैनल लोड हो रहे हैं…",
   "Loading chapter": "अध्याय लोड हो रहा है",
@@ -368,7 +360,6 @@ const catalogJL: Record<string, string> = {
   "Loading extensions…": "एक्सटेंशन लोड हो रहे हैं…",
   "Loading favorites from other providers…": "अन्य प्रोवाइडरों से पसंदीदा आइटम लोड हो रहे हैं…",
   "Loading favorites…": "पसंदीदा आइटम लोड हो रहे हैं…",
-  "Loading friends' reviews…": "दोस्तों की समीक्षाएँ लोड हो रही हैं…",
   "Loading groups": "ग्रुप लोड हो रहे हैं",
   "Loading history": "इतिहास लोड हो रहा है",
   "Loading models…": "मॉडल लोड हो रहे हैं…",
@@ -497,7 +488,6 @@ const catalogJL: Record<string, string> = {
   "lead or co-lead of {n} acclaimed titles": "{n} प्रशंसित शीर्षकों में मुख्य या सह-मुख्य भूमिका",
   "lead roles": "मुख्य भूमिकाएँ",
   "left": "बाएँ",
-  "letterboxd.com/username/list/slug": "letterboxd.com/username/list/slug",
   "libmpv did not load, so playback falls back to HTML5 and formats like MKV may refuse to play. On Linux, install your distribution's libmpv package, then restart Frame.":
     "libmpv लोड नहीं हुआ, इसलिए प्लेबैक के लिए HTML5 का इस्तेमाल होगा और MKV जैसे फ़ॉर्मैट शायद न चलें। Linux पर अपने डिस्ट्रिब्यूशन का libmpv पैकेज इंस्टॉल करें, फिर Frame को रीस्टार्ट करें।",
   "like": "पसंद करें",

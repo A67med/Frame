@@ -88,8 +88,6 @@ const catalog: Record<string, string> = {
   "Full details": "Detail lengkap",
   "Full hero banner": "Banner hero penuh",
   "Full list": "Daftar lengkap",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Frame never stores it.":
-    "Mode penuh masuk dengan kata sandi Letterboxd Anda untuk turut membuka diari, aktivitas teman, dan peringkat pribadi Anda. Kata sandi Anda hanya dikirim ke Stremboxd untuk memperoleh token - Frame tidak pernah menyimpannya.",
   "Full mode — diary, friends & ratings enabled":
     "Mode penuh - diari, teman & peringkat diaktifkan",
   "Full quality frames": "Frame kualitas penuh",
@@ -594,7 +592,6 @@ const catalog: Record<string, string> = {
     "Disembunyikan secara default. Jalur manifes sering memuat kunci API (token debrid, kunci OMDB, dll.) yang tidak ingin Anda perlihatkan kepada orang lain.",
   "Hidden by filter: {reason}": "Disembunyikan oleh filter: {reason}",
   "Hidden card": "Kartu tersembunyi",
-  "Hidden catalogs": "Katalog tersembunyi",
   "Hidden from visitors": "Disembunyikan dari pengunjung",
   "Hidden gems": "Permata tersembunyi",
   "Hidden language": "Bahasa tersembunyi",
@@ -817,7 +814,6 @@ const catalog: Record<string, string> = {
   "How sharp trailers play. Auto follows your connection speed, and the Watch Trailer button targets 1080p. Pick 1080p or Best (up to 4K when the source has it) to force higher. 1080p and Best merge separate video and audio with the bundled ffmpeg, so they take a beat longer to start.":
     "Seberapa tajam trailer diputar. Otomatis mengikuti kecepatan koneksi Anda, dan tombol Tonton Trailer menargetkan 1080p. Pilih 1080p atau Terbaik (hingga 4K jika tersedia dari sumber) untuk memaksakan kualitas lebih tinggi. 1080p dan Terbaik menggabungkan video dan audio terpisah dengan ffmpeg bawaan, sehingga perlu sedikit lebih lama untuk mulai.",
   "How should the home screen read?": "Bagaimana sebaiknya tampilan layar beranda?",
-  "How should we import this folder?": "Bagaimana sebaiknya folder ini diimpor?",
   "How solid the enhanced glass looks.": "Seberapa pekat tampilan kaca yang disempurnakan.",
   "How subtitles look during playback. Live preview below.":
     "Tampilan subtitle selama pemutaran. Pratinjau langsung di bawah.",
@@ -868,8 +864,6 @@ const catalog: Record<string, string> = {
   "Iconic Long-Runners": "Tayangan Ikonis Berumur Panjang",
   "Identifies the song with Google Gemini (free tier, no usage cap). Get a key at":
     "Mengidentifikasi lagu dengan Google Gemini (tingkat gratis, tanpa batas penggunaan). Dapatkan kunci di",
-  "Identify every file by its name and pull fresh titles and artwork from TMDB.":
-    "Identifikasi setiap file berdasarkan namanya dan ambil judul serta gambar terbaru dari TMDB.",
   "Identify song": "Identifikasi lagu",
   "Identify the current song": "Identifikasi lagu saat ini",
   "Identify this title before exporting.": "Identifikasi judul ini sebelum mengekspor.",
@@ -955,7 +949,6 @@ const catalog: Record<string, string> = {
   "Import failed, try again": "Impor gagal, coba lagi",
   "Import folder": "Impor folder",
   "Import font": "Impor font",
-  "Import from .nfo files": "Impor dari file .nfo",
   "Import from Trakt": "Impor dari Trakt",
   "Import from another source": "Impor dari sumber lain",
   "Import from file...": "Impor dari file...",

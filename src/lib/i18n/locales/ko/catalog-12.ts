@@ -58,7 +58,6 @@ const catalog12: Record<string, string> = {
     "함께 보기 방, 세션, 채팅에 표시되는 프로필 사진입니다. Stremio 계정과 별도로 적용됩니다.",
   "Your favorites": "내 즐겨찾기",
   "Your filters": "내 필터",
-  "Your folders": "내 폴더",
   "Your friends have not shared anything yet. Activity sharing is off by default.":
     "친구가 아직 아무것도 공유하지 않았습니다. 활동 공유는 기본적으로 꺼져 있습니다.",
   "Your groups": "내 그룹",
@@ -287,7 +286,6 @@ const catalog12: Record<string, string> = {
   "last {episode}": "마지막 {episode}",
   "lead or co-lead of {n} acclaimed titles": "호평받은 작품 {n}편의 주연 또는 공동 주연",
   "left": "왼쪽",
-  "letterboxd.com/username/list/slug": "letterboxd.com/username/list/slug",
   "libmpv did not load, so playback falls back to HTML5 and formats like MKV may refuse to play. On Linux, install your distribution's libmpv package, then restart Frame.":
     "libmpv를 불러오지 못해 HTML5로 대체 재생되며 MKV 같은 형식은 재생되지 않을 수 있습니다. Linux에서는 배포판의 libmpv 패키지를 설치한 다음 Frame를 다시 시작하세요.",
   "like": "예:",

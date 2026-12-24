@@ -163,7 +163,7 @@ const SECTION_META: Record<SectionId, { label: string; sub: string }> = {
   },
   letterboxd: {
     label: "Letterboxd",
-    sub: "Bring your Letterboxd watchlist, diary, liked films and lists into Frame via the Stremboxd bridge.",
+    sub: "Frame does not connect to Letterboxd. Add your lists yourself with the Stremboxd addon.",
   },
   streaming: {
     label: "Streaming sources",
@@ -382,8 +382,8 @@ export function Settings({ visible = true }: { visible?: boolean }) {
     closeBrowse();
     setLanding(null);
     setPendingPage(null);
-    // The five trackers are tabs of one panel rather than sections of their own, so a jump
-    // to any of them opens Trackers on that tab instead of an id nothing renders.
+    // Old tracker ids have no section of their own, so a jump to any of them opens the
+    // Letterboxd page instead of an id nothing renders.
     const isTracker = (TRACKER_IDS as string[]).includes(id);
     const target = isTracker ? ("trackers" as SectionId) : id;
     const wantTab = isTracker ? (tab ?? id) : tab;

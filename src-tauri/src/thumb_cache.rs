@@ -42,12 +42,19 @@ fn is_fresh(mtime: SystemTime) -> bool {
 }
 
 pub fn read_thumb(app: &tauri::AppHandle, url: &str, width: u32) -> Option<Vec<u8>> {
-    let dir = dir(app)?;
+    read_from(&dir(app)?, url, width)
+}
+
+fn read_from(dir: &std::path::Path, url: &str, width: u32) -> Option<Vec<u8>> {
     // Width is part of the stem: one source URL can be cached at several sizes.
     for ext in ["jpg", "png", "webp"] {
         let path = dir.join(format!("{}.{ext}", file_stem(url, width)));
-        let meta = std::fs::metadata(&path).ok()?;
-        let modified = meta.modified().ok()?;
+        let Some(modified) = std::fs::metadata(&path)
+            .and_then(|meta| meta.modified())
+            .ok()
+        else {
+            continue;
+        };
         if !is_fresh(modified) {
             let _ = std::fs::remove_file(&path);
             continue;
@@ -143,6 +150,19 @@ mod tests {
         assert!(a.chars().all(|c| c.is_ascii_hexdigit()));
         assert_ne!(a, file_stem("https://example.com/cover.jpg", 600));
         assert_ne!(a, file_stem("https://example.com/other.jpg", 400));
+    }
+
+    #[test]
+    fn png_and_webp_thumbs_are_found_as_well_as_jpg() {
+        let dir = std::env::temp_dir().join(format!("frame-thumb-test-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        for (url, ext) in [("a", "jpg"), ("b", "png"), ("c", "webp")] {
+            let path = dir.join(format!("{}.{ext}", file_stem(url, 200)));
+            std::fs::write(path, ext).unwrap();
+            assert_eq!(read_from(&dir, url, 200).as_deref(), Some(ext.as_bytes()));
+        }
+        assert_eq!(read_from(&dir, "a", 400), None);
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

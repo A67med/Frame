@@ -400,7 +400,6 @@ const catalog: Record<string, string> = {
     "Kosong. Pengaturan di atas sudah mencakup hampir semua kebutuhan.",
   "Enable": "Aktifkan",
   "Enable Anime4K": "Aktifkan Anime4K",
-  "Enable Letterboxd integration": "Aktifkan integrasi Letterboxd",
   "Enable Roku Network Access": "Aktifkan Akses Jaringan Roku",
   "Enable SVP": "Aktifkan SVP",
   "Enable TV navigation above to use focus navigation in the player.":
@@ -853,8 +852,6 @@ const catalog: Record<string, string> = {
   "Folder": "Folder",
   "Folder selection is available in the Frame app": "Pemilihan folder tersedia di aplikasi Frame",
   "Folders": "Folder",
-  "Folders Frame imported your movies and shows from. Rescan to pick up new files.":
-    "Folder tempat Frame mengimpor film dan acara Anda. Pindai ulang untuk menemukan file baru.",
   "Follow them out?": "Ikuti mereka keluar?",
   "Following addon order": "Mengikuti urutan addon",
   "Font": "Font",
@@ -925,7 +922,6 @@ const catalog: Record<string, string> = {
   "Found peers but no data yet. The torrent may be slow.":
     "Peer ditemukan, tetapi belum ada data. Torrent mungkin lambat.",
   "Found peers, no data yet": "Peer ditemukan, belum ada data",
-  "Found {n} .nfo file in this folder.": "Ditemukan {n} file .nfo di folder ini.",
   "Found {n}: {names}. Saved under the wrong id by the 0.9.65 bug, which breaks Continue Watching and Trakt marking.":
     "Ditemukan {n}: {names}. Tersimpan dengan id yang salah akibat bug 0.9.65, sehingga merusak Lanjutkan Menonton dan penandaan Trakt.",
   "Found {n}: {names}. These are saved under the wrong id, which breaks Continue Watching and Trakt marking.":

@@ -56,12 +56,14 @@ function harness(initial: LocalEntry[], legacy?: LocalEntry[]) {
       release = () => resolve(snapshot);
     });
     const removals = load("src/features/library/local-library/removals.ts", {}, storage);
+    const entryState = load("src/features/library/local-library/entry-state.ts", {}, storage);
     const library = load(
       "src/features/library/local-library.ts",
       {
         react: {},
         "@/lib/episode-span": { parseEpisodeSpan: () => null },
         "@/features/library/local-library/removals": removals,
+        "@/features/library/local-library/entry-state": entryState,
         "@/features/library/local-library/storage": {
           loadLocalLibraryStore: () => pending,
           saveLocalLibraryStore: async (entries: LocalEntry[]) => {
@@ -151,8 +153,9 @@ test("explicit reimport after an early removal restores only the selected file",
     other = entry("other", "/other");
   const h = harness([old, other]);
   h.library.removeLocalEntry(old.id);
-  h.library.addLocalEntries([old], true);
   await h.ready();
+  h.removals.restoreRemovedBelow("/movies");
+  h.library.addLocalEntries([old]);
   assert.deepEqual(names(h.library), ["old", "other"]);
   assert.equal(h.removals.removedLocalPaths().has(old.path), false);
 });

@@ -1,5 +1,5 @@
 const downloads: Record<string, string> = {
-  Downloads: "التحميلات",
+  "Downloads": "التحميلات",
   "Saved movies and episodes for offline watching": "الأفلام والمسلسلات المحفوظة للمشاهدة بدون اتصال",
   "1 item": "عنصر واحد",
   "{count} items": "{count} عناصر",
@@ -9,11 +9,11 @@ const downloads: Record<string, string> = {
   "Open any movie or show, hover an episode, and click the download icon. Pick the exact source you want and it saves here for offline watching.":
     "افتح أي فيلم أو مسلسل، مرر المؤشر فوق حلقة، وانقر على أيقونة التنزيل. اختر المصدر الذي تريده بدقة وسيتم حفظه هنا للمشاهدة بدون اتصال.",
   "Failed: {error}": "فشل: {error}",
-  Canceled: "أُلغي",
+  "Canceled": "أُلغي",
   "Interrupted: re-download to finish": "قوطع: أعد التنزيل للإكمال",
   "Cancel download": "إلغاء التنزيل",
   "Delete download and file": "حذف التنزيل والملف",
-  Download: "تنزيل",
+  "Download": "تنزيل",
   "Download video": "تنزيل الفيديو",
   "Download to disk": "التنزيل إلى القرص",
   "Download for offline": "التنزيل للاستخدام دون اتصال",
@@ -47,9 +47,9 @@ const downloads: Record<string, string> = {
   "Saving to": "جارٍ الحفظ في",
   "Saving to system default": "جارٍ الحفظ في الإعداد الافتراضي للنظام",
   "Reset to default folder": "الإعادة إلى المجلد الافتراضي",
-  Scanning: "جارٍ الفحص",
-  Filename: "اسم الملف",
-  File: "ملف",
+  "Scanning": "جارٍ الفحص",
+  "Filename": "اسم الملف",
+  "File": "ملف",
   "Same file": "الملف نفسه",
   "{shown} of {total} file from your computer": "{shown} من {total} ملف من جهازك",
   "{shown} of {total} files from your computer": "{shown} من {total} ملف من جهازك",
@@ -57,7 +57,6 @@ const downloads: Record<string, string> = {
   "Point Frame at a folder. We scan it for movies and shows, parse titles from filenames, and enrich them with TMDB so they look the same as everything else here. We just remember the path; nothing is copied or moved.":
     "وجّه Frame إلى مجلد. نفحصه بحثًا عن الأفلام والمسلسلات، ونستخرج العناوين من أسماء الملفات، ونُثريها بـ TMDB لتبدو مثل كل شيء آخر هنا. نتذكّر المسار فقط؛ لا يُنسخ أو يُنقل شيء.",
   "No video files found in that folder.": "لم يُعثر على ملفات فيديو في ذلك المجلد.",
-  "Couldn't scan that folder.": "تعذّر فحص ذلك المجلد.",
   "Couldn't open this file": "تعذّر فتح هذا الملف",
   'This file is in OneDrive. If "Files On-Demand" is on, the file is a cloud placeholder until it\'s downloaded. Right-click it in Explorer and pick':
     'هذا الملف في OneDrive. إذا كانت ميزة "الملفات عند الطلب" مفعّلة، فالملف عنصر نائب سحابي حتى يُنزَّل. انقر عليه بزرّ الفأرة الأيمن في مستكشف الملفات واختر',
@@ -70,10 +69,10 @@ const downloads: Record<string, string> = {
   "Continue Watching screenshots": "لقطات متابعة المشاهدة",
 
   "Go to show": "الذهاب إلى العمل",
-  Completed: "اكتمل",
-  Failed: "فشل",
-  Interrupted: "توقّف",
-  Remove: "إزالة",
+  "Completed": "اكتمل",
+  "Failed": "فشل",
+  "Interrupted": "توقّف",
+  "Remove": "إزالة",
 };
 
 export default downloads;

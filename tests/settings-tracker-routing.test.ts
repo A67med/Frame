@@ -37,17 +37,17 @@ function trackerOptions(): Array<{ label: string; tab: string | null }> {
   return out;
 }
 
-test("tracker search results only point at Letterboxd", () => {
+test("tracker search results only point at the Letterboxd page", () => {
   const options = trackerOptions();
-  assert.ok(options.length > 5, `expected the Letterboxd index, saw ${options.length}`);
+  assert.equal(options.length, 1, "Frame has one Letterboxd page and no sign-in rows");
   const wrong = options
     .filter((option) => option.tab !== "letterboxd")
     .map((option) => `${option.label} -> ${option.tab}`);
-  assert.deepEqual(wrong, [], "Letterboxd is the only tracker with a settings page");
+  assert.deepEqual(wrong, [], "Letterboxd is the only page left in this section");
 });
 
-test("a jump to a tracker id opens the Trackers panel on that tab", () => {
-  // The five trackers have nav ids but no panel of their own, so navigating to one
+test("a jump to an old tracker id opens the Letterboxd page", () => {
+  // Old tracker ids have no panel of their own, so navigating to one
   // without the remap sets a section nothing renders and the page goes blank.
   assert.match(settings, /const isTracker = \(TRACKER_IDS as string\[\]\)\.includes\(id\);/);
   assert.match(settings, /const target = isTracker \? \("trackers" as SectionId\) : id;/);

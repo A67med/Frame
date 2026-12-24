@@ -2214,48 +2214,20 @@ const settings: Record<string, string> = {
     "Por favor, adicione sua chave de API do TMDB nas configurações de Biblioteca e Metadados para visualizar esta pasta.",
   "OK": "OK",
   "Loading...": "Carregando...",
-  "Bring your Letterboxd watchlist, diary, liked films and lists into Frame via the Stremboxd bridge.":
-    "Traga sua watchlist, diário, filmes curtidos e listas do Letterboxd para o Frame via a ponte Stremboxd.",
-  "Enable Letterboxd integration": "Ativar integração com Letterboxd",
-  "Shows your Letterboxd catalogs on the home page and a Letterboxd panel on film pages.":
-    "Mostra seus catálogos do Letterboxd na página inicial e um painel do Letterboxd nas páginas de filmes.",
   "Mode": "Modo",
   "Public": "Público",
   "Full": "Completo",
   "Public mode uses just your username: watchlist, liked films, popular and Top 250. No password needed.":
     "O modo público usa apenas seu nome de usuário: watchlist, filmes curtidos, populares e Top 250. Não é preciso senha.",
-  "Full mode signs in with your Letterboxd password to also unlock your diary, friends activity and your personal ratings. Your password is sent only to Stremboxd to obtain a token — Frame never stores it.":
-    "O modo completo usa sua senha do Letterboxd para liberar também seu diário, a atividade de amigos e suas avaliações pessoais. Sua senha é enviada somente ao Stremboxd para obter um token. O Frame nunca a armazena.",
-  "Letterboxd username": "Nome de usuário do Letterboxd",
   "Letterboxd password": "Senha do Letterboxd",
-  "Your Letterboxd password": "Sua senha do Letterboxd",
-  "Two-factor authentication code": "Código de autenticação de dois fatores",
-  "Connect / Verify": "Conectar / Verificar",
-  "Verify & connect": "Verificar e conectar",
-  "About Stremboxd": "Sobre o Stremboxd",
   "Connected — {n} catalogs available": "Conectado · {n} catálogos disponíveis",
   "Full mode — diary, friends & ratings enabled":
     "Modo completo · diário, amigos e avaliações ativados",
-  "Catalogs to show": "Catálogos a exibir",
-  "Custom lists": "Listas personalizadas",
   "Remove list": "Remover lista",
-  "letterboxd.com/username/list/slug": "letterboxd.com/username/list/slug",
-  "Show my rating on movie posters": "Mostrar minha nota nos pôsteres de filmes",
-  "Overlays your Letterboxd rating on catalog posters (when available).":
-    "Sobrepõe sua nota do Letterboxd nos pôsteres do catálogo (quando disponível).",
-  "Blur reviews by default": "Desfocar críticas por padrão",
   "Reviews on film pages are blurred until you reveal them.":
     "As avaliações nas páginas de filmes ficam desfocadas até você revelá-las.",
-  "Hidden catalogs": "Catálogos ocultos",
   "Watchlist": "Lista de interesse",
-  "Diary": "Diário",
-  "Liked Films": "Filmes Curtidos",
   "Friends": "Amigos",
-  "Recommended for You": "Recomendado para Você",
-  "Popular This Week": "Populares Esta Semana",
-  "Top 250": "Top 250",
-  "Could not resolve that Letterboxd list URL.":
-    "Não foi possível resolver essa URL de lista do Letterboxd.",
   "Choose an avatar": "Escolha um avatar",
   "{n} avatars across film, TV, and anime.": "{n} avatares entre filmes, TV e anime.",
   "Rights and usage": "Direitos e uso",

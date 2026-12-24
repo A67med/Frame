@@ -19,3 +19,11 @@ Maintainers will triage reports according to severity and available capacity. Pl
 ## Update integrity
 
 Frame's Tauri updater uses signed update metadata/artifacts. This is distinct from Microsoft Authenticode code-signing of the Windows installer. Installers should be downloaded from the [official GitHub Releases](https://github.com/A67med/Frame/releases) and checked against published hashes where available. Never share updater private keys or committed secrets.
+
+## Sign-ins and third-party services
+
+Frame sends a password or a one-time code only to the service it belongs to, never to another service that signs in on your behalf. The inherited Stremboxd integration did the latter and was removed in v0.7.0. Frame also deletes the session it had saved.
+
+## Dependencies
+
+Pull requests that change dependencies and a weekly schedule check the JavaScript and Rust packages against public advisory databases. No advisory is ignored. The check fails on any known vulnerability.
