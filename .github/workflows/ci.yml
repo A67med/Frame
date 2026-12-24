@@ -120,6 +120,7 @@ jobs:
             src-tauri \
             crates/frame-core \
             crates/frame-install-recovery \
+            crates/frame-library \
             .github/workflows/ci.yml; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
@@ -149,6 +150,7 @@ jobs:
           workspaces: |
             crates/frame-core
             crates/frame-install-recovery
+            crates/frame-library
             src-tauri
 
       - name: Check Tauri application
@@ -171,3 +173,7 @@ jobs:
       - name: Test install recovery
         if: steps.native-changes.outputs.changed == 'true'
         run: cargo test --manifest-path crates/frame-install-recovery/Cargo.toml --locked
+
+      - name: Test local library scanning
+        if: steps.native-changes.outputs.changed == 'true'
+        run: cargo test --manifest-path crates/frame-library/Cargo.toml --locked
