@@ -48,12 +48,14 @@ function harness() {
   let persisted: LocalEntry[] = [];
   const createLibrary = () => {
     const removals = load("src/features/library/local-library/removals.ts", {}, storage);
+    const entryState = load("src/features/library/local-library/entry-state.ts", {}, storage);
     const library = load(
       "src/features/library/local-library.ts",
       {
         react: {},
         "@/lib/episode-span": { parseEpisodeSpan: () => null },
         "@/features/library/local-library/removals": removals,
+        "@/features/library/local-library/entry-state": entryState,
         "@/features/library/local-library/storage": {
           loadLocalLibraryStore: async () => persisted,
           saveLocalLibraryStore: async (entries: LocalEntry[]) => {
@@ -101,7 +103,8 @@ test("explicit import restores only its files and folder removal blocks overlapp
   h.library.removeLocalFolder("/movies");
   h.library.removeLocalEntry(b.id);
   assert.equal(h.library.addLocalEntries([{ ...a, folder: "/" }, b]), 0);
-  assert.equal(h.library.addLocalEntries([a], true), 1);
+  h.removals.restoreRemovedBelow("/movies");
+  assert.equal(h.library.addLocalEntries([a]), 1);
   assert.equal(h.library.addLocalEntries([b]), 0);
   assert.deepEqual(
     h.library.readLocalLibrary().map((e: LocalEntry) => e.path),
@@ -144,127 +147,4 @@ test("explicit backup restore makes restored entries usable and clear resets exc
   h.library.removeLocalEntry(a.id);
   h.library.clearLocalLibrary();
   assert.equal(h.library.addLocalEntries([a]), 1);
-});
-
-function scanHarness(h: ReturnType<typeof harness>, files: LocalEntry[]) {
-  const slots: any[] = [];
-  let cursor = 0;
-  const matched: string[] = [];
-  const toasts: string[] = [];
-  let picker: string | null = "/movies";
-  const build = async (file: LocalEntry) => {
-    matched.push(file.path);
-    return file;
-  };
-  const { useLocalScan } = load(
-    "src/features/library/views/library/local-tab/use-local-scan.ts",
-    {
-      react: {
-        useCallback: (fn: unknown) => fn,
-        useMemo: (fn: () => unknown) => fn(),
-        useEffect: (fn: () => void) => fn(),
-        useRef: (initial: unknown) => {
-          const i = cursor++;
-          return (slots[i] ??= { current: initial });
-        },
-        useState: (initial: unknown) => {
-          const i = cursor++;
-          if (!(i in slots)) slots[i] = initial;
-          return [
-            slots[i],
-            (value: unknown) => {
-              slots[i] = value;
-            },
-          ];
-        },
-      },
-      "@/features/library/local-library": h.library,
-      "@/features/library/local-library/removals": h.removals,
-      "@/features/library/local-library/sidecars": {
-        clearSidecarCache() {},
-        countNfoFor: async () => 0,
-      },
-      "@/lib/settings": { useSettings: () => ({ settings: {}, update() {} }) },
-      "@/lib/i18n": { useT: () => (text: string) => text },
-      "./scan": { buildNfoEntry: build, buildTmdbEntry: build },
-      "@tauri-apps/api/core": { invoke: async () => files },
-      "@tauri-apps/plugin-dialog": { open: async () => picker },
-    },
-    h.storage,
-  );
-  return {
-    matched,
-    toasts,
-    cancelPicker: () => {
-      picker = null;
-    },
-    render: () => {
-      cursor = 0;
-      return useLocalScan({
-        items: h.library.readLocalLibrary(),
-        setToast: (text: string) => toasts.push(text),
-      });
-    },
-  };
-}
-
-test("refresh and auto-scan skip removed files before metadata fetch; Add folder can restore", async () => {
-  const h = harness();
-  await h.library.localLibraryReady();
-  const removed = entry("/movies/removed.mkv"),
-    kept = entry("/movies/kept.mkv"),
-    fresh = entry("/movies/new.mkv");
-  h.library.addLocalEntries([removed, kept]);
-  h.library.removeLocalEntry(removed.id);
-  const scan = scanHarness(h, [removed, kept, fresh]);
-  await scan.render().autoScan();
-  assert.deepEqual(scan.matched, [fresh.path]);
-  await scan.render().rescanFolder("/movies");
-  let current = scan.render();
-  assert.deepEqual(
-    current.pending.files.map((e: LocalEntry) => e.path),
-    [kept.path, fresh.path],
-  );
-  current.onPickMode("tmdb");
-  await settle();
-  assert.equal(
-    h.library.readLocalLibrary().some((e: LocalEntry) => e.id === removed.id),
-    false,
-  );
-
-  await scan.render().onAddFolder();
-  current = scan.render();
-  assert.equal(current.pending.restoreRemoved, true);
-  assert.equal(
-    h.removals.removedLocalPaths().has(removed.path),
-    true,
-    "opening import must not clear removals",
-  );
-  current.setPending(null);
-  await scan.render().autoScan();
-  assert.equal(h.removals.removedLocalPaths().has(removed.path), true, "cancel keeps removals");
-  await scan.render().onAddFolder();
-  scan.render().onPickMode("nfo");
-  await settle();
-  assert.equal(
-    h.library.readLocalLibrary().some((e: LocalEntry) => e.id === removed.id),
-    true,
-  );
-});
-
-test("removing an entry while refresh metadata is pending cannot resurrect it", async () => {
-  const h = harness();
-  await h.library.localLibraryReady();
-  const a = entry("/movies/a.mkv"),
-    b = entry("/movies/b.mkv");
-  h.library.addLocalEntries([a, b]);
-  const scan = scanHarness(h, [a, b]);
-  await scan.render().rescanFolder("/movies");
-  scan.render().onPickMode("tmdb");
-  h.library.removeLocalEntry(a.id);
-  await settle();
-  assert.deepEqual(
-    h.library.readLocalLibrary().map((e: LocalEntry) => e.path),
-    [b.path],
-  );
 });

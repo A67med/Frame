@@ -41,6 +41,14 @@ export function restoreLocalPaths(paths: string[]): void {
   save(removed);
 }
 
+/** Lets a scan add back what the user removed below a folder. */
+export function restoreRemovedBelow(folder: string): void {
+  const parent = localPathKey(folder).replace(/[\\/]+$/, "");
+  const removed = removedLocalPaths();
+  const kept = new Set([...removed].filter((path) => !path.startsWith(`${parent}/`)));
+  if (kept.size !== removed.size) save(kept);
+}
+
 export function clearLocalRemovals(): void {
   save(new Set());
 }

@@ -68,6 +68,9 @@ import { HarborAvatarSync } from "@/components/harbor-avatar-sync";
 import { HarborNameSync } from "@/components/harbor-name-sync";
 import { SettingsProfileBridge } from "@/lib/settings-profile-bridge";
 import { TrackerProfileBridge } from "@/lib/tracker-profile-bridge";
+import { LibraryDrop } from "@/features/library/library-drop";
+import { setLibraryMonitoring } from "@/features/library/local-library/monitor";
+import { playerSrcForPath } from "@/features/library/local-library/open-path";
 import { WatchlistSync } from "@/features/watchlist/sync";
 import { useCinematicDesktop } from "@/lib/use-cinematic-desktop";
 import "@/styles/frame-desktop.css";
@@ -707,16 +710,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
           );
         });
         const stopFile = onOpenLocalFile((path) => {
-          const name = (path.replace(/\\/g, "/").split("/").pop() || "Video").replace(
-            /\.[^.]+$/,
-            "",
-          );
-          openPlayer({
-            meta: { id: `local:${path}`, type: "movie", name },
-            url: path,
-            title: name,
-            notWebReady: true,
-          });
+          void playerSrcForPath(path).then(openPlayer);
         });
         dispose = () => {
           stopBridge?.();
@@ -743,6 +737,10 @@ function Shell({ onReady }: { onReady?: () => void }) {
 
   const playerActive = !!player && !player.pipDocked;
   useEffect(() => setNativeMemoryActive(playerActive), [playerActive]);
+  useEffect(
+    () => setLibraryMonitoring({ enabled: settings.localAutoScan, playing: playerActive }),
+    [settings.localAutoScan, playerActive],
+  );
   useEffect(() => {
     if (!playerActive) void exitWindowFullscreenOnPlayerClose();
   }, [playerActive]);
@@ -873,6 +871,7 @@ function Shell({ onReady }: { onReady?: () => void }) {
       className="relative flex h-full"
     >
       <div data-harbor-native-backdrop className="relative flex h-full min-w-0 flex-1">
+        {!playerActive && <LibraryDrop />}
         {!settingsTop && !playerActive && !pickerTop && layout === "sidebar" && <Sidebar />}
         {(!settingsTop || cinematic) && !playerActive && !pickerTop && layout === "dracula" && (
           <DraculaSidebar cinematic={cinematic} />

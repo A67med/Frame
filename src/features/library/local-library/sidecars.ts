@@ -1,3 +1,5 @@
+import { cleanNfoXml, decodeNfo, idsFromNfoLinks } from "@/features/library/local-library/nfo-text";
+
 export type LocalArt = { poster?: string; logo?: string; backdrop?: string };
 
 export type ParsedNfo = {
@@ -7,6 +9,8 @@ export type ParsedNfo = {
   imdbId?: string | null;
   plot?: string | null;
   showTitle?: string;
+  season?: number | null;
+  episode?: number | null;
   rating?: number | null;
   runtime?: number | null;
   genres?: string[];
@@ -49,15 +53,6 @@ async function dirIndex(dir: string): Promise<Map<string, string>> {
   }
   dirCache.set(dir, out);
   return out;
-}
-
-export async function countNfoFor(videoPaths: string[]): Promise<number> {
-  if (!isTauri) return 0;
-  let count = 0;
-  for (const p of videoPaths) {
-    if (await findNfo(p)) count += 1;
-  }
-  return count;
 }
 
 async function resolveIn(
@@ -161,16 +156,17 @@ export async function findShowArt(videoPath: string, season: number | null): Pro
 export async function readNfo(nfoPath: string): Promise<ParsedNfo | null> {
   if (!isTauri) return null;
   try {
-    const { readTextFile } = await import("@tauri-apps/plugin-fs");
-    const xml = await readTextFile(nfoPath);
-    return parseNfo(xml);
+    const { readFile } = await import("@tauri-apps/plugin-fs");
+    return parseNfo(decodeNfo(await readFile(nfoPath)));
   } catch {
     return null;
   }
 }
 
-export function parseNfo(xml: string): ParsedNfo {
-  const out: ParsedNfo = {};
+export function parseNfo(source: string): ParsedNfo {
+  const links = idsFromNfoLinks(source);
+  const xml = cleanNfoXml(source);
+  const out: ParsedNfo = { ...links };
   let doc: Document;
   try {
     doc = new DOMParser().parseFromString(xml, "text/xml");
@@ -184,6 +180,12 @@ export function parseNfo(xml: string): ParsedNfo {
 
   out.title = text("title") ?? text("originaltitle");
   out.showTitle = text("showtitle");
+  const number = (sel: string): number | null => {
+    const value = text(sel);
+    return value && /^\d+$/.test(value) ? Number(value) : null;
+  };
+  out.season = number("episodedetails > season");
+  out.episode = number("episodedetails > episode");
 
   const yearRaw =
     text("year") ?? (text("premiered") || text("aired") || text("releasedate"))?.slice(0, 4);
@@ -225,8 +227,8 @@ export function parseNfo(xml: string): ParsedNfo {
   if (!tmdb && legacyId && /^\d+$/.test(legacyId)) tmdb = legacyId;
 
   const tmdbNum = tmdb ? parseInt(tmdb, 10) : NaN;
-  out.tmdbId = Number.isFinite(tmdbNum) ? tmdbNum : null;
-  out.imdbId = imdb && imdb.startsWith("tt") ? imdb : null;
+  out.tmdbId = Number.isFinite(tmdbNum) ? tmdbNum : links.tmdbId;
+  out.imdbId = imdb && imdb.startsWith("tt") ? imdb : links.imdbId;
 
   out.art = parseNfoArt(doc);
 

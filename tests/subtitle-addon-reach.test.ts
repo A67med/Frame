@@ -167,6 +167,21 @@ test("release suffixes are not mistaken for subtitle language tags", () => {
   assert.equal(subtitleLanguage(video, "/movies/The.Imitation.Game.2014-Pahe.in.in.srt"), "id");
 });
 
+test("sidecar names give their language in the usual spellings", () => {
+  const of = (name: string) => subtitleLanguage("/tv/Show.S01E02.mkv", `/tv/${name}.srt`);
+  assert.equal(of("Show.S01E02.eng.forced"), "en");
+  assert.equal(of("show.s01e02.AR"), "ar");
+  assert.equal(of("Show.S01E02.SDH.en"), "en");
+  assert.equal(of("Show.S01E02 [Arabic]"), "ar");
+  assert.equal(of("Show.S01E02.pt-BR"), "pt-br");
+  assert.equal(of("2_English"), "en");
+  assert.equal(of("3_Brazilian Portuguese"), "pt-br");
+  assert.equal(of("Show.S01E02"), undefined);
+  assert.equal(of("Show.S01E02.commentary"), undefined);
+  assert.equal(of("Show.S01E021"), undefined);
+  assert.equal(of("The Italian Job"), undefined, "a title is not a language");
+});
+
 test("the configured languages reach the separate subtitle popup", () => {
   assert.match(
     subtitleMenu,

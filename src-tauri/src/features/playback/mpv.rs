@@ -1273,7 +1273,7 @@ fn attach_local_sidecars(mpv: &Mpv, url: &str) {
     if url.contains("://") {
         return;
     }
-    for subtitle in crate::features::library::scan::adjacent_subtitles(std::path::Path::new(url)) {
+    for subtitle in frame_library::sidecar::adjacent_subtitles(std::path::Path::new(url)) {
         let normalized = subtitle.replace('\\', "/");
         if let Err(error) = mpv_argv_command(mpv, &["sub-add", &normalized, "auto"]) {
             eprintln!(

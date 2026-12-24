@@ -16,7 +16,8 @@ import { removeLocalEntry, type LocalEntry } from "@/features/library/local-libr
 import { useView } from "@/app/navigation/view";
 import { useT } from "@/lib/i18n";
 import { LocalBadge } from "@/components/local-badge";
-import { CardIconButton, type LocalCardProps } from "./card-actions";
+import { isEntryAvailable } from "@/features/library/local-library/entry-state";
+import { CardIconButton, UnavailableBadge, type LocalCardProps } from "./card-actions";
 import { episodeLabel, localPlayerSrc } from "./show-group";
 import { useLocalPoster } from "./use-local-poster";
 import { openLocalVersions } from "@/features/player/engine/local-versions-modal";
@@ -30,6 +31,7 @@ function OwnedCardImpl({
   onFixMatch,
   onExport,
   onOpenDetail,
+  onUnavailable,
 }: { entry: LocalEntry; versions: LocalEntry[]; isSelected: boolean } & LocalCardProps) {
   const t = useT();
   const [confirm, setConfirm] = useState(false);
@@ -38,6 +40,7 @@ function OwnedCardImpl({
 
   const epLabel = episodeLabel(entry);
   const versionCount = versions.length;
+  const playable = useMemo(() => versions.filter(isEntryAvailable), [versions]);
   const ids = useMemo(() => versions.map((v) => v.id), [versions]);
   const onActivate = useCallback(
     (range = false) => {
@@ -45,18 +48,22 @@ function OwnedCardImpl({
         onToggleSelect(ids, range);
         return;
       }
-      if (versionCount > 1) {
+      if (playable.length === 0) {
+        onUnavailable(entry);
+        return;
+      }
+      if (playable.length > 1) {
         openLocalVersions({
           title: entry.title,
           poster: poster.src,
-          entries: versions,
+          entries: playable,
           onPlayLocal: (v) => openPlayer(localPlayerSrc(v)),
         });
         return;
       }
-      openPlayer(localPlayerSrc(entry));
+      openPlayer(localPlayerSrc(playable[0]));
     },
-    [selectMode, entry, versions, versionCount, ids, poster.src, openPlayer, onToggleSelect],
+    [selectMode, entry, playable, ids, poster.src, openPlayer, onToggleSelect, onUnavailable],
   );
 
   return (
@@ -92,7 +99,8 @@ function OwnedCardImpl({
             {versionCount}
           </span>
         )}
-        {entry.needsReview && !selectMode && (
+        {playable.length === 0 && !selectMode && <UnavailableBadge entry={entry} />}
+        {entry.needsReview && playable.length > 0 && !selectMode && (
           <span className="absolute bottom-2 start-2 inline-flex items-center gap-1 rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-black">
             <AlertTriangle size={9} strokeWidth={2.6} />
             {t("review")}

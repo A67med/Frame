@@ -42,7 +42,16 @@ for (const earlyUnmount of [false, true]) {
         });
       },
     };
-    new Function("require", "useEffect", "setView", "openMeta", "openPlayer", "openPerson", effect)(
+    new Function(
+      "require",
+      "useEffect",
+      "setView",
+      "openMeta",
+      "openPlayer",
+      "openPerson",
+      "playerSrcForPath",
+      effect,
+    )(
       () => bridge,
       (run) => {
         cleanup = run();
@@ -51,6 +60,7 @@ for (const earlyUnmount of [false, true]) {
       noop,
       (p) => players.push(p),
       noop,
+      async (path) => ({ url: path, title: "test" }),
     );
     if (earlyUnmount) cleanup();
     await new Promise((resolve) => setTimeout(resolve, 0));

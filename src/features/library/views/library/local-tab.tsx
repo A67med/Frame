@@ -1,7 +1,7 @@
 import {
   AlertTriangle,
   CheckSquare,
-  FolderOpen,
+  FolderSync,
   FolderPlus,
   HardDrive,
   Loader2,
@@ -11,7 +11,6 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import {
   localEntryToMeta,
   removeLocalEntry,
-  updateLocalEntries,
   useLocalLibrary,
   useLocalLibraryReady,
   type LocalEntry,
@@ -22,8 +21,7 @@ import { useT } from "@/lib/i18n";
 import { FilterBar, Grid, type TypeKey } from "./shared";
 import { VirtualGrid } from "@/components/virtual-grid";
 import { groupLocal, ShowGroupCard } from "./local-tab/show-group";
-import { ScanModeModal } from "./local-tab/scan-mode-modal";
-import { IdentifyModal, type IdentifyResolution } from "./local-tab/identify-modal";
+import { IdentifyModal } from "./local-tab/identify-modal";
 import { type LocalCardProps } from "./local-tab/card-actions";
 import { OwnedCard } from "./local-tab/movie-card";
 import {
@@ -36,14 +34,18 @@ import {
   type SortDir,
 } from "./local-tab/toolbar";
 import { useSettings } from "@/lib/settings";
-import { FoldersModal } from "./local-tab/folders-modal";
+import {
+  ScanCenter,
+  useProgressText,
+  type ScanCenterTab,
+} from "./local-tab/scan-center/scan-center";
+import { pickAndAddFolders } from "@/features/library/local-library/add-folders";
+import { useLibraryFolders } from "@/features/library/local-library/folders";
+import { useScanState } from "@/features/library/local-library/scan-service";
 import { useLocalExport } from "./local-tab/use-local-export";
-import { useLocalScan } from "./local-tab/use-local-scan";
 import { LocalCwRow } from "./local-tab/cw-row";
 import { useReportFeatured } from "./featured-context";
 import { readLibraryFilterPreferences, writeLibraryFilterPreferences } from "./filter-preferences";
-
-type Tr = (key: string, vars?: Record<string, string | number>) => string;
 
 /** `scrollRef` is the scroll container the grid virtualizes against. The cast
  *  modal has no scroller of its own, so it renders the plain grid instead. */
@@ -56,7 +58,7 @@ export function LocalTab({ scrollRef }: { scrollRef?: RefObject<HTMLElement | nu
   const [identify, setIdentify] = useState<LocalEntry[] | null>(null);
   const [selectMode, setSelectMode] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [showFolders, setShowFolders] = useState(false);
+  const [showFolders, setShowFolders] = useState<ScanCenterTab | null>(null);
   const anchorRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -65,20 +67,26 @@ export function LocalTab({ scrollRef }: { scrollRef?: RefObject<HTMLElement | nu
     return () => window.clearTimeout(timer);
   }, [toast]);
 
-  const scan = useLocalScan({ items, setToast });
+  const { active, last, unavailable } = useScanState();
+  const folders = useLibraryFolders();
+  const describeProgress = useProgressText();
   const { runExport, onExportOne } = useLocalExport(setToast);
 
-  const onResolveIdentify = useCallback((ids: string[], res: IdentifyResolution) => {
-    updateLocalEntries(ids, {
-      tmdbId: res.tmdbId,
-      imdbId: res.imdbId,
-      poster: res.poster,
-      title: res.title,
-      year: res.year,
-      type: res.type,
-      needsReview: false,
-    });
-  }, []);
+  // Only scans that finish while this page is open are news.
+  const seenScan = useRef(last);
+  useEffect(() => {
+    if (!last || last === seenScan.current) return;
+    seenScan.current = last;
+    const { added, files, status } = last.result.summary;
+    if (added > 0)
+      setToast(
+        added === 1
+          ? t("Added 1 new title from your folders")
+          : t("Added {n} new titles from your folders", { n: added }),
+      );
+    else if (!last.automatic && status === "ok" && files === 0)
+      setToast(t("No video files found in that folder."));
+  }, [last, t]);
 
   const toggleSelect = useCallback((ids: string[]) => {
     setSelected((prev) => {
@@ -108,13 +116,6 @@ export function LocalTab({ scrollRef }: { scrollRef?: RefObject<HTMLElement | nu
   }, [selected, exitSelect, t]);
 
   const { settings, update } = useSettings();
-  const swept = useRef(false);
-  const autoScan = scan.autoScan;
-  useEffect(() => {
-    if (!libraryReady || swept.current || !settings.localAutoScan) return;
-    swept.current = true;
-    void autoScan();
-  }, [libraryReady, settings.localAutoScan, autoScan]);
 
   const bulkExport = useCallback(async () => {
     const list = items.filter((i) => selected.has(i.id) && i.tmdbId != null);
@@ -273,11 +274,6 @@ export function LocalTab({ scrollRef }: { scrollRef?: RefObject<HTMLElement | nu
     });
   }, [visible]);
 
-  const openAddFolder = useCallback(() => {
-    setShowFolders(false);
-    void scan.onAddFolder();
-  }, [scan]);
-
   const onFixMatchCb = useCallback((e: LocalEntry | LocalEntry[]) => {
     setIdentify(Array.isArray(e) ? e : [e]);
   }, []);
@@ -288,6 +284,9 @@ export function LocalTab({ scrollRef }: { scrollRef?: RefObject<HTMLElement | nu
     },
     [openMeta],
   );
+  const onUnavailable = useCallback((e: LocalEntry) => {
+    setShowFolders(e.missingSince != null ? "missing" : "folders");
+  }, []);
   // Stable identity keeps the memoized cards from re-rendering on every toast,
   // scan-progress tick or selection change.
   const cardProps: LocalCardProps = useMemo(
@@ -297,35 +296,19 @@ export function LocalTab({ scrollRef }: { scrollRef?: RefObject<HTMLElement | nu
       onFixMatch: onFixMatchCb,
       onExport: onExportOne,
       onOpenDetail: onOpenDetailCb,
+      onUnavailable,
     }),
-    [selectMode, selectItems, onFixMatchCb, onExportOne, onOpenDetailCb],
+    [selectMode, selectItems, onFixMatchCb, onExportOne, onOpenDetailCb, onUnavailable],
   );
+
+  const closeIdentify = useCallback(() => setIdentify(null), []);
+  const closeFolders = useCallback(() => setShowFolders(null), []);
+  const attention = unavailable.length > 0 || items.some((entry) => entry.missingSince != null);
 
   const modals = (
     <>
-      <ScanModeModal
-        isOpen={scan.pending != null}
-        nfoCount={scan.pending?.nfoCount ?? 0}
-        onPick={scan.onPickMode}
-        onClose={() => scan.setPending(null)}
-      />
-      <IdentifyModal
-        target={identify}
-        onClose={() => setIdentify(null)}
-        onResolved={onResolveIdentify}
-      />
-      <FoldersModal
-        isOpen={showFolders}
-        folders={scan.folders}
-        busy={scan.busy}
-        onClose={() => setShowFolders(false)}
-        onAddFolder={openAddFolder}
-        onRescan={(path) => {
-          setShowFolders(false);
-          void scan.rescanFolder(path);
-        }}
-        onRemove={scan.removeFolder}
-      />
+      <IdentifyModal target={identify} onClose={closeIdentify} />
+      {showFolders && <ScanCenter initialTab={showFolders} onClose={closeFolders} />}
       {toast && (
         <div className="pointer-events-none fixed bottom-6 left-1/2 z-[130] -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-[12.5px] font-semibold text-canvas shadow-[0_10px_30px_-8px_rgba(0,0,0,0.6)] animate-in fade-in slide-in-from-bottom-2 duration-200">
           {toast}
@@ -347,10 +330,9 @@ export function LocalTab({ scrollRef }: { scrollRef?: RefObject<HTMLElement | nu
       <>
         {modals}
         <EmptyOwned
-          onAddFolder={scan.onAddFolder}
-          busy={scan.busy}
-          error={scan.error}
-          progress={scan.progress}
+          onAddFolder={() => void pickAndAddFolders()}
+          onOpenFolders={folders.length > 0 ? () => setShowFolders("folders") : null}
+          progress={active ? describeProgress(active) : null}
         />
       </>
     );
@@ -379,16 +361,21 @@ export function LocalTab({ scrollRef }: { scrollRef?: RefObject<HTMLElement | nu
               sortDir={sortDir}
               setSortDir={setSortDir}
             />
-            {scan.folders.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setShowFolders(true)}
-                className="flex h-9 items-center gap-1.5 rounded-full bg-raised px-3.5 text-[12.5px] font-semibold text-ink-muted transition-colors hover:bg-elevated hover:text-ink"
-              >
-                <FolderOpen size={13} strokeWidth={2.2} />
-                {t("Folders")}
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => setShowFolders("folders")}
+              title={active ? describeProgress(active) : undefined}
+              className="flex h-9 items-center gap-1.5 rounded-full bg-raised px-3.5 text-[12.5px] font-semibold text-ink-muted transition-colors hover:bg-elevated hover:text-ink"
+            >
+              {active ? (
+                <Loader2 size={13} className="animate-spin" />
+              ) : attention ? (
+                <AlertTriangle size={13} strokeWidth={2.2} className="text-amber-500" />
+              ) : (
+                <FolderSync size={13} strokeWidth={2.2} />
+              )}
+              {active?.phase === "matching" ? `${active.done} / ${active.total}` : t("Scan Center")}
+            </button>
             <button
               type="button"
               onClick={() => (selectMode ? exitSelect() : setSelectMode(true))}
@@ -403,16 +390,11 @@ export function LocalTab({ scrollRef }: { scrollRef?: RefObject<HTMLElement | nu
             </button>
             <button
               type="button"
-              onClick={scan.onAddFolder}
-              disabled={scan.busy}
-              className="flex h-9 items-center gap-1.5 rounded-full bg-raised px-3.5 text-[12.5px] font-semibold text-ink-muted transition-colors hover:bg-elevated hover:text-ink disabled:cursor-wait disabled:opacity-60"
+              onClick={() => void pickAndAddFolders()}
+              className="flex h-9 items-center gap-1.5 rounded-full bg-raised px-3.5 text-[12.5px] font-semibold text-ink-muted transition-colors hover:bg-elevated hover:text-ink"
             >
-              {scan.busy ? (
-                <Loader2 size={13} className="animate-spin" />
-              ) : (
-                <FolderPlus size={13} strokeWidth={2.2} />
-              )}
-              {scan.busy ? scanLabel(scan.progress, t) : t("Add folder")}
+              <FolderPlus size={13} strokeWidth={2.2} />
+              {t("Add folder")}
             </button>
           </div>
         }
@@ -468,11 +450,6 @@ export function LocalTab({ scrollRef }: { scrollRef?: RefObject<HTMLElement | nu
               total: items.length,
             })}
       </span>
-      {scan.error && (
-        <p className="rounded-lg bg-danger/15 px-3 py-2 text-[12px] text-danger ring-1 ring-danger/30">
-          {scan.error}
-        </p>
-      )}
       {groups.length === 0 ? (
         <div className="flex flex-col gap-1.5 rounded-2xl border border-dashed border-edge-soft bg-canvas/30 px-6 py-10 text-center">
           <p className="text-[13px] text-ink-muted">{t("No matches for these filters.")}</p>
@@ -538,21 +515,14 @@ export function LocalTab({ scrollRef }: { scrollRef?: RefObject<HTMLElement | nu
   );
 }
 
-function scanLabel(progress: { found: number; total: number } | null, t: Tr): string {
-  if (!progress) return t("Scanning");
-  return `${progress.found} / ${progress.total}`;
-}
-
 function EmptyOwned({
   onAddFolder,
-  busy,
-  error,
+  onOpenFolders,
   progress,
 }: {
   onAddFolder: () => void;
-  busy: boolean;
-  error: string | null;
-  progress: { found: number; total: number } | null;
+  onOpenFolders: (() => void) | null;
+  progress: string | null;
 }) {
   const t = useT();
   return (
@@ -569,20 +539,25 @@ function EmptyOwned({
       <button
         type="button"
         onClick={onAddFolder}
-        disabled={busy}
+        disabled={progress != null}
         className="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[13.5px] font-semibold text-canvas transition-colors hover:bg-ink/90 disabled:cursor-wait disabled:opacity-60"
       >
-        {busy ? (
+        {progress ? (
           <Loader2 size={15} className="animate-spin" />
         ) : (
           <FolderPlus size={15} strokeWidth={2.2} />
         )}
-        {busy ? scanLabel(progress, t) : t("Choose folder")}
+        {progress ?? t("Choose folder")}
       </button>
-      {error && (
-        <p className="rounded-lg bg-danger/15 px-3 py-2 text-[12px] text-danger ring-1 ring-danger/30">
-          {error}
-        </p>
+      {onOpenFolders && (
+        <button
+          type="button"
+          onClick={onOpenFolders}
+          className="flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink"
+        >
+          <FolderSync size={13} strokeWidth={2.2} />
+          {t("Scan Center")}
+        </button>
       )}
     </div>
   );

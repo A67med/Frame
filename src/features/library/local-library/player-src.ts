@@ -14,25 +14,33 @@ export function episodeLabel(e: LocalEntry): string | null {
   return null;
 }
 
+/** Words that describe a subtitle rather than its language. */
+const SUBTITLE_MARKS = new Set(["sdh", "cc", "forced", "full", "default", "sub", "subs"]);
+
 function fileStem(path: string): string {
   const name = path.split(/[\\/]/).pop() ?? "";
   const extensionAt = name.lastIndexOf(".");
   return extensionAt > 0 ? name.slice(0, extensionAt) : name;
 }
 
+/**
+ * The language a sidecar's name states: "Movie.en.srt", "Movie.eng.forced.srt",
+ * "Movie [Arabic].srt" or, in a Subs folder, "2_English.srt". A name of its own
+ * is only trusted when it is nothing but a language.
+ */
 export function subtitleLanguage(videoPath: string, subtitlePath: string): string | undefined {
-  const videoStem = fileStem(videoPath);
-  const subtitleStem = fileStem(subtitlePath);
-  if (subtitleStem === videoStem) return undefined;
-  if (!subtitleStem.startsWith(`${videoStem}.`)) return undefined;
-  const candidate = subtitleStem
-    .slice(videoStem.length + 1)
-    .split(".")[0]
-    ?.trim()
-    .toLowerCase();
-  return candidate && /^[a-z]{2,3}(?:-[a-z]{2})?$/.test(candidate) && isKnownLanguage(candidate)
-    ? normalizeLang(candidate)
-    : undefined;
+  const videoStem = fileStem(videoPath).toLowerCase();
+  const subtitleStem = fileStem(subtitlePath).toLowerCase();
+  const rest = subtitleStem.startsWith(videoStem) ? subtitleStem.slice(videoStem.length) : null;
+  const named = rest != null && /^($|[^\p{L}\p{N}])/u.test(rest);
+  const words = (named ? rest : subtitleStem)
+    .split(/[.\s_()[\]]+/)
+    .filter((word) => word && !/^\d+$/.test(word) && !SUBTITLE_MARKS.has(word));
+  const phrase = words.join(" ");
+  if (isKnownLanguage(phrase)) return normalizeLang(phrase);
+  const word = named ? words[0]?.replace(/^-+/, "") : undefined;
+  // "in" is Indonesian in old codes; normalizeLang handles it.
+  return isKnownLanguage(word) ? normalizeLang(word) : undefined;
 }
 
 export function localPlayerSrc(

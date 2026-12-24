@@ -7,14 +7,9 @@ import {
   findShowArt,
   findShowNfo,
   readNfo,
+  type ParsedNfo,
 } from "@/features/library/local-library/sidecars";
-
-export type ScannedFile = {
-  path: string;
-  filename: string;
-  size: number;
-  subtitlePaths?: string[];
-};
+import type { ScanMode, ScannedFile } from "@/features/library/local-library/scan-types";
 
 type Parsed = ReturnType<typeof parseFilename>;
 
@@ -40,25 +35,59 @@ export function hashPath(path: string): string {
   return `local-${(hash >>> 0).toString(36)}`;
 }
 
+/** TMDB was not asked or did not answer, which says nothing about the title. */
+class LookupUnavailable extends Error {}
+
+/** Null when there is no answer to go by; the entry is then matched later. */
+async function lookupOrNull(tmdbKey: string | null, parsed: Parsed): Promise<TmdbLookup | null> {
+  if (!tmdbKey) return null;
+  try {
+    return await tmdbLookup(tmdbKey, parsed.title, parsed.year, parsed.type);
+  } catch (error) {
+    if (error instanceof LookupUnavailable) return null;
+    throw error;
+  }
+}
+
+function fileFields(f: ScannedFile) {
+  return {
+    path: f.path,
+    filename: f.filename,
+    size: f.size ?? null,
+    modified: f.modified ?? null,
+    fingerprint: f.fingerprint ?? null,
+    nfoModified: f.nfoModified ?? null,
+    subtitlePaths: f.subtitlePaths,
+  };
+}
+
+/** Without a fixed mode, a .nfo is used where there is one and TMDB elsewhere. */
+export function buildEntry(
+  f: ScannedFile,
+  mode: ScanMode | null,
+  tmdbKey: string | null,
+): Promise<LocalEntry> {
+  const parsed = parseFilename(f.filename);
+  const useNfo = mode === "nfo" || (mode == null && f.nfoModified != null);
+  return useNfo ? buildNfoEntry(f, parsed, tmdbKey) : buildTmdbEntry(f, parsed, tmdbKey);
+}
+
 export async function buildTmdbEntry(
   f: ScannedFile,
   parsed: Parsed,
   tmdbKey: string | null,
 ): Promise<LocalEntry> {
-  let tmdb: TmdbLookup = {};
-  if (tmdbKey)
-    tmdb = await tmdbLookup(tmdbKey, parsed.title, parsed.year, parsed.type).catch(() => ({}));
-  const needsReview = tmdbKey ? lowConfidence(parsed, tmdb) : false;
+  const found = await lookupOrNull(tmdbKey, parsed);
+  const tmdb = found ?? {};
+  const needsReview = found ? lowConfidence(parsed, found) : false;
   const identified = tmdb.tmdbId != null && !needsReview;
   return {
     id: hashPath(f.path),
-    path: f.path,
-    filename: f.filename,
+    ...fileFields(f),
     title: identified ? tmdb.matchedTitle?.trim() || parsed.title : parsed.title,
     year: (identified ? tmdb.matchedYear : null) ?? parsed.year,
     type: parsed.type,
     resolution: parsed.resolution,
-    size: f.size ?? null,
     rating: tmdb.rating ?? null,
     runtime: tmdb.runtime ?? null,
     genres: tmdb.genres ?? null,
@@ -71,18 +100,32 @@ export async function buildTmdbEntry(
     addedAt: Date.now(),
     source: "tmdb",
     needsReview: needsReview || undefined,
+    pendingMatch: found ? undefined : true,
     isAnime: tmdb.isAnime || undefined,
-    subtitlePaths: f.subtitlePaths,
+  };
+}
+
+/** The .nfo supplies the episode only where the filename does not say. */
+function withNfoEpisode(parsed: Parsed, nfo: ParsedNfo | null): Parsed {
+  if (parsed.episode != null || nfo?.season == null || nfo.episode == null) return parsed;
+  return {
+    ...parsed,
+    type: "show",
+    title: nfo.showTitle ?? parsed.title,
+    season: nfo.season,
+    episode: nfo.episode,
+    episodeEnd: nfo.episode,
   };
 }
 
 export async function buildNfoEntry(
   f: ScannedFile,
-  parsed: Parsed,
+  fromFilename: Parsed,
   tmdbKey: string | null,
 ): Promise<LocalEntry> {
   const nfoPath = await findNfo(f.path);
   const nfo = nfoPath ? await readNfo(nfoPath) : null;
+  const parsed = withNfoEpisode(fromFilename, nfo);
 
   const isShow = parsed.type === "show";
   let seriesNfo: Awaited<ReturnType<typeof readNfo>> = null;
@@ -113,10 +156,11 @@ export async function buildNfoEntry(
   // The .nfo wins; TMDB only fills the gap when the file carries no <genre>.
   let genres = meta?.genres ?? nfo?.genres ?? null;
 
-  if (tmdbKey && !tmdbId) {
-    const look = await tmdbLookup(tmdbKey, title, year, parsed.type).catch(
-      () => ({}) as TmdbLookup,
-    );
+  let pendingMatch = false;
+  if (!tmdbId) {
+    const found = await lookupOrNull(tmdbKey, { ...parsed, title, year });
+    pendingMatch = !found;
+    const look = found ?? {};
     if (look.tmdbId) tmdbId = look.tmdbId;
     if (!imdbId && look.imdbId) imdbId = look.imdbId;
     if (!art.poster && look.poster) poster = look.poster;
@@ -129,17 +173,15 @@ export async function buildNfoEntry(
   }
 
   const localArt = art.poster || art.logo || art.backdrop ? art : undefined;
-  const needsReview = !tmdbId && !imdbId && !art.poster;
+  const needsReview = !pendingMatch && !tmdbId && !imdbId && !art.poster;
 
   return {
     id: hashPath(f.path),
-    path: f.path,
-    filename: f.filename,
+    ...fileFields(f),
     title,
     year,
     type: parsed.type,
     resolution: parsed.resolution,
-    size: f.size ?? null,
     rating,
     runtime,
     genres,
@@ -153,8 +195,8 @@ export async function buildNfoEntry(
     source: "nfo",
     localArt,
     needsReview: needsReview || undefined,
+    pendingMatch: pendingMatch || undefined,
     isAnime: isAnime || undefined,
-    subtitlePaths: f.subtitlePaths,
   };
 }
 
@@ -195,8 +237,11 @@ async function tmdbLookup(
   if (lang) params.set("language", lang);
   if (year && type === "movie") params.set("year", String(year));
   if (year && type === "show") params.set("first_air_date_year", String(year));
-  const r = await fetch(`https://api.themoviedb.org/3/search/${path}?${params}`);
-  if (!r.ok) return {};
+  const r = await fetch(`https://api.themoviedb.org/3/search/${path}?${params}`).catch(() => {
+    throw new LookupUnavailable();
+  });
+  // A refused key, a rate limit and a server error all mean "ask again later".
+  if (!r.ok) throw new LookupUnavailable();
   const json = await r.json();
   const top = json.results?.[0];
   if (!top) return {};

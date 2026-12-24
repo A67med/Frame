@@ -1,11 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { Loader2, X } from "lucide-react";
+import { Loader2, RotateCcw, X } from "lucide-react";
 import { Search } from "@/components/icons/search-icon";
 import { get, IMG } from "@/lib/providers/tmdb/tmdb-client";
 import { useSettings } from "@/lib/settings";
 import { useT } from "@/lib/i18n";
-import { parseFilename, type LocalEntry } from "@/features/library/local-library";
+import {
+  parseFilename,
+  updateLocalEntries,
+  type LocalEntry,
+} from "@/features/library/local-library";
+import { episodeLabel } from "@/features/library/local-library/player-src";
+import { matchAgain } from "@/features/library/local-library/scan-service";
+import { Dropdown } from "@/components/dropdown";
+import { useModalBack } from "@/lib/use-modal-back";
 
 type Candidate = {
   tmdbId: number;
@@ -24,6 +32,36 @@ export type IdentifyResolution = {
   year: number | null;
   type: "movie" | "show";
 };
+
+const ALL = "all";
+
+/** Null for an empty field, undefined for something that is not a number. */
+function fieldNumber(text: string): number | null | undefined {
+  if (!text.trim()) return null;
+  return /^\d{1,4}$/.test(text.trim()) ? Number(text) : undefined;
+}
+
+/**
+ * The season and episode the user typed. One file gets both; several files can
+ * only share a season, and keep their own episode numbers.
+ */
+function episodePatch(
+  targets: LocalEntry[],
+  season: string,
+  episode: string,
+): Partial<LocalEntry> | null {
+  const s = fieldNumber(season);
+  const e = fieldNumber(episode);
+  if (s == null || (targets.length === 1 && e == null)) return null;
+  if (targets.length > 1)
+    return targets.every((t) => t.season === s) ? null : { season: s, episodeLocked: true };
+  const [only] = targets;
+  if (e == null || (only.season === s && only.episode === e)) return null;
+  return { type: "show", season: s, episode: e, episodeEnd: e, episodeLocked: true };
+}
+
+const NUMBER_FIELD =
+  "h-9 w-[72px] rounded-[10px] border border-edge-soft bg-canvas/50 px-3 text-center text-[13px] tabular-nums text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 async function searchTmdb(key: string, kind: "movie" | "tv", query: string): Promise<Candidate[]> {
   const data = await get<{ results?: any[] }>(key, `search/${kind}`, {
@@ -63,18 +101,27 @@ function seedQuery(title: string): string {
 }
 
 export function IdentifyModal({
-  target,
+  target: group,
   onClose,
   onResolved,
 }: {
   target: LocalEntry[] | null;
   onClose: () => void;
-  onResolved: (ids: string[], res: IdentifyResolution) => void;
+  /** Takes the choice instead of the local library, for titles kept elsewhere. */
+  onResolved?: (ids: string[], resolution: IdentifyResolution) => void;
 }) {
   const t = useT();
   const { settings } = useSettings();
   const key = settings.tmdbKey?.trim() || "";
+  const [scope, setScope] = useState(ALL);
+  const target = useMemo(() => {
+    const only = group?.find((entry) => entry.id === scope);
+    return only ? [only] : group;
+  }, [group, scope]);
   const head = target && target.length ? target[0] : null;
+  const [season, setSeason] = useState("");
+  const [episode, setEpisode] = useState("");
+  const [problem, setProblem] = useState<string | null>(null);
   const [kind, setKind] = useState<"movie" | "tv">("movie");
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Candidate[]>([]);
@@ -85,18 +132,18 @@ export function IdentifyModal({
     if (!head) return;
     const inferred = parseFilename(head.filename);
     setKind(inferred.type === "show" || head.type === "show" ? "tv" : "movie");
-    setQuery(seedQuery(inferred.type === "show" ? inferred.title : (head.title ?? "")));
+    // A file named only "S01E01" says nothing about the show; its folder did.
+    const named = inferred.type === "show" && !/^s\d+[\s.]*e\d+$/i.test(inferred.title.trim());
+    setQuery(seedQuery(named ? inferred.title : (head.title ?? "")));
     setResults([]);
-  }, [head?.id]);
+    setSeason(head.season?.toString() ?? "");
+    setEpisode(head.episode?.toString() ?? "");
+    setProblem(null);
+  }, [head?.id, target?.length]);
 
-  useEffect(() => {
-    if (!head) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  }, [head, onClose]);
+  useEffect(() => setScope(ALL), [group]);
+
+  useModalBack(head != null, onClose);
 
   useEffect(() => {
     if (!head || !key) return;
@@ -129,19 +176,45 @@ export function IdentifyModal({
   const pick = async (c: Candidate) => {
     setPicking(c.tmdbId);
     const imdbId = await resolveImdb(key, kind, c.tmdbId);
-    onResolved(
-      target.map((e) => e.id),
-      {
-        tmdbId: c.tmdbId,
-        imdbId,
-        poster: c.posterPath ? `${IMG}/w342${c.posterPath}` : null,
-        title: c.title || head.title,
-        year: c.year ? parseInt(c.year, 10) : head.year,
-        type: kind === "tv" ? "show" : "movie",
-      },
-    );
+    const ids = target.map((e) => e.id);
+    const resolution: IdentifyResolution = {
+      tmdbId: c.tmdbId,
+      imdbId,
+      poster: c.posterPath ? `${IMG}/w342${c.posterPath}` : null,
+      title: c.title || head.title,
+      year: c.year ? parseInt(c.year, 10) : head.year,
+      type: kind === "tv" ? "show" : "movie",
+    };
+    if (onResolved) onResolved(ids, resolution);
+    else
+      updateLocalEntries(ids, {
+        ...(kind === "tv" ? episodePatch(target, season, episode) : null),
+        ...resolution,
+        needsReview: false,
+        pendingMatch: undefined,
+        matchLocked: true,
+      });
     setPicking(null);
     onClose();
+  };
+
+  const newEpisode = kind === "tv" ? episodePatch(target, season, episode) : null;
+  const saveEpisode = () => {
+    if (!newEpisode) return;
+    updateLocalEntries(
+      target.map((e) => e.id),
+      newEpisode,
+    );
+    onClose();
+  };
+
+  const corrected = target.some((entry) => entry.matchLocked || entry.episodeLocked);
+  const undoCorrection = async () => {
+    setPicking(-1);
+    const ok = await matchAgain(target.map((entry) => entry.id)).catch(() => false);
+    setPicking(null);
+    if (ok) onClose();
+    else setProblem(t("TMDB could not be reached, so your correction was kept."));
   };
 
   return createPortal(
@@ -178,6 +251,21 @@ export function IdentifyModal({
           </button>
         </div>
 
+        {group && group.length > 1 && (
+          <Dropdown
+            value={scope}
+            onChange={setScope}
+            ariaLabel={t("Files to change")}
+            options={[
+              { value: ALL, label: t("All {n} files", { n: group.length }) },
+              ...group.map((entry) => ({
+                value: entry.id,
+                label: [episodeLabel(entry), entry.filename].filter(Boolean).join(" · "),
+              })),
+            ]}
+          />
+        )}
+
         <div className="flex items-center gap-1.5">
           {(["movie", "tv"] as const).map((k) => (
             <button
@@ -195,6 +283,40 @@ export function IdentifyModal({
           ))}
         </div>
 
+        {kind === "tv" && !onResolved && (
+          <div className="flex flex-wrap items-center gap-2.5 text-[12.5px] text-ink-muted">
+            <label className="flex items-center gap-2">
+              {t("Season")}
+              <input
+                inputMode="numeric"
+                value={season}
+                onChange={(e) => setSeason(e.target.value)}
+                className={NUMBER_FIELD}
+              />
+            </label>
+            {target.length === 1 && (
+              <label className="flex items-center gap-2">
+                {t("Episode")}
+                <input
+                  inputMode="numeric"
+                  value={episode}
+                  onChange={(e) => setEpisode(e.target.value)}
+                  className={NUMBER_FIELD}
+                />
+              </label>
+            )}
+            {newEpisode && (head.tmdbId != null || head.imdbId) && (
+              <button
+                type="button"
+                onClick={saveEpisode}
+                className="h-9 rounded-full bg-ink px-4 text-[12.5px] font-semibold text-canvas transition-colors hover:bg-ink/90"
+              >
+                {t("Save for {title}", { title: head.title })}
+              </button>
+            )}
+          </div>
+        )}
+
         <div className="flex items-center gap-2.5 rounded-2xl border border-edge-soft bg-canvas/50 px-3.5">
           <Search size={16} className="shrink-0 text-ink-subtle" />
           <input
@@ -206,6 +328,14 @@ export function IdentifyModal({
           {loading && <Loader2 size={15} className="shrink-0 animate-spin text-ink-subtle" />}
         </div>
 
+        {problem && (
+          <p
+            role="alert"
+            className="rounded-xl bg-danger/15 px-3 py-2 text-[12px] text-danger ring-1 ring-danger/30"
+          >
+            {problem}
+          </p>
+        )}
         {noKey ? (
           <p className="rounded-xl bg-danger/15 px-3 py-2 text-[12px] text-danger ring-1 ring-danger/30">
             {t("Add a TMDB key in Settings → Library to search.")}
@@ -256,6 +386,18 @@ export function IdentifyModal({
               </button>
             ))}
           </div>
+        )}
+
+        {corrected && (
+          <button
+            type="button"
+            disabled={picking != null}
+            onClick={() => void undoCorrection()}
+            className="flex items-center gap-2 self-start text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-ink disabled:opacity-60"
+          >
+            <RotateCcw size={13} strokeWidth={2.2} />
+            {t("Undo my correction and match automatically")}
+          </button>
         )}
       </div>
     </div>,
